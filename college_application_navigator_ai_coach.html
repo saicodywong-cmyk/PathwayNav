@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PathwayNav — College Application Navigator & AI Coach</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth custom scrollbar and subtle transitions */
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .tab-fade { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom checkbox tick */
+    input[type="checkbox"]:checked {
+      accent-color: #2563eb;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Toast / Message Box Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Logo & Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+          P
+        </div>
+        <div class="truncate">
+          <div class="font-bold text-slate-900 leading-tight truncate">PathwayNav</div>
+          <div class="text-xs text-slate-500 hidden sm:block truncate">College Application Navigator & Coach</div>
+        </div>
+      </div>
+
+      <!-- Demo Badge & Active User Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+          Local Demo Preview
+        </span>
+
+        <div id="header-user-controls" class="hidden items-center gap-2">
+          <button id="btn-switch-profile" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition flex items-center gap-2">
+            <span id="header-avatar" class="w-5 h-5 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center">S</span>
+            <span id="header-username" class="max-w-[90px] sm:max-w-[140px] truncate">Student</span>
+          </button>
+          <button id="btn-logout" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-rose-600 hover:bg-rose-50 transition">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ============================================================ -->
+    <!-- 1. MOCK LOGIN / PROFILE SETUP SCREEN                         -->
+    <!-- ============================================================ -->
+    <section id="view-login" class="max-w-4xl mx-auto py-4 sm:py-8 tab-fade">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-2">
+        <!-- Left Hero / Info Column -->
+        <div class="bg-gradient-to-br from-brand-700 via-brand-600 to-indigo-700 text-white p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-white/15 text-white mb-4">
+              Local Demo • No Real Passwords
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">
+              Plan your college journey with clarity.
+            </h1>
+            <p class="text-brand-100 text-sm sm:text-base leading-relaxed mb-6">
+              Explore Likely, Target, and Reach schools using transparent matching rules, discover majors that fit your interests, track deadlines, and brainstorm essay ideas safely.
+            </p>
+            <ul class="space-y-2.5 text-sm text-brand-50">
+              <li class="flex items-start gap-2">
+                <span class="mt-0.5 text-emerald-300 font-bold">✓</span>
+                <span>18 real U.S. colleges with sample admissions data</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="mt-0.5 text-emerald-300 font-bold">✓</span>
+                <span>Socratic essay brainstorming (never writes essays for you)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="mt-0.5 text-emerald-300 font-bold">✓</span>
+                <span>Saved locally in your browser via localStorage</span>
+              </li>
+            </ul>
+          </div>
+          <p class="mt-6 text-xs text-brand-200 border-t border-white/20 pt-4">
+            <strong>Privacy Note:</strong> This is a client-side demo preview. Do not enter real passwords or sensitive personal information. All data stays in this browser only.
+          </p>
+        </div>
+
+        <!-- Right Form / Profile Switcher Column -->
+        <div class="p-6 sm:p-8 flex flex-col justify-center">
+          <h2 class="text-xl font-bold text-slate-900 mb-1">Create or Switch Demo Profile</h2>
+          <p class="text-sm text-slate-500 mb-5">Enter a display name and demo email to save your list and checklist locally.</p>
+
+          <form id="login-form" class="space-y-4">
+            <div>
+              <label for="login-name" class="block text-sm font-medium text-slate-700 mb-1">Display Name</label>
+              <input id="login-name" type="text" required placeholder="e.g., Alex Rivera"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" />
+            </div>
+            <div>
+              <label for="login-email" class="block text-sm font-medium text-slate-700 mb-1">Demo Email (not sent anywhere)</label>
+              <input id="login-email" type="email" required placeholder="alex@example.edu"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" />
+            </div>
+            <button type="submit"
+              class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+              Enter Dashboard
+            </button>
+          </form>
+
+          <!-- Saved Profiles List -->
+          <div id="saved-profiles-section" class="mt-6 pt-5 border-t border-slate-200 hidden">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Saved Local Profiles</h3>
+            <div id="saved-profiles-list" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MAIN DASHBOARD (Visible when logged in)                      -->
+    <!-- ============================================================ -->
+    <section id="view-dashboard" class="hidden space-y-6 tab-fade">
+
+      <!-- Quick Stats Summary Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Academic Profile</div>
+          <div id="stat-gpa" class="text-lg sm:text-xl font-bold text-slate-900 mt-1">GPA 3.6</div>
+          <div id="stat-test" class="text-xs text-slate-500 mt-0.5 truncate">SAT 1280</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Saved Colleges</div>
+          <div id="stat-saved-count" class="text-lg sm:text-xl font-bold text-brand-600 mt-1">0</div>
+          <div class="text-xs text-slate-500 mt-0.5">In My List</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Checklist Progress</div>
+          <div id="stat-progress" class="text-lg sm:text-xl font-bold text-emerald-600 mt-1">0%</div>
+          <div class="w-full bg-slate-100 rounded-full h-1.5 mt-1.5">
+            <div id="stat-progress-bar" class="bg-emerald-500 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Application Round</div>
+          <div id="stat-round" class="text-lg sm:text-xl font-bold text-indigo-600 mt-1">Early Action</div>
+          <div class="text-xs text-slate-500 mt-0.5">Toggle in Checklist</div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav aria-label="Dashboard Tabs" class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm flex overflow-x-auto gap-1">
+        <button data-tab="matches" class="nav-tab flex-1 min-w-[130px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-brand-600 text-white shadow-sm">
+          <span>🎓</span><span>College Matches</span>
+        </button>
+        <button data-tab="profile" class="nav-tab flex-1 min-w-[130px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <span>📊</span><span>Profile & Stats</span>
+        </button>
+        <button data-tab="majors" class="nav-tab flex-1 min-w-[130px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <span>🧭</span><span>Major Explorer</span>
+        </button>
+        <button data-tab="checklist" class="nav-tab flex-1 min-w-[130px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <span>✅</span><span>Checklist & Timeline</span>
+        </button>
+        <button data-tab="essays" class="nav-tab flex-1 min-w-[130px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <span>💡</span><span>Essay Coach</span>
+        </button>
+      </nav>
+
+      <!-- ======================================================== -->
+      <!-- TAB 1: COLLEGE MATCHING ENGINE                           -->
+      <!-- ======================================================== -->
+      <div id="tab-matches" class="tab-panel space-y-5 tab-fade">
+        <!-- Honest Disclaimer Banner -->
+        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm text-blue-900">
+            <strong>Informational Guide Only:</strong> Match bands (Likely / Target / Reach) are calculated using transparent rules against sample admissions data. They are <strong>not guaranteed predictions</strong>. Colleges review applications holistically—always verify official data and deadlines on each university's website.
+          </div>
+          <button onclick="switchTab('profile')" class="shrink-0 px-3.5 py-2 rounded-xl bg-white text-brand-700 border border-blue-200 text-xs font-semibold hover:bg-blue-100 transition">
+            Edit My Stats
+          </button>
+        </div>
+
+        <!-- Filters Row -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center gap-3">
+          <div class="flex flex-wrap gap-1.5" id="band-filter-group">
+            <button data-band="ALL" class="band-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">All Bands</button>
+            <button data-band="Likely" class="band-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Likely</button>
+            <button data-band="Target" class="band-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-700">Target</button>
+            <button data-band="Reach" class="band-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700">Reach</button>
+            <button data-band="SAVED" class="band-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-brand-700 hover:bg-brand-50">★ My Saved List</button>
+          </div>
+          <div class="ml-auto flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <select id="filter-type" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="ALL">Public & Private</option>
+              <option value="Public">Public Only</option>
+              <option value="Private">Private Only</option>
+            </select>
+            <select id="filter-region" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="ALL">All U.S. Regions</option>
+              <option value="Northeast">Northeast</option>
+              <option value="Midwest">Midwest</option>
+              <option value="South">South</option>
+              <option value="West">West</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- College Cards Grid -->
+        <div id="college-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- TAB 2: STUDENT PROFILE & STATS FORM                      -->
+      <!-- ======================================================== -->
+      <div id="tab-profile" class="tab-panel hidden tab-fade">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm max-w-3xl mx-auto">
+          <div class="mb-6">
+            <h2 class="text-xl font-bold text-slate-900">Student Profile & Academic Stats</h2>
+            <p class="text-sm text-slate-500 mt-1">Adjust your profile below to immediately recalculate your college matches.</p>
+          </div>
+
+          <form id="profile-form" class="space-y-6">
+            <!-- GPA Slider + Number -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="input-gpa" class="text-sm font-semibold text-slate-800">Unweighted GPA (2.0 – 4.0)</label>
+                <span id="gpa-display" class="text-sm font-bold text-brand-600 bg-brand-50 px-2.5 py-0.5 rounded-lg">3.60</span>
+              </div>
+              <input id="input-gpa" type="range" min="2.0" max="4.0" step="0.05" value="3.6" class="w-full accent-brand-600 cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                <span>2.0</span><span>3.0</span><span>3.5</span><span>4.0</span>
+              </div>
+            </div>
+
+            <!-- Test Optional Toggle -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-4">
+              <label class="flex items-center justify-between cursor-pointer">
+                <div>
+                  <div class="text-sm font-semibold text-slate-800">Test-Optional Applicant</div>
+                  <div class="text-xs text-slate-500">Toggle ON if you plan to apply without submitting SAT or ACT scores.</div>
+                </div>
+                <input id="input-test-optional" type="checkbox" class="w-5 h-5 rounded" />
+              </label>
+
+              <div id="test-scores-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+                <div>
+                  <label for="input-sat" class="block text-xs font-semibold text-slate-700 mb-1">SAT Score (400 – 1600, optional)</label>
+                  <input id="input-sat" type="number" min="400" max="1600" step="10" placeholder="e.g., 1280"
+                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+                <div>
+                  <label for="input-act" class="block text-xs font-semibold text-slate-700 mb-1">ACT Score (1 – 36, optional)</label>
+                  <input id="input-act" type="number" min="1" max="36" step="1" placeholder="e.g., 28"
+                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Preferences -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="input-region" class="block text-sm font-semibold text-slate-800 mb-1">Preferred U.S. Region</label>
+                <select id="input-region" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                  <option value="Any">No Preference (Any Region)</option>
+                  <option value="Northeast">Northeast</option>
+                  <option value="Midwest">Midwest</option>
+                  <option value="South">South</option>
+                  <option value="West">West</option>
+                </select>
+              </div>
+              <div>
+                <label for="input-size" class="block text-sm font-semibold text-slate-800 mb-1">Preferred School Size</label>
+                <select id="input-size" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                  <option value="Any">No Preference (Any Size)</option>
+                  <option value="Small">Small (Under 5,000 students)</option>
+                  <option value="Medium">Medium (5,000 – 15,000 students)</option>
+                  <option value="Large">Large (15,000+ students)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Interest Tags -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-800 mb-2">Top Academic & Career Interests</label>
+              <div id="interest-tags-container" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+                Save Profile & Recalculate Matches
+              </button>
+              <button type="button" onclick="switchTab('matches')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">
+                View Matches
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- TAB 3: MAJOR EXPLORER                                    -->
+      <!-- ======================================================== -->
+      <div id="tab-majors" class="tab-panel hidden tab-fade space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm">
+          <div class="mb-6">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 mb-2">
+              Interactive Coach
+            </span>
+            <h2 class="text-xl font-bold text-slate-900">Discover Your Intended Major</h2>
+            <p class="text-sm text-slate-500 mt-1">Answer three quick reflection prompts to get 3–5 matching majors, typical classes, and colleges in our list known for them.</p>
+          </div>
+
+          <form id="major-form" class="space-y-5">
+            <div>
+              <label class="block text-sm font-semibold text-slate-800 mb-2">1. Which topics do you genuinely enjoy learning about?</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5" id="q-topics"></div>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-800 mb-2">2. Which type of school project sounded the most fun?</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="q-projects"></div>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-800 mb-2">3. What kind of real-world problem would you love to solve?</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="q-problems"></div>
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+              Recommend Majors
+            </button>
+          </form>
+        </div>
+
+        <!-- Recommendations Output -->
+        <div id="major-results" class="hidden space-y-4">
+          <h3 class="text-lg font-bold text-slate-900">Recommended Majors Based on Your Answers</h3>
+          <div id="major-results-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- TAB 4: APPLICATION CHECKLIST & TIMELINE                  -->
+      <!-- ======================================================== -->
+      <div id="tab-checklist" class="tab-panel hidden tab-fade space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Application Checklist & Timeline</h2>
+            <p class="text-sm text-slate-500 mt-1">Auto-generated from your saved colleges. Progress saves automatically in your browser.</p>
+          </div>
+          <!-- EA / RD Toggle -->
+          <div class="inline-flex bg-slate-100 p-1 rounded-xl shrink-0">
+            <button id="btn-round-ea" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition">Early Action (Nov)</button>
+            <button id="btn-round-rd" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition">Regular Decision (Jan)</button>
+          </div>
+        </div>
+
+        <!-- Verification Reminder -->
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-900">
+          <strong>Important Reminder:</strong> Always double-check exact application deadlines, supplemental essay prompts, test-optional policies, and AI-use rules directly on each university's official admissions website before submitting.
+        </div>
+
+        <!-- Overall Progress Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-semibold text-slate-800">Overall Completion</span>
+            <span id="checklist-progress-label" class="text-sm font-bold text-brand-600">0 / 0 tasks</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+            <div id="checklist-progress-bar" class="bg-brand-600 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- General Timeline Tasks -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 mb-3">Core Application Milestones</h3>
+          <div id="general-checklist" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Per-College Tasks -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-slate-900">Tasks for Your Saved Colleges</h3>
+            <button onclick="switchTab('matches')" class="text-xs font-semibold text-brand-600 hover:underline">+ Add Colleges</button>
+          </div>
+          <div id="saved-college-checklists" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- TAB 5: SAFE ESSAY BRAINSTORMING HELPER                   -->
+      <!-- ======================================================== -->
+      <div id="tab-essays" class="tab-panel hidden tab-fade space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm">
+          <div class="mb-5">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
+              Brainstorming Only • Academic Integrity First
+            </span>
+            <h2 class="text-xl font-bold text-slate-900">Safe Essay Brainstorming Coach</h2>
+            <p class="text-sm text-slate-500 mt-1">
+              This coach <strong>never writes or rewrites your essay</strong>. Instead, pick a common prompt to get Socratic reflection questions and structure tips so your story stays 100% yours.
+            </p>
+          </div>
+
+          <label for="essay-prompt-select" class="block text-sm font-semibold text-slate-800 mb-2">Choose a Common Application-Style Prompt</label>
+          <select id="essay-prompt-select" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 mb-6"></select>
+
+          <div id="essay-coach-output" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+              <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+                <span>🤔</span> Socratic Guiding Questions
+              </h3>
+              <ul id="essay-questions-list" class="space-y-3 text-sm text-slate-700 list-disc pl-5"></ul>
+            </div>
+            <div class="bg-brand-50 border border-brand-200 rounded-2xl p-5">
+              <h3 class="text-sm font-bold text-brand-900 mb-3 flex items-center gap-2">
+                <span>🧩</span> Outline & Structure Tips
+              </h3>
+              <ul id="essay-tips-list" class="space-y-3 text-sm text-brand-900 list-disc pl-5"></ul>
+            </div>
+          </div>
+
+          <!-- Personal Scratchpad -->
+          <div class="mt-6 pt-6 border-t border-slate-200">
+            <label for="essay-scratchpad" class="block text-sm font-semibold text-slate-800 mb-1">Your Private Brainstorming Notes (Saved Locally)</label>
+            <p class="text-xs text-slate-500 mb-2">Jot down quick bullet points or moments in your own words. Nothing is sent anywhere.</p>
+            <textarea id="essay-scratchpad" rows="4" placeholder="- A moment I changed my mind was...&#10;- Why this mattered to me..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div><strong>PathwayNav Demo</strong> — Client-side educational prototype using sample data.</div>
+      <div>Always verify official admissions requirements on each college's website.</div>
+    </div>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- JAVASCRIPT LOGIC                                             -->
+  <!-- ============================================================ -->
+  <script>
+    // ------------------------------------------------------------
+    // 1. BUILT-IN SAMPLE DATASET (18 Real Well-Known US Colleges)
+    // ------------------------------------------------------------
+    const COLLEGES = [
+      { id: 'stanford', name: 'Stanford University', state: 'CA', region: 'West', size: 'Medium', type: 'Private', acceptRate: 4, satMin: 1500, satMax: 1570, actMin: 34, actMax: 35, majors: ['Computer Science', 'Engineering', 'Biology', 'Business', 'Humanities'], url: 'https://admission.stanford.edu/' },
+      { id: 'mit', name: 'Massachusetts Institute of Technology', state: 'MA', region: 'Northeast', size: 'Small', type: 'Private', acceptRate: 5, satMin: 1510, satMax: 1580, actMin: 34, actMax: 36, majors: ['Computer Science', 'Engineering', 'Biology', 'Business'], url: 'https://mitadmissions.org/' },
+      { id: 'ucla', name: 'UCLA', state: 'CA', region: 'West', size: 'Large', type: 'Public', acceptRate: 9, satMin: 1380, satMax: 1540, actMin: 31, actMax: 35, majors: ['Biology', 'Psychology', 'Computer Science', 'Humanities', 'Design'], url: 'https://admission.ucla.edu/' },
+      { id: 'umich', name: 'University of Michigan', state: 'MI', region: 'Midwest', size: 'Large', type: 'Public', acceptRate: 18, satMin: 1350, satMax: 1530, actMin: 31, actMax: 34, majors: ['Business', 'Engineering', 'Psychology', 'Computer Science', 'Biology'], url: 'https://admissions.umich.edu/' },
+      { id: 'nyu', name: 'New York University', state: 'NY', region: 'Northeast', size: 'Large', type: 'Private', acceptRate: 12, satMin: 1440, satMax: 1550, actMin: 33, actMax: 35, majors: ['Business', 'Design', 'Humanities', 'Psychology', 'Computer Science'], url: 'https://www.nyu.edu/admissions.html' },
+      { id: 'uva', name: 'University of Virginia', state: 'VA', region: 'South', size: 'Large', type: 'Public', acceptRate: 17, satMin: 1390, satMax: 1520, actMin: 32, actMax: 34, majors: ['Business', 'Humanities', 'Biology', 'Computer Science', 'Psychology'], url: 'https://admission.virginia.edu/' },
+      { id: 'gt', name: 'Georgia Tech', state: 'GA', region: 'South', size: 'Large', type: 'Public', acceptRate: 16, satMin: 1390, satMax: 1530, actMin: 31, actMax: 35, majors: ['Engineering', 'Computer Science', 'Design', 'Business'], url: 'https://admission.gatech.edu/' },
+      { id: 'ut', name: 'UT Austin', state: 'TX', region: 'South', size: 'Large', type: 'Public', acceptRate: 29, satMin: 1240, satMax: 1470, actMin: 27, actMax: 33, majors: ['Business', 'Computer Science', 'Engineering', 'Biology', 'Design'], url: 'https://admissions.utexas.edu/' },
+      { id: 'uw', name: 'University of Washington', state: 'WA', region: 'West', size: 'Large', type: 'Public', acceptRate: 43, satMin: 1250, satMax: 1470, actMin: 28, actMax: 33, majors: ['Computer Science', 'Biology', 'Engineering', 'Psychology', 'Design'], url: 'https://admit.washington.edu/' },
+      { id: 'bu', name: 'Boston University', state: 'MA', region: 'Northeast', size: 'Large', type: 'Private', acceptRate: 11, satMin: 1390, satMax: 1510, actMin: 32, actMax: 34, majors: ['Business', 'Biology', 'Psychology', 'Humanities', 'Engineering'], url: 'https://www.bu.edu/admissions/' },
+      { id: 'wisc', name: 'UW–Madison', state: 'WI', region: 'Midwest', size: 'Large', type: 'Public', acceptRate: 43, satMin: 1280, satMax: 1470, actMin: 28, actMax: 32, majors: ['Biology', 'Business', 'Engineering', 'Psychology', 'Computer Science'], url: 'https://admissions.wisc.edu/' },
+      { id: 'uiuc', name: 'UIUC', state: 'IL', region: 'Midwest', size: 'Large', type: 'Public', acceptRate: 44, satMin: 1270, satMax: 1480, actMin: 27, actMax: 33, majors: ['Computer Science', 'Engineering', 'Business', 'Psychology'], url: 'https://admissions.illinois.edu/' },
+      { id: 'pennstate', name: 'Penn State University', state: 'PA', region: 'Northeast', size: 'Large', type: 'Public', acceptRate: 54, satMin: 1200, satMax: 1380, actMin: 26, actMax: 31, majors: ['Engineering', 'Business', 'Biology', 'Psychology'], url: 'https://admissions.psu.edu/' },
+      { id: 'osu', name: 'Ohio State University', state: 'OH', region: 'Midwest', size: 'Large', type: 'Public', acceptRate: 51, satMin: 1240, satMax: 1420, actMin: 27, actMax: 32, majors: ['Business', 'Engineering', 'Biology', 'Psychology', 'Design'], url: 'https://undergrad.osu.edu/' },
+      { id: 'asu', name: 'Arizona State University', state: 'AZ', region: 'West', size: 'Large', type: 'Public', acceptRate: 90, satMin: 1120, satMax: 1360, actMin: 22, actMax: 29, majors: ['Computer Science', 'Business', 'Engineering', 'Design', 'Psychology'], url: 'https://admission.asu.edu/' },
+      { id: 'cuboulder', name: 'CU Boulder', state: 'CO', region: 'West', size: 'Large', type: 'Public', acceptRate: 81, satMin: 1160, satMax: 1390, actMin: 25, actMax: 31, majors: ['Engineering', 'Business', 'Biology', 'Psychology', 'Humanities'], url: 'https://www.colorado.edu/admissions/' },
+      { id: 'scu', name: 'Santa Clara University', state: 'CA', region: 'West', size: 'Medium', type: 'Private', acceptRate: 44, satMin: 1320, satMax: 1480, actMin: 29, actMax: 33, majors: ['Business', 'Computer Science', 'Engineering', 'Psychology', 'Humanities'], url: 'https://www.scu.edu/admission/' },
+      { id: 'macalester', name: 'Macalester College', state: 'MN', region: 'Midwest', size: 'Small', type: 'Private', acceptRate: 28, satMin: 1360, satMax: 1500, actMin: 31, actMax: 34, majors: ['Humanities', 'Biology', 'Psychology', 'Computer Science'], url: 'https://www.macalester.edu/admissions/' }
+    ];
+
+    const ALL_INTERESTS = ['Computer Science', 'Biology', 'Business', 'Design', 'Engineering', 'Psychology', 'Humanities'];
+
+    // Major Explorer Question Data
+    const MAJOR_QUIZ = {
+      topics: [
+        { id: 'code', label: 'Coding, AI & Tech', tags: ['Computer Science', 'Engineering'] },
+        { id: 'health', label: 'Human Body & Nature', tags: ['Biology', 'Psychology'] },
+        { id: 'biz', label: 'Money, Strategy & Leadership', tags: ['Business'] },
+        { id: 'art', label: 'Visual Storytelling & UX', tags: ['Design', 'Humanities'] },
+        { id: 'build', label: 'Physics & Building Things', tags: ['Engineering'] },
+        { id: 'mind', label: 'Human Behavior & Writing', tags: ['Psychology', 'Humanities'] }
+      ],
+      projects: [
+        { id: 'p_app', label: 'Build a prototype app or robot', tags: ['Computer Science', 'Engineering'] },
+        { id: 'p_lab', label: 'Run a science lab experiment', tags: ['Biology'] },
+        { id: 'p_pitch', label: 'Pitch a startup or club fundraiser', tags: ['Business'] },
+        { id: 'p_design', label: 'Redesign a school poster or website', tags: ['Design'] },
+        { id: 'p_debate', label: 'Write an op-ed or lead a debate', tags: ['Humanities', 'Psychology'] }
+      ],
+      problems: [
+        { id: 'prob_climate', label: 'Clean energy & sustainable cities', tags: ['Engineering', 'Biology'] },
+        { id: 'prob_tech', label: 'Making software smarter & safer', tags: ['Computer Science', 'Design'] },
+        { id: 'prob_health', label: 'Mental health & medical breakthroughs', tags: ['Biology', 'Psychology'] },
+        { id: 'prob_econ', label: 'Growing fair, innovative companies', tags: ['Business'] },
+        { id: 'prob_comm', label: 'Storytelling, policy & education', tags: ['Humanities', 'Design'] }
+      ]
+    };
+
+    const MAJOR_DETAILS = {
+      'Computer Science': { desc: 'Study algorithms, software development, AI, and data systems.', courses: 'Data Structures, Discrete Math, Operating Systems, Machine Learning' },
+      'Engineering': { desc: 'Apply math and physics to design hardware, infrastructure, and energy systems.', courses: 'Statics, Circuits, Thermodynamics, CAD & Prototyping' },
+      'Biology': { desc: 'Explore living organisms from genetics and cells to ecosystems and medicine.', courses: 'Genetics, Organic Chemistry, Cell Biology, Ecology' },
+      'Business': { desc: 'Learn how organizations operate across finance, marketing, and strategy.', courses: 'Financial Accounting, Microeconomics, Marketing, Corporate Finance' },
+      'Design': { desc: 'Combine visual craft, empathy, and systems thinking for products and media.', courses: 'Typography, Interaction Design, Design Research, Prototyping' },
+      'Psychology': { desc: 'Investigate human cognition, emotion, development, and behavior.', courses: 'Cognitive Science, Research Methods, Social Psychology, Neuroscience' },
+      'Humanities': { desc: 'Examine history, literature, ethics, and culture to sharpen critical thinking.', courses: 'World Literature, Ethics, Political Philosophy, Rhetoric & Writing' }
+    };
+
+    const ESSAY_PROMPTS = [
+      {
+        id: 'identity',
+        title: 'Background, Identity, Interest, or Talent',
+        prompt: 'Some students have a background, identity, interest, or talent that is so meaningful they believe their application would be incomplete without it.',
+        questions: [
+          'What is one small, everyday scene that shows this part of you in action (instead of just describing it)?',
+          'How did this interest or background shape the way you treat other people or solve problems?',
+          'If you couldn’t use the obvious label (e.g., "athlete" or "musician"), how would you explain why it matters?'
+        ],
+        tips: [
+          'Hook: Open right inside a specific 30-second moment, not a broad life summary.',
+          'Middle: Connect that moment to 1–2 turning points where your perspective deepened.',
+          'Closing: Show how you will carry that mindset into your college community.'
+        ]
+      },
+      {
+        id: 'challenge',
+        title: 'Lessons from a Challenge or Failure',
+        prompt: 'The lessons we take from obstacles we encounter can be fundamental to later success. Recount a time when you faced a challenge, setback, or failure.',
+        questions: [
+          'What specific assumption did you have *before* the setback that turned out to be wrong?',
+          'What concrete action did you take after the initial disappointment?',
+          'How can a reader see that you act differently today because of this experience?'
+        ],
+        tips: [
+          'Keep the obstacle summary brief (about 25–30% of the essay).',
+          'Spend most of your word count on your reflection, choices, and growth.',
+          'Avoid neat "happily ever after" endings—honest ongoing growth feels more real.'
+        ]
+      },
+      {
+        id: 'curiosity',
+        title: 'A Topic or Idea That Captivates You',
+        prompt: 'Describe a topic, idea, or concept you find so engaging that it makes you lose all track of time.',
+        questions: [
+          'What was the very first question that pulled you down this rabbit hole?',
+          'How do you explore this topic outside of required class assignments?',
+          'What unsolved question about this topic still excites you?'
+        ],
+        tips: [
+          'Show your curiosity through specific books, projects, or experiments you actually tried.',
+          'Explain *why* it matters to you personally—not just textbook facts.',
+          'End by pointing toward what you want to keep investigating in college.'
+        ]
+      }
+    ];
+
+    // ------------------------------------------------------------
+    // 2. STATE & LOCALSTORAGE HELPERS
+    // ------------------------------------------------------------
+    const STORAGE_KEY = 'pathwaynav_demo_v1';
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) { /* ignore storage errors */ }
+      return { activeUserId: null, users: {} };
+    }
+
+    function saveStore(store) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {
+        showToast('Could not save to browser storage.', 'error');
+      }
+    }
+
+    let store = loadStore();
+    let currentBandFilter = 'ALL';
+
+    function getDefaultProfile(name, email) {
+      return {
+        id: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name,
+        email,
+        gpa: 3.6,
+        testOptional: false,
+        sat: 1280,
+        act: '',
+        region: 'Any',
+        size: 'Any',
+        interests: ['Computer Science', 'Business'],
+        savedColleges: ['uw', 'ut', 'scu'],
+        appRound: 'EA', // 'EA' or 'RD'
+        completedTasks: {},
+        scratchpad: ''
+      };
+    }
+
+    function getActiveUser() {
+      return store.activeUserId ? store.users[store.activeUserId] : null;
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        info: 'bg-slate-900 text-white',
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white'
+      };
+      el.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-sm font-medium pointer-events-auto transition-all duration-300`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    // ------------------------------------------------------------
+    // 3. ACT -> APPROXIMATE SAT CONVERTER & MATCHING RULES
+    // ------------------------------------------------------------
+    function actToSatApprox(act) {
+      const map = { 36: 1590, 35: 1540, 34: 1500, 33: 1460, 32: 1430, 31: 1400, 30: 1370, 29: 1340, 28: 1310, 27: 1280, 26: 1240, 25: 1210, 24: 1180, 23: 1140, 22: 1110, 21: 1080, 20: 1040 };
+      const v = Number(act);
+      if (map[v]) return map[v];
+      if (v >= 36) return 1590;
+      if (v < 20) return Math.max(400, 600 + v * 22);
+      return 1200;
+    }
+
+    function evaluateMatch(college, user) {
+      // Base score driven by acceptance rate & GPA
+      let score = 0;
+
+      // GPA component (centered around school selectivity)
+      const expectedGpa = college.acceptRate < 15 ? 3.92 : college.acceptRate < 35 ? 3.75 : college.acceptRate < 60 ? 3.5 : 3.15;
+      score += (user.gpa - expectedGpa) * 45;
+
+      // Test score component (only if NOT test-optional and user entered a score)
+      if (!user.testOptional) {
+        let userSat = Number(user.sat) || 0;
+        if (!userSat && user.act) userSat = actToSatApprox(user.act);
+        if (userSat >= 400) {
+          const midSat = (college.satMin + college.satMax) / 2;
+          score += (userSat - midSat) / 8;
+        }
+      }
+
+      // Selectivity cap: ultra-selective schools (<15% accept rate) are always Reach
+      let band = 'Target';
+      if (college.acceptRate < 15) {
+        band = 'Reach';
+      } else if (score >= 8 && college.acceptRate >= 40) {
+        band = 'Likely';
+      } else if (score <= -10 || college.acceptRate < 22) {
+        band = 'Reach';
+      } else {
+        band = 'Target';
+      }
+
+      // Preference bonuses for sorting
+      let fitBonus = 0;
+      if (user.region !== 'Any' && college.region === user.region) fitBonus += 10;
+      if (user.size !== 'Any' && college.size === user.size) fitBonus += 8;
+      const majorHits = college.majors.filter(m => user.interests.includes(m)).length;
+      fitBonus += majorHits * 5;
+
+      return { band, fitScore: score + fitBonus, majorHits };
+    }
+
+    // ------------------------------------------------------------
+    // 4. UI RENDERING
+    // ------------------------------------------------------------
+    function renderLoginView() {
+      document.getElementById('view-login').classList.remove('hidden');
+      document.getElementById('view-dashboard').classList.add('hidden');
+      document.getElementById('header-user-controls').classList.add('hidden');
+
+      const users = Object.values(store.users);
+      const sec = document.getElementById('saved-profiles-section');
+      const list = document.getElementById('saved-profiles-list');
+      list.innerHTML = '';
+
+      if (users.length > 0) {
+        sec.classList.remove('hidden');
+        users.forEach(u => {
+          const btn = document.createElement('button');
+          btn.className = 'w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50 transition flex items-center justify-between gap-2';
+          btn.innerHTML = `
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(u.name)}</div>
+              <div class="text-xs text-slate-500 truncate">${escapeHtml(u.email)} • ${u.savedColleges.length} saved</div>
+            </div>
+            <span class="text-xs font-semibold text-brand-600 shrink-0">Open →</span>
+          `;
+          btn.onclick = () => {
+            store.activeUserId = u.id;
+            saveStore(store);
+            renderDashboard();
+          };
+          list.appendChild(btn);
+        });
+      } else {
+        sec.classList.add('hidden');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function renderDashboard() {
+      const user = getActiveUser();
+      if (!user) return renderLoginView();
+
+      document.getElementById('view-login').classList.add('hidden');
+      document.getElementById('view-dashboard').classList.remove('hidden');
+      const ctrl = document.getElementById('header-user-controls');
+      ctrl.classList.remove('hidden');
+      ctrl.classList.add('flex');
+
+      document.getElementById('header-username').textContent = user.name;
+      document.getElementById('header-avatar').textContent = (user.name || 'S')[0].toUpperCase();
+
+      updateSummaryBar();
+      renderProfileForm();
+      renderColleges();
+      renderMajorQuiz();
+      renderChecklist();
+      renderEssayCoach();
+    }
+
+    function updateSummaryBar() {
+      const user = getActiveUser();
+      document.getElementById('stat-gpa').textContent = `GPA ${Number(user.gpa).toFixed(2)}`;
+      if (user.testOptional) {
+        document.getElementById('stat-test').textContent = 'Test-Optional';
+      } else if (user.sat) {
+        document.getElementById('stat-test').textContent = `SAT ${user.sat}`;
+      } else if (user.act) {
+        document.getElementById('stat-test').textContent = `ACT ${user.act}`;
+      } else {
+        document.getElementById('stat-test').textContent = 'No Score Entered';
+      }
+      document.getElementById('stat-saved-count').textContent = user.savedColleges.length;
+      document.getElementById('stat-round').textContent = user.appRound === 'EA' ? 'Early Action' : 'Regular Decision';
+
+      const { done, total } = getChecklistCounts(user);
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById('stat-progress').textContent = `${pct}%`;
+      document.getElementById('stat-progress-bar').style.width = `${pct}%`;
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'nav-tab flex-1 min-w-[130px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-brand-600 text-white shadow-sm';
+        } else {
+          btn.className = 'nav-tab flex-1 min-w-[130px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-slate-100';
+        }
+      });
+    }
+
+    function renderProfileForm() {
+      const user = getActiveUser();
+      const gpaEl = document.getElementById('input-gpa');
+      gpaEl.value = user.gpa;
+      document.getElementById('gpa-display').textContent = Number(user.gpa).toFixed(2);
+      document.getElementById('input-test-optional').checked = !!user.testOptional;
+      document.getElementById('test-scores-container').classList.toggle('opacity-50', !!user.testOptional);
+      document.getElementById('input-sat').disabled = !!user.testOptional;
+      document.getElementById('input-act').disabled = !!user.testOptional;
+      document.getElementById('input-sat').value = user.sat || '';
+      document.getElementById('input-act').value = user.act || '';
+      document.getElementById('input-region').value = user.region || 'Any';
+      document.getElementById('input-size').value = user.size || 'Any';
+
+      const container = document.getElementById('interest-tags-container');
+      container.innerHTML = '';
+      ALL_INTERESTS.forEach(tag => {
+        const active = user.interests.includes(tag);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = tag;
+        btn.className = active
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-600 text-white border border-brand-600 transition cursor-pointer'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition cursor-pointer';
+        btn.onclick = () => {
+          if (user.interests.includes(tag)) {
+            user.interests = user.interests.filter(t => t !== tag);
+          } else {
+            user.interests.push(tag);
+          }
+          renderProfileForm();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderColleges() {
+      const user = getActiveUser();
+      const typeFilter = document.getElementById('filter-type').value;
+      const regionFilter = document.getElementById('filter-region').value;
+      const grid = document.getElementById('college-grid');
+      grid.innerHTML = '';
+
+      const enriched = COLLEGES.map(c => ({ ...c, ...evaluateMatch(c, user) }))
+        .sort((a, b) => b.fitScore - a.fitScore)
+        .filter(c => {
+          if (currentBandFilter === 'SAVED') return user.savedColleges.includes(c.id);
+          if (currentBandFilter !== 'ALL' && c.band !== currentBandFilter) return false;
+          if (typeFilter !== 'ALL' && c.type !== typeFilter) return false;
+          if (regionFilter !== 'ALL' && c.region !== regionFilter) return false;
+          return true;
+        });
+
+      if (enriched.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No colleges match your current filters. Try switching bands or clearing filters.</div>`;
+        return;
+      }
+
+      enriched.forEach(c => {
+        const saved = user.savedColleges.includes(c.id);
+        const badgeStyle = c.band === 'Likely'
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : c.band === 'Target'
+            ? 'bg-amber-50 text-amber-800 border-amber-200'
+            : 'bg-rose-50 text-rose-700 border-rose-200';
+
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between hover:border-brand-300 transition';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeStyle}">${c.band}</span>
+              <span class="text-xs font-medium text-slate-500">${c.type} • ${c.size}</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(c.name)}</h3>
+            <p class="text-xs text-slate-500 mt-0.5">${c.state} (${c.region}) • ~${c.acceptRate}% sample admit rate</p>
+            <div class="grid grid-cols-2 gap-2 mt-3 p-2.5 rounded-xl bg-slate-50 text-xs">
+              <div><span class="text-slate-400 block">Mid-50% SAT</span><strong class="text-slate-800">${c.satMin}–${c.satMax}</strong></div>
+              <div><span class="text-slate-400 block">Mid-50% ACT</span><strong class="text-slate-800">${c.actMin}–${c.actMax}</strong></div>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              ${c.majors.slice(0, 4).map(m => `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${user.interests.includes(m) ? 'bg-brand-50 text-brand-700 border border-brand-200' : 'bg-slate-100 text-slate-600'}">${m}</span>`).join('')}
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-brand-600 hover:underline">
+              Official Site ↗
+            </a>
+            <button data-save-id="${c.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${saved ? 'bg-brand-600 text-white hover:bg-brand-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              ${saved ? '★ Saved' : '☆ Save to My List'}
+            </button>
+          </div>
+        `;
+        card.querySelector('[data-save-id]').onclick = () => {
+          if (user.savedColleges.includes(c.id)) {
+            user.savedColleges = user.savedColleges.filter(id => id !== c.id);
+            showToast(`Removed ${c.name} from your list.`);
+          } else {
+            user.savedColleges.push(c.id);
+            showToast(`Saved ${c.name} to your list!`, 'success');
+          }
+          saveStore(store);
+          updateSummaryBar();
+          renderColleges();
+          renderChecklist();
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function renderMajorQuiz() {
+      const renderGroup = (elId, items, name) => {
+        const el = document.getElementById(elId);
+        if (el.children.length > 0) return; // already initialized
+        items.forEach(item => {
+          const label = document.createElement('label');
+          label.className = 'flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 cursor-pointer text-sm text-slate-700 transition';
+          label.innerHTML = `<input type="checkbox" name="${name}" value="${item.tags.join(',')}" class="w-4 h-4 rounded" /><span>${item.label}</span>`;
+          el.appendChild(label);
+        });
+      };
+      renderGroup('q-topics', MAJOR_QUIZ.topics, 'm_topics');
+      renderGroup('q-projects', MAJOR_QUIZ.projects, 'm_projects');
+      renderGroup('q-problems', MAJOR_QUIZ.problems, 'm_problems');
+    }
+
+    function getCoreTasks(round) {
+      const deadlineNote = round === 'EA' ? 'Target: Early Nov' : 'Target: Early Jan';
+      return [
+        { id: 'core_list', title: 'Finalize a balanced list of Likely, Target, and Reach schools', when: 'Sep – Oct' },
+        { id: 'core_recs', title: 'Ask 2 teachers for letters of recommendation', when: 'Sep' },
+        { id: 'core_essay', title: 'Brainstorm & draft your main personal statement', when: 'Sep – Oct' },
+        { id: 'core_transcript', title: 'Request official high school transcripts', when: 'Oct' },
+        { id: 'core_fafsa', title: 'Review financial aid / scholarship forms with family', when: 'Oct – Dec' },
+        { id: 'core_submit', title: `Submit applications (${deadlineNote})`, when: round === 'EA' ? 'Nov 1' : 'Jan 1' }
+      ];
+    }
+
+    function getChecklistCounts(user) {
+      const core = getCoreTasks(user.appRound);
+      let total = core.length + user.savedColleges.length * 2;
+      let done = core.filter(t => user.completedTasks[t.id]).length;
+      user.savedColleges.forEach(cid => {
+        if (user.completedTasks[`${cid}_prompt`]) done++;
+        if (user.completedTasks[`${cid}_verify`]) done++;
+      });
+      return { done, total };
+    }
+
+    function renderChecklist() {
+      const user = getActiveUser();
+      const eaBtn = document.getElementById('btn-round-ea');
+      const rdBtn = document.getElementById('btn-round-rd');
+      if (user.appRound === 'EA') {
+        eaBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm';
+        rdBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-900';
+      } else {
+        rdBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm';
+        eaBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-900';
+      }
+
+      const { done, total } = getChecklistCounts(user);
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById('checklist-progress-label').textContent = `${done} / ${total} tasks (${pct}%)`;
+      document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
+
+      // General tasks
+      const genContainer = document.getElementById('general-checklist');
+      genContainer.innerHTML = '';
+      getCoreTasks(user.appRound).forEach(t => {
+        const checked = !!user.completedTasks[t.id];
+        const row = document.createElement('label');
+        row.className = `flex items-start gap-3 p-3 rounded-xl border ${checked ? 'bg-slate-50 border-slate-200 text-slate-400' : 'bg-white border-slate-200 hover:border-brand-300 text-slate-800'} cursor-pointer transition`;
+        row.innerHTML = `
+          <input type="checkbox" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded" />
+          <div class="flex-1 text-sm">
+            <span class="${checked ? 'line-through' : 'font-medium'}">${t.title}</span>
+          </div>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 shrink-0">${t.when}</span>
+        `;
+        row.querySelector('input').onchange = (e) => {
+          user.completedTasks[t.id] = e.target.checked;
+          saveStore(store);
+          updateSummaryBar();
+          renderChecklist();
+        };
+        genContainer.appendChild(row);
+      });
+
+      // Saved college tasks
+      const savedContainer = document.getElementById('saved-college-checklists');
+      savedContainer.innerHTML = '';
+      if (user.savedColleges.length === 0) {
+        savedContainer.innerHTML = `<p class="text-sm text-slate-500">You haven't saved any colleges yet. Go to <strong>College Matches</strong> to add schools.</p>`;
+        return;
+      }
+
+      user.savedColleges.forEach(cid => {
+        const c = COLLEGES.find(x => x.id === cid);
+        if (!c) return;
+        const box = document.createElement('div');
+        box.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5';
+        const t1Key = `${cid}_prompt`;
+        const t2Key = `${cid}_verify`;
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-bold text-slate-900">${escapeHtml(c.name)} <span class="text-xs font-normal text-slate-500">(${c.state})</span></h4>
+            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-brand-600 hover:underline">Official Site ↗</a>
+          </div>
+          <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer">
+            <input type="checkbox" data-task="${t1Key}" ${user.completedTasks[t1Key] ? 'checked' : ''} class="w-4 h-4 rounded" />
+            <span class="${user.completedTasks[t1Key] ? 'line-through text-slate-400' : ''}">Review supplemental essay prompts</span>
+          </label>
+          <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer">
+            <input type="checkbox" data-task="${t2Key}" ${user.completedTasks[t2Key] ? 'checked' : ''} class="w-4 h-4 rounded" />
+            <span class="${user.completedTasks[t2Key] ? 'line-through text-slate-400' : ''}">Verify exact ${user.appRound === 'EA' ? 'Early Action' : 'Regular Decision'} deadline & AI policy</span>
+          </label>
+        `;
+        box.querySelectorAll('input[data-task]').forEach(inp => {
+          inp.onchange = (e) => {
+            user.completedTasks[e.target.dataset.task] = e.target.checked;
+            saveStore(store);
+            updateSummaryBar();
+            renderChecklist();
+          };
+        });
+        savedContainer.appendChild(box);
+      });
+    }
+
+    function renderEssayCoach() {
+      const sel = document.getElementById('essay-prompt-select');
+      if (sel.children.length === 0) {
+        ESSAY_PROMPTS.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = p.title;
+          sel.appendChild(opt);
+        });
+      }
+      const selected = ESSAY_PROMPTS.find(p => p.id === sel.value) || ESSAY_PROMPTS[0];
+      document.getElementById('essay-questions-list').innerHTML = selected.questions.map(q => `<li>${q}</li>`).join('');
+      document.getElementById('essay-tips-list').innerHTML = selected.tips.map(t => `<li>${t}</li>`).join('');
+
+      const user = getActiveUser();
+      const pad = document.getElementById('essay-scratchpad');
+      pad.value = user.scratchpad || '';
+    }
+
+    // ------------------------------------------------------------
+    // 5. EVENT LISTENERS
+    // ------------------------------------------------------------
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('login-name').value.trim();
+      const email = document.getElementById('login-email').value.trim();
+      if (!name || !email) return;
+
+      const existing = Object.values(store.users).find(u => u.email.toLowerCase() === email.toLowerCase());
+      if (existing) {
+        existing.name = name;
+        store.activeUserId = existing.id;
+        showToast(`Welcome back, ${name}!`, 'success');
+      } else {
+        const profile = getDefaultProfile(name, email);
+        store.users[profile.id] = profile;
+        store.activeUserId = profile.id;
+        showToast(`Created local demo profile for ${name}.`, 'success');
+      }
+      saveStore(store);
+      renderDashboard();
+    });
+
+    document.getElementById('btn-switch-profile').addEventListener('click', renderLoginView);
+    document.getElementById('btn-logout').addEventListener('click', () => {
+      store.activeUserId = null;
+      saveStore(store);
+      showToast('Signed out of local demo.');
+      renderLoginView();
+    });
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('.band-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentBandFilter = btn.dataset.band;
+        document.querySelectorAll('.band-btn').forEach(b => {
+          b.className = b === btn
+            ? 'band-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white'
+            : 'band-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+        renderColleges();
+      });
+    });
+
+    document.getElementById('filter-type').addEventListener('change', renderColleges);
+    document.getElementById('filter-region').addEventListener('change', renderColleges);
+
+    document.getElementById('input-gpa').addEventListener('input', (e) => {
+      document.getElementById('gpa-display').textContent = Number(e.target.value).toFixed(2);
+    });
+
+    document.getElementById('input-test-optional').addEventListener('change', (e) => {
+      const off = e.target.checked;
+      document.getElementById('test-scores-container').classList.toggle('opacity-50', off);
+      document.getElementById('input-sat').disabled = off;
+      document.getElementById('input-act').disabled = off;
+    });
+
+    document.getElementById('profile-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = getActiveUser();
+      user.gpa = parseFloat(document.getElementById('input-gpa').value);
+      user.testOptional = document.getElementById('input-test-optional').checked;
+      user.sat = document.getElementById('input-sat').value ? Number(document.getElementById('input-sat').value) : '';
+      user.act = document.getElementById('input-act').value ? Number(document.getElementById('input-act').value) : '';
+      user.region = document.getElementById('input-region').value;
+      user.size = document.getElementById('input-size').value;
+      saveStore(store);
+      updateSummaryBar();
+      renderColleges();
+      showToast('Profile saved & matches updated!', 'success');
+      switchTab('matches');
+    });
+
+    document.getElementById('major-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const scores = {};
+      document.querySelectorAll('#major-form input[type="checkbox"]:checked').forEach(cb => {
+        cb.value.split(',').forEach(tag => {
+          scores[tag] = (scores[tag] || 0) + 1;
+        });
+      });
+
+      const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]);
+      if (ranked.length === 0) {
+        showToast('Select at least one option to get major recommendations.', 'error');
+        return;
+      }
+
+      const grid = document.getElementById('major-results-grid');
+      grid.innerHTML = '';
+      ranked.forEach(major => {
+        const info = MAJOR_DETAILS[major];
+        const strongSchools = COLLEGES.filter(c => c.majors.includes(major)).slice(0, 4).map(c => c.name).join(', ');
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm';
+        card.innerHTML = `
+          <div class="text-base font-bold text-indigo-900">${major}</div>
+          <p class="text-sm text-slate-600 mt-1">${info.desc}</p>
+          <div class="mt-3 text-xs text-slate-700"><strong>Typical Courses:</strong> ${info.courses}</div>
+          <div class="mt-2 text-xs text-brand-700"><strong>Strong in our list:</strong> ${strongSchools}</div>
+        `;
+        grid.appendChild(card);
+      });
+      document.getElementById('major-results').classList.remove('hidden');
+      showToast('Generated your major recommendations!', 'success');
+    });
+
+    document.getElementById('btn-round-ea').addEventListener('click', () => {
+      const user = getActiveUser();
+      user.appRound = 'EA';
+      saveStore(store);
+      updateSummaryBar();
+      renderChecklist();
+    });
+
+    document.getElementById('btn-round-rd').addEventListener('click', () => {
+      const user = getActiveUser();
+      user.appRound = 'RD';
+      saveStore(store);
+      updateSummaryBar();
+      renderChecklist();
+    });
+
+    document.getElementById('essay-prompt-select').addEventListener('change', renderEssayCoach);
+    document.getElementById('essay-scratchpad').addEventListener('input', (e) => {
+      const user = getActiveUser();
+      if (!user) return;
+      user.scratchpad = e.target.value;
+      saveStore(store);
+    });
+
+    // Boot app
+    if (getActiveUser()) {
+      renderDashboard();
+    } else {
+      renderLoginView();
+    }
+  </script>
+</body>
+</html>
