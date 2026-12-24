@@ -572,7 +572,7 @@
             <p class="text-sm text-slate-500 mt-1">Click any saved college card to open its campus visual, tour video, U.S. map pin, essay prompts, and auto-saving draft editor.</p>
           </div>
           <button onclick="switchTab('matches')" class="px-4 py-2 rounded-xl bg-electric-soft border border-electric-border text-electric text-xs font-bold hover:bg-electric hover:text-white transition cursor-pointer self-start sm:self-auto">
-            + Browse All 18 Schools
+            + Browse Schools
           </button>
         </div>
 
@@ -894,9 +894,6 @@
   <!-- JAVASCRIPT ENGINE                                                   -->
   <!-- =================================================================== -->
   <script>
-    // -------------------------------------------------------------------
-    // 1. EXPANDED COLLEGE DIRECTORY (Autofillable + Preloaded Schools)
-    // -------------------------------------------------------------------
     const EXTRA_AUTOFILL_COLLEGES = [
       {
         id: 'usc', name: 'USC (Univ. of Southern California)', mono: 'USC', bg: '#990000', fg: '#FFCC00', loc: 'Los Angeles, CA', tier: 'Highly Selective', acceptRate: 10, satMid: 1490, targetCtx: 3.88, majors: ['Business', 'Design', 'Computer Science', 'Psychology'], url: 'https://admission.usc.edu/',
@@ -962,158 +959,6 @@
       }
     ];
 
-    function getDefaultFinishDate() {
-      const year = Number(state?.gradYear) || 2027;
-      return `${year - 1}-11-01`;
-    }
-
-    function formatShortDate(isoStr) {
-      if (!isoStr) return 'Nov 1';
-      const parts = isoStr.split('-').map(Number);
-      if (parts.length !== 3) return isoStr;
-      const d = new Date(parts[0], parts[1] - 1, parts[2]);
-      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    }
-
-    function getTargetDueDateLabel(college) {
-      const customFinish = state.targetFinishDate || getDefaultFinishDate();
-      return formatShortDate(customFinish);
-    }
-
-    // -------------------------------------------------------------------
-    // 2. STATE & CONTEXTUAL GPA ENGINE
-    // -------------------------------------------------------------------
-    const STORAGE_KEY = 'pathways_app_state_v1';
-    const DEFAULT_STATE = {
-      hasProfile: false,
-      name: 'Alex Rivera',
-      gradYear: '2027',
-      targetFinishDate: '2026-11-01',
-      gpa: 3.60,
-      sat: 1340,
-      act: '',
-      testOptional: false,
-      schoolComp: 'strong',   // standard | strong | hyper
-      courseRigor: 'mixed',   // standard | mixed | max
-      major: 'Computer Science',
-      addedCollegeIds: [],
-      saved: ['uw', 'ut', 'asu'],
-      appRound: 'EA',
-      doneTasks: {},
-      essayDrafts: {}
-    };
-
-    let state = (() => {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return saved ? {
-          ...DEFAULT_STATE,
-          ...saved,
-          targetFinishDate: saved.targetFinishDate || `${(Number(saved.gradYear) || 2027) - 1}-11-01`,
-          addedCollegeIds: Array.isArray(saved.addedCollegeIds) ? saved.addedCollegeIds : [],
-          essayDrafts: saved.essayDrafts || {}
-        } : { ...DEFAULT_STATE };
-      } catch {
-        return { ...DEFAULT_STATE };
-      }
-    })();
-
-    function getAllCatalogColleges() {
-      return [...COLLEGES, ...EXTRA_AUTOFILL_COLLEGES];
-    }
-
-    function getAllColleges() {
-      const addedSet = new Set(state.addedCollegeIds || []);
-      return getAllCatalogColleges().filter(c => !EXTRA_AUTOFILL_COLLEGES.some(e => e.id === c.id) || addedSet.has(c.id));
-    }
-
-    // Autofill search and add a college with its crest, colors, location, essays, and target due date
-    function handleAutofillInput() {
-      const input = document.getElementById('autofill-college-input');
-      const dropdown = document.getElementById('autofill-dropdown');
-      const statusEl = document.getElementById('autofill-status-msg');
-      if (!input || !dropdown) return;
-
-      const query = input.value.trim().toLowerCase();
-      const allCatalog = getAllCatalogColleges();
-      const activeIds = new Set(getAllColleges().map(c => c.id));
-      const dueLabel = getTargetDueDateLabel();
-
-      const matches = allCatalog.filter(c => {
-        if (!query) return !activeIds.has(c.id);
-        return (
-          c.name.toLowerCase().includes(query) ||
-          c.mono.toLowerCase().includes(query) ||
-          c.loc.toLowerCase().includes(query) ||
-          (c.majors || []).some(m => m.toLowerCase().includes(query))
-        );
-      }).slice(0, 6);
-
-      if (!matches.length) {
-        dropdown.innerHTML = `<div class="p-3.5 text-xs text-slate-500">No matching colleges in the autofill list for "<strong>${input.value.trim()}</strong>". Try USC, Cal Poly, Santa Clara, Duke, Cornell, or UC San Diego.</div>`;
-        dropdown.classList.remove('hidden');
-        if (statusEl) statusEl.textContent = 'Tip: Pick a school from the dropdown to add it automatically.';
-        return;
-      }
-
-      dropdown.innerHTML = matches.map(c => {
-        const alreadyAdded = activeIds.has(c.id);
-        const essayCount = (c.prompts || []).length;
-        return `
-          <button type="button" onclick="selectAutofillCollege('${c.id}')"
-            class="w-full p-3 text-left hover:bg-electric-soft/70 flex items-center justify-between gap-3 transition cursor-pointer">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-lg flex items-center justify-center font-display font-bold text-xs shrink-0 border border-black/10"
-                   style="background-color: ${c.bg}; color: ${c.fg};">
-                ${c.mono}
-              </div>
-              <div class="min-w-0">
-                <div class="text-sm font-bold text-navy truncate">${c.name}</div>
-                <div class="text-[11px] text-slate-500 truncate">${c.loc} • ${essayCount} ${essayCount === 1 ? 'essay' : 'essays'} • Due ${dueLabel}</div>
-              </div>
-            </div>
-            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 ${alreadyAdded ? 'bg-slate-100 text-slate-600' : 'bg-electric text-white'}">
-              ${alreadyAdded ? 'View' : '+ Add'}
-            </span>
-          </button>
-        `;
-      }).join('');
-      dropdown.classList.remove('hidden');
-      if (statusEl) statusEl.textContent = `${matches.length} autofill option${matches.length === 1 ? '' : 's'} shown • Target due date: ${dueLabel}`;
-    }
-
-    function selectAutofillCollege(id) {
-      const school = getAllCatalogColleges().find(c => c.id === id);
-      if (!school) return;
-
-      state.addedCollegeIds = Array.isArray(state.addedCollegeIds) ? state.addedCollegeIds : [];
-      const isExtra = EXTRA_AUTOFILL_COLLEGES.some(e => e.id === id);
-      if (isExtra && !state.addedCollegeIds.includes(id)) {
-        state.addedCollegeIds.push(id);
-      }
-
-      const input = document.getElementById('autofill-college-input');
-      const dropdown = document.getElementById('autofill-dropdown');
-      const searchInput = document.getElementById('match-search');
-      if (input) input.value = '';
-      if (dropdown) dropdown.classList.add('hidden');
-      if (searchInput) searchInput.value = '';
-
-      persist();
-      refreshDashboard();
-      showToast(`${school.name} is ready in your college list (Due ${getTargetDueDateLabel(school)})!`, 'success');
-    }
-
-    document.addEventListener('click', (e) => {
-      const input = document.getElementById('autofill-college-input');
-      const dropdown = document.getElementById('autofill-dropdown');
-      if (!input || !dropdown) return;
-      if (!input.contains(e.target) && !dropdown.contains(e.target)) {
-        dropdown.classList.add('hidden');
-      }
-    });
-
-    // Core data & helper definitions
     const MAJORS = ['Computer Science', 'Engineering', 'Biology', 'Business', 'Psychology', 'Design', 'Humanities'];
 
     const QUIZ_QS = [
@@ -1255,9 +1100,74 @@
       }
     ];
 
+    const STORAGE_KEY = 'pathways_app_state_v1';
+    const DEFAULT_STATE = {
+      hasProfile: false,
+      name: 'Alex Rivera',
+      gradYear: '2027',
+      targetFinishDate: '2026-11-01',
+      gpa: 3.60,
+      sat: 1340,
+      act: '',
+      testOptional: false,
+      schoolComp: 'strong',
+      courseRigor: 'mixed',
+      major: 'Computer Science',
+      addedCollegeIds: [],
+      saved: ['uw', 'ut', 'asu'],
+      appRound: 'EA',
+      doneTasks: {},
+      taskStatusOverrides: {},
+      essayDrafts: {}
+    };
+
+    let state = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return saved ? {
+          ...DEFAULT_STATE,
+          ...saved,
+          targetFinishDate: saved.targetFinishDate || `${(Number(saved.gradYear) || 2027) - 1}-11-01`,
+          addedCollegeIds: Array.isArray(saved.addedCollegeIds) ? saved.addedCollegeIds : [],
+          taskStatusOverrides: saved.taskStatusOverrides || {},
+          essayDrafts: saved.essayDrafts || {}
+        } : { ...DEFAULT_STATE };
+      } catch {
+        return { ...DEFAULT_STATE };
+      }
+    })();
+
     let obStep = 1;
     let activeBand = 'ALL';
     let activeDetailCollegeId = null;
+    let coachInitialized = false;
+
+    function getDefaultFinishDate() {
+      const year = Number(state?.gradYear) || 2027;
+      return `${year - 1}-11-01`;
+    }
+
+    function formatShortDate(isoStr) {
+      if (!isoStr) return 'Nov 1';
+      const parts = isoStr.split('-').map(Number);
+      if (parts.length !== 3) return isoStr;
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+
+    function getTargetDueDateLabel() {
+      const customFinish = state.targetFinishDate || getDefaultFinishDate();
+      return formatShortDate(customFinish);
+    }
+
+    function getAllCatalogColleges() {
+      return [...COLLEGES, ...EXTRA_AUTOFILL_COLLEGES];
+    }
+
+    function getAllColleges() {
+      const addedSet = new Set(state.addedCollegeIds || []);
+      return getAllCatalogColleges().filter(c => !EXTRA_AUTOFILL_COLLEGES.some(e => e.id === c.id) || addedSet.has(c.id));
+    }
 
     function persist() {
       try {
@@ -1371,9 +1281,6 @@
       m.classList.remove('flex');
     }
 
-    // -------------------------------------------------------------------
-    // 4. STAGE 2: ONBOARDING FLOW
-    // -------------------------------------------------------------------
     function startOnboarding() {
       obStep = 1;
       showStage('stage-onboarding');
@@ -1401,14 +1308,12 @@
       document.getElementById('ob-act').value = state.act || '';
       updateObTestOptUI();
 
-      // Graduation Year chips
       const yBox = document.getElementById('ob-year-chips');
       yBox.innerHTML = ['2026', '2027', '2028', '2029'].map(y => `
         <button type="button" onclick="state.gradYear='${y}'; renderOnboardingUI();"
           class="py-2.5 rounded-xl text-sm font-bold border transition cursor-pointer ${state.gradYear === y ? 'bg-electric text-white border-electric' : 'bg-white text-navy border-slate-300 hover:border-electric'}">${y}</button>
       `).join('');
 
-      // Competitiveness options
       const compData = [
         { id: 'standard', title: 'Standard', desc: 'Typical public or private high school.' },
         { id: 'strong', title: 'Strong / Magnet', desc: 'Competitive suburban or magnet program.' },
@@ -1422,7 +1327,6 @@
         </button>
       `).join('');
 
-      // Rigor options
       const rigorData = [
         { id: 'standard', title: 'Standard', desc: 'Mostly regular-level classes.' },
         { id: 'mixed', title: 'Mixed Honors / AP', desc: 'Several Honors, AP, or dual-enrollment.' },
@@ -1436,7 +1340,6 @@
         </button>
       `).join('');
 
-      // Major chips
       document.getElementById('ob-major-chips').innerHTML = MAJORS.map(m => `
         <button type="button" onclick="state.major='${m}'; renderOnboardingUI();"
           class="px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer ${state.major === m ? 'bg-electric text-white border-electric' : 'bg-white text-navy border-slate-300 hover:border-electric'}">${m}</button>
@@ -1519,9 +1422,6 @@
       openDashboard();
     }
 
-    // -------------------------------------------------------------------
-    // 5. MAJOR QUIZ (SHARED BY ONBOARDING & DASHBOARD)
-    // -------------------------------------------------------------------
     function buildQuiz(containerId, prefix) {
       const el = document.getElementById(containerId);
       el.innerHTML = QUIZ_QS.map((item, qi) => `
@@ -1575,9 +1475,6 @@
       }
     }
 
-    // -------------------------------------------------------------------
-    // 6. STAGE 3: FULL SIDEBAR DASHBOARD
-    // -------------------------------------------------------------------
     function openDashboard() {
       showStage('stage-dashboard');
       buildQuiz('dash-quiz-list', 'dq');
@@ -1617,6 +1514,91 @@
       renderChecklist();
     }
 
+    function handleAutofillInput() {
+      const input = document.getElementById('autofill-college-input');
+      const dropdown = document.getElementById('autofill-dropdown');
+      const statusEl = document.getElementById('autofill-status-msg');
+      if (!input || !dropdown) return;
+
+      const query = input.value.trim().toLowerCase();
+      const allCatalog = getAllCatalogColleges();
+      const activeIds = new Set(getAllColleges().map(c => c.id));
+      const dueLabel = getTargetDueDateLabel();
+
+      const matches = allCatalog.filter(c => {
+        if (!query) return !activeIds.has(c.id);
+        return (
+          c.name.toLowerCase().includes(query) ||
+          c.mono.toLowerCase().includes(query) ||
+          c.loc.toLowerCase().includes(query) ||
+          (c.majors || []).some(m => m.toLowerCase().includes(query))
+        );
+      }).slice(0, 6);
+
+      if (!matches.length) {
+        dropdown.innerHTML = `<div class="p-3.5 text-xs text-slate-500">No matching colleges in the autofill list for "<strong>${input.value.trim()}</strong>". Try USC, Cal Poly, Santa Clara, Duke, Cornell, or UC San Diego.</div>`;
+        dropdown.classList.remove('hidden');
+        if (statusEl) statusEl.textContent = 'Tip: Pick a school from the dropdown to add it automatically.';
+        return;
+      }
+
+      dropdown.innerHTML = matches.map(c => {
+        const alreadyAdded = activeIds.has(c.id);
+        const essayCount = (c.prompts || []).length;
+        return `
+          <button type="button" onclick="selectAutofillCollege('${c.id}')"
+            class="w-full p-3 text-left hover:bg-electric-soft/70 flex items-center justify-between gap-3 transition cursor-pointer">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center font-display font-bold text-xs shrink-0 border border-black/10"
+                   style="background-color: ${c.bg}; color: ${c.fg};">
+                ${c.mono}
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-navy truncate">${c.name}</div>
+                <div class="text-[11px] text-slate-500 truncate">${c.loc} • ${essayCount} ${essayCount === 1 ? 'essay' : 'essays'} • Due ${dueLabel}</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 ${alreadyAdded ? 'bg-slate-100 text-slate-600' : 'bg-electric text-white'}">
+              ${alreadyAdded ? 'View' : '+ Add'}
+            </span>
+          </button>
+        `;
+      }).join('');
+      dropdown.classList.remove('hidden');
+      if (statusEl) statusEl.textContent = `${matches.length} autofill option${matches.length === 1 ? '' : 's'} shown • Target due date: ${dueLabel}`;
+    }
+
+    function selectAutofillCollege(id) {
+      const school = getAllCatalogColleges().find(c => c.id === id);
+      if (!school) return;
+
+      state.addedCollegeIds = Array.isArray(state.addedCollegeIds) ? state.addedCollegeIds : [];
+      const isExtra = EXTRA_AUTOFILL_COLLEGES.some(e => e.id === id);
+      if (isExtra && !state.addedCollegeIds.includes(id)) {
+        state.addedCollegeIds.push(id);
+      }
+
+      const input = document.getElementById('autofill-college-input');
+      const dropdown = document.getElementById('autofill-dropdown');
+      const searchInput = document.getElementById('match-search');
+      if (input) input.value = '';
+      if (dropdown) dropdown.classList.add('hidden');
+      if (searchInput) searchInput.value = '';
+
+      persist();
+      refreshDashboard();
+      showToast(`${school.name} is ready in your college list (Due ${getTargetDueDateLabel()})!`, 'success');
+    }
+
+    document.addEventListener('click', (e) => {
+      const input = document.getElementById('autofill-college-input');
+      const dropdown = document.getElementById('autofill-dropdown');
+      if (!input || !dropdown) return;
+      if (!input.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.add('hidden');
+      }
+    });
+
     function renderColleges() {
       const q = document.getElementById('match-search').value.trim().toLowerCase();
       const grid = document.getElementById('college-grid');
@@ -1641,10 +1623,10 @@
         return;
       }
 
+      const dueDateText = getTargetDueDateLabel();
       grid.innerHTML = filtered.map(c => {
         const saved = state.saved.includes(c.id);
         const essayCount = (c.prompts || []).length;
-        const dueDateText = getTargetDueDateLabel(c);
         const badgeStyle = c.band === 'Likely'
           ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
           : c.band === 'Target'
@@ -1655,7 +1637,6 @@
         return `
           <article class="bg-white border border-slate-200 rounded-2xl p-5 hover:border-electric hover:shadow-md transition flex flex-col justify-between">
             <div>
-              <!-- Header with Custom Official-Style University Crest -->
               <div class="flex items-start gap-3.5 mb-3">
                 <div class="w-12 h-12 rounded-xl flex items-center justify-center font-display font-bold text-sm shrink-0 shadow-sm border border-black/10"
                      style="background-color: ${c.bg}; color: ${c.fg};">
@@ -1671,13 +1652,11 @@
                 </div>
               </div>
 
-              <!-- Essays & Target Due Date Row -->
               <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-electric-soft/70 border border-electric-border text-xs mb-3">
                 <span class="font-bold text-navy">${essayCount} ${essayCount === 1 ? 'Essay' : 'Essays'}</span>
                 <span class="font-bold text-electric">Due: ${dueDateText}</span>
               </div>
 
-              <!-- Gamified Match Score Meter -->
               <div class="mt-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
                 <div class="flex items-center justify-between text-xs mb-1.5">
                   <span class="font-bold text-slate-600">Match Score</span>
@@ -1704,18 +1683,6 @@
       }).join('');
     }
 
-    function quickAddTypedCollege(typedName) {
-      const clean = typedName.trim();
-      if (!clean) return;
-      const newSchool = buildCustomCollege(clean, '', state.major);
-      state.customColleges.push(newSchool);
-      if (!state.saved.includes(newSchool.id)) state.saved.push(newSchool.id);
-      document.getElementById('match-search').value = newSchool.name;
-      persist();
-      refreshDashboard();
-      showToast(`Added ${newSchool.name} to your college list!`, 'success');
-    }
-
     function toggleSave(id) {
       if (state.saved.includes(id)) {
         state.saved = state.saved.filter(x => x !== id);
@@ -1731,9 +1698,6 @@
       }
     }
 
-    // -------------------------------------------------------------------
-    // 6B. DEDICATED SAVED COLLEGES TAB & RICH DETAIL MODAL
-    // -------------------------------------------------------------------
     function renderSavedColleges() {
       const grid = document.getElementById('saved-colleges-grid');
       if (!grid) return;
@@ -1797,7 +1761,6 @@
       const unsaveBtn = document.getElementById('cd-unsave-btn');
       unsaveBtn.onclick = () => toggleSave(c.id);
 
-      // 1. Visual
       const img = document.getElementById('cd-photo');
       const fb = document.getElementById('cd-photo-fallback');
       fb.classList.add('hidden');
@@ -1808,25 +1771,21 @@
       document.getElementById('cd-fb-name').textContent = c.name;
       document.getElementById('cd-photo-caption').textContent = c.photoCaption || c.loc;
 
-      // 2. Video
       const watchUrl = `https://www.youtube.com/watch?v=${c.videoId}`;
       document.getElementById('cd-video-link').href = watchUrl;
       document.getElementById('cd-video-frame').src = `https://www.youtube.com/embed/${c.videoId}`;
 
-      // 3. U.S. Map Pin
       document.getElementById('cd-map-pin').setAttribute('transform', `translate(${c.mapX}, ${c.mapY})`);
       document.getElementById('cd-map-pin-text').textContent = c.mono;
       document.getElementById('cd-coords-label').textContent = c.loc;
       document.getElementById('cd-region-note').textContent = `Pinned near ${c.loc} on the U.S. map (${c.tier}).`;
 
-      // Deadlines & Niche Majors
       document.getElementById('cd-ea-date').textContent = c.eaDate;
       document.getElementById('cd-rd-date').textContent = c.rdDate;
       document.getElementById('cd-niche-majors').innerHTML = (c.nicheMajors || []).map(nm => `
         <span class="px-2.5 py-1 rounded-lg bg-electric-soft border border-electric-border text-electric text-xs font-semibold">${nm}</span>
       `).join('');
 
-      // 4. Essay Prompts & Auto-Saving Editor
       const essaysWrap = document.getElementById('cd-essays-container');
       essaysWrap.innerHTML = (c.prompts || []).map((promptText, idx) => {
         const draftKey = `${c.id}_${idx}`;
@@ -1857,7 +1816,6 @@
       const modal = document.getElementById('college-detail-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      // Stop embedded video playback when closed
       document.getElementById('cd-video-frame').src = '';
       renderSavedColleges();
     }
@@ -1879,11 +1837,6 @@
         setTimeout(() => { if (statusEl) statusEl.textContent = 'Drafts auto-save to browser'; }, 1500);
       }
     }
-
-    // -------------------------------------------------------------------
-    // 6C. SCOPE-LOCKED ADMISSIONS-ONLY AI COACH (GROUNDED & SAFE)
-    // -------------------------------------------------------------------
-    let coachInitialized = false;
 
     function openCoachDrawer() {
       const drawer = document.getElementById('coach-drawer');
@@ -1979,7 +1932,6 @@
       sendCoachPrompt(val);
     }
 
-    // Checklist Logic with Target Due Dates & To Do / On Pace / Behind Schedule Statuses
     function getCoreTasks() {
       const finishStr = state.targetFinishDate || getDefaultFinishDate();
       const baseDate = new Date(finishStr + 'T12:00:00');
@@ -2090,7 +2042,7 @@
                   <span class="${chk ? 'line-through text-slate-400' : 'font-semibold text-navy'} truncate">${c.name} (${(c.prompts || []).length} essays)</span>
                 </label>
                 <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
-                  <span class="text-xs font-bold text-slate-500">Due ${getTargetDueDateLabel(c)}</span>
+                  <span class="text-xs font-bold text-slate-500">Due ${getTargetDueDateLabel()}</span>
                   <button type="button" onclick="cycleTaskStatus('s_${id}', 'todo')"
                     class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border cursor-pointer ${badge.cls}">
                     ${badge.label}
@@ -2108,7 +2060,6 @@
       renderChecklist();
     }
 
-    // Profile & Context Form
     function populateProfileForm() {
       const mSel = document.getElementById('prof-major');
       mSel.innerHTML = MAJORS.map(m => `<option value="${m}">${m}</option>`).join('');
@@ -2152,7 +2103,7 @@
       state.courseRigor = document.getElementById('prof-rigor').value;
       persist();
       refreshDashboard();
-      showToast('Context saved — all 18 match meters updated!', 'success');
+      showToast('Context saved — match meters and due dates updated!', 'success');
     }
 
     function resetDemoData() {
@@ -2162,7 +2113,6 @@
       showStage('stage-landing');
     }
 
-    // Wire Event Listeners
     document.querySelectorAll('.dash-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
     document.getElementById('match-search').addEventListener('input', renderColleges);
     document.querySelectorAll('.band-btn').forEach(btn => {
@@ -2177,7 +2127,6 @@
       });
     });
 
-    // Boot
     showStage('stage-landing');
   </script>
 </body>
