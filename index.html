@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pathways — College Navigation & Course Workspace</title>
+  <title>Pathways — College Navigation &amp; Course Workspace</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Space Grotesk + Plus Jakarta Sans -->
@@ -11,7 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <script>
-    tailwind.config = {
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
@@ -102,10 +103,10 @@
         </nav>
 
         <div class="flex items-center gap-2.5">
-          <button type="button" onclick="openDashboardFromEntry('login')" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-white hover:bg-white/10 transition cursor-pointer">
+          <button type="button" onclick="openLoginModal()" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-white hover:bg-white/10 transition cursor-pointer">
             Log In
           </button>
-          <button type="button" onclick="openDashboardFromEntry('signup')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-electric hover:bg-electric-hover text-white shadow-sm transition cursor-pointer">
+          <button type="button" onclick="openCreateAccountSlide()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-electric hover:bg-electric-hover text-white shadow-sm transition cursor-pointer">
             Sign Up
           </button>
         </div>
@@ -125,9 +126,13 @@
       <div class="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/50 to-navy"></div>
 
       <div class="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center mt-4 sm:mt-8">
+        <div id="landing-account-notice" class="hidden mb-5 px-4 py-2.5 rounded-2xl bg-emerald-500/20 border border-emerald-300/50 text-emerald-100 text-xs sm:text-sm font-semibold backdrop-blur-sm">
+          Account ready! Click <button type="button" onclick="openLoginModal()" class="underline font-bold text-white cursor-pointer">Log In</button> to sign in and set your 8th–12th grade plan and student style.
+        </div>
+
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-sky-200 text-xs font-bold tracking-widest uppercase mb-6 backdrop-blur-sm">
           <span class="w-2 h-2 rounded-full bg-electric"></span>
-          Tamalpais High School • Mill Valley, CA
+          Tamalpais High School • 8th–12th Grade &amp; Archetype Course
         </div>
 
         <h1 class="font-display font-bold text-5xl sm:text-7xl md:text-8xl text-white uppercase animate-pathways leading-none mb-6 drop-shadow-lg">
@@ -135,20 +140,20 @@
         </h1>
 
         <p class="text-base sm:text-xl text-slate-200 max-w-2xl leading-relaxed mb-10 font-medium">
-          A grade-paced high school and college workspace for Tamalpais High School students—tailored across <span class="text-white font-bold">Focused Student</span>, <span class="text-white font-bold">Higher Reaching Student</span>, and <span class="text-white font-bold">Greek Life &amp; Social Scene</span> paths.
+          A high school &amp; college navigation workspace for Tamalpais High School students. Create your account, log in on the front page, and pick your 8th–12th grade plan plus your student style—<span class="text-white font-bold">Greek Life &amp; Social Scene</span>, <span class="text-white font-bold">Focused Student</span>, or <span class="text-white font-bold">Higher Reaching Student</span>.
         </p>
 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
-          <button type="button" onclick="openDashboardFromEntry('signup')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-electric hover:bg-electric-hover text-white font-bold text-base shadow-electric transition cursor-pointer">
+          <button type="button" onclick="openCreateAccountSlide()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-electric hover:bg-electric-hover text-white font-bold text-base shadow-electric transition cursor-pointer">
             Sign Up / Get Started
           </button>
-          <button type="button" onclick="openDashboardFromEntry('login')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-base border border-white/25 backdrop-blur-sm transition cursor-pointer">
+          <button type="button" onclick="openLoginModal()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-base border border-white/25 backdrop-blur-sm transition cursor-pointer">
             Log In
           </button>
         </div>
 
         <p class="text-xs text-slate-300/90 mt-6">
-          Everything saves locally in your browser. Open the dashboard first, then continue to the Account &amp; Plan slide to set your Gmail, username, grade plan, and archetype.
+          Everything saves locally in your browser. Use sample stats when testing.
         </p>
       </div>
     </section>
@@ -157,41 +162,41 @@
     <section id="about" class="py-16 sm:py-20 px-4 sm:px-6 max-w-4xl mx-auto">
       <p class="text-xs font-bold uppercase tracking-widest text-electric mb-2">About the Platform</p>
       <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy leading-tight mb-4">
-        Built for Tamalpais High School students across every pace and goal.
+        Built for how real students actually approach high school and college.
       </h2>
       <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-        Pathways helps Tamalpais High School students navigate high school step by step—from 8th/9th grade foundations, internships, volunteer hours, and the live Major Discovery Quiz, to 10th grade study routines, rec letters, SAT/ACT basics, and Tamalpais HS AP planning, up to 11th/12th grade college lists, ED/EA, Personal Statements, Supplementals, and UC PIQs.
+        Not every student is starting with a 4.0 and ten APs—and not every student wants a quiet library-only campus either. Pathways starts by asking both your grade level and your student approach so your video lessons, AP recommendations, college match scores, and checklist feel realistic, honest, and actionable.
       </p>
     </section>
 
-    <!-- Feature Highlights (Informational Tags Only — No Numeric Badges) -->
+    <!-- Feature Highlights -->
     <section id="features" class="bg-white border-y border-slate-200 py-16 sm:py-20 px-4 sm:px-6">
       <div class="max-w-6xl mx-auto">
         <div class="max-w-2xl mb-10">
           <p class="text-xs font-bold uppercase tracking-widest text-electric mb-2">Feature Highlights</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy">Every student archetype, grade stage, and campus vibe covered.</h2>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy">Grade stages, student approaches, and campus vibe in one workspace.</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:border-electric transition">
-            <div class="inline-flex items-center px-3 py-1 rounded-xl bg-electric-soft border border-electric-border text-electric font-display font-bold text-xs mb-4">Strong-Fit Path</div>
-            <h3 class="font-display text-lg font-bold text-navy mb-2">Focused Student</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">Supports consistent weekly study habits, realistic AP pacing, teacher connection, and strong-fit universities.</p>
-          </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:border-electric transition">
-            <div class="inline-flex items-center px-3 py-1 rounded-xl bg-purple-50 border border-purple-200 text-purple-800 font-display font-bold text-xs mb-4">Ivy &amp; Reach Path</div>
-            <h3 class="font-display text-lg font-bold text-navy mb-2">Higher Reaching Student</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">Guides ambitious AP/honors choices at Tamalpais HS, deep projects or leadership, and competitive Ivy &amp; reach targets.</p>
-          </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:border-electric transition">
-            <div class="inline-flex items-center px-3 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-display font-bold text-xs mb-4">Social &amp; Greek Life</div>
+            <div class="inline-flex items-center px-3 py-1 rounded-xl bg-electric-soft border border-electric-border text-electric font-display font-bold text-xs mb-4">Social &amp; Greek Life</div>
             <h3 class="font-display text-lg font-bold text-navy mb-2">Greek Life &amp; Social Scene</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">Explores campus social life, Greek traditions, and how weekend/party habits affect sleep, focus, and college balance.</p>
+            <p class="text-sm text-slate-600 leading-relaxed">Learn how Greek life, campus traditions, and weekend social energy shape college life alongside study habits and sleep.</p>
           </div>
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:border-electric transition">
-            <div class="inline-flex items-center px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-display font-bold text-xs mb-4">Essays &amp; Map</div>
+            <div class="inline-flex items-center px-3 py-1 rounded-xl bg-electric-soft border border-electric-border text-electric font-display font-bold text-xs mb-4">Steady Momentum</div>
+            <h3 class="font-display text-lg font-bold text-navy mb-2">Focused Student</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Built for steady study routines, building confidence in core classes, practical AP pacing, and strong-fit universities.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:border-electric transition">
+            <div class="inline-flex items-center px-3 py-1 rounded-xl bg-electric-soft border border-electric-border text-electric font-display font-bold text-xs mb-4">Ivy &amp; Reach Path</div>
+            <h3 class="font-display text-lg font-bold text-navy mb-2">Higher Reaching Student</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Focused on ambitious course rigor, deep initiative, Tamalpais HS AP planning, and competitive reach/Ivy positioning.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:border-electric transition">
+            <div class="inline-flex items-center px-3 py-1 rounded-xl bg-electric-soft border border-electric-border text-electric font-display font-bold text-xs mb-4">Essays &amp; Map</div>
             <h3 class="font-display text-lg font-bold text-navy mb-2">PIQs, Supplementals &amp; Map</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">Draft Personal Statements, Supplementals, and UC PIQs alongside U.S. map pins and a pace-tracked checklist.</p>
+            <p class="text-sm text-slate-600 leading-relaxed">Explore campus pins on a U.S. map, draft Personal Statements, Supplementals, and UC PIQs, and track your checklist.</p>
           </div>
         </div>
       </div>
@@ -200,27 +205,39 @@
     <!-- Meet the Creator -->
     <section id="creator" class="py-16 sm:py-20 px-4 sm:px-6 max-w-4xl mx-auto">
       <div class="bg-white border-2 border-navy rounded-3xl p-6 sm:p-10 shadow-editorial flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8">
-        <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-electric text-white border-2 border-navy flex items-center justify-center shrink-0 shadow-electric">
+        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-slate-100 border-2 border-navy overflow-hidden shrink-0 shadow-sm flex items-center justify-center relative">
           <img
-            src="creator.jpg"
-            alt="Creator photo"
-            class="w-full h-full object-cover object-top"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            id="creator-portrait-img"
+            src="./creator.jpg"
+            alt="Creator portrait"
+            class="w-full h-full object-cover object-center"
           />
-          <span class="hidden w-full h-full items-center justify-center font-display font-bold text-2xl">SW</span>
+          <div id="creator-photo-fallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-electric text-white p-2 text-center">
+            <span class="font-display text-2xl font-bold leading-none" aria-hidden="true">SW</span>
+            <span class="text-[10px] font-bold mt-1">Creator Photo</span>
+          </div>
         </div>
         <div class="flex-1">
           <div class="flex flex-wrap items-center gap-2 mb-2">
-            <span class="px-2.5 py-1 rounded-full bg-electric-soft border border-electric-border text-electric text-xs font-bold">Creator &amp; Student</span>
-            <span class="text-xs text-slate-500 font-medium">Tamalpais High School • Mill Valley, CA</span>
+            <span class="px-2.5 py-1 rounded-full bg-electric-soft border border-electric-border text-electric text-xs font-bold">Creator &amp; High School Student</span>
+            <span class="text-xs text-slate-500 font-medium">Tamalpais High School • Mill Valley / Strawberry, CA</span>
           </div>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy mb-2">Meet the Creator</h2>
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
-            Built at Tamalpais High School in Mill Valley, CA so students across Focused Student routines, Higher Reaching goals, and Greek life &amp; social culture can plan classes, explore majors, and prepare college applications in one place.
+            Built for Tamalpais High School students in Mill Valley &amp; Strawberry, CA so every student—whether exploring Greek life &amp; social culture, staying a Focused Student, or aiming for Higher Reaching schools—has a clear workspace for 8th–12th grade planning and college applications.
           </p>
-          <button type="button" onclick="openDashboardFromEntry('signup')" class="text-sm font-bold text-electric hover:underline cursor-pointer">
-            Open Dashboard &amp; Account Setup →
-          </button>
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="px-3.5 py-2 rounded-xl bg-electric hover:bg-electric-hover text-white text-xs font-bold cursor-pointer transition">
+              Upload Photo
+              <input id="creator-photo-upload" type="file" accept="image/*" onchange="handleCreatorPhotoUpload(event)" class="hidden" />
+            </label>
+            <button type="button" onclick="clearCustomCreatorPhoto()" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-navy cursor-pointer">
+              Reset Local File
+            </button>
+            <button type="button" onclick="openCreateAccountSlide()" class="text-xs sm:text-sm font-bold text-electric hover:underline cursor-pointer">
+              Create account to begin →
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -228,13 +245,243 @@
     <footer class="border-t border-slate-200 bg-white py-6 px-4 sm:px-6 mt-auto">
       <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
         <span class="font-display font-bold text-navy">PATHWAYS</span>
-        <span>Local browser demo for Tamalpais High School students. Verify official deadlines, course prerequisites, and college rules directly.</span>
+        <span>Demo workspace using browser-local storage only. Always verify official college deadlines, Greek life guidelines, and school policies.</span>
       </div>
     </footer>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- STAGE 2: FULL DASHBOARD (OPENED FIRST ON SIGN UP / LOG IN)           -->
+  <!-- STAGE 1B: DEDICATED CREATE ACCOUNT SLIDE                              -->
+  <!-- ===================================================================== -->
+  <div id="stage-create-account" class="hidden min-h-screen flex-col bg-slate-50 stage-in">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <button type="button" onclick="goToLanding()" class="flex items-center gap-2 cursor-pointer">
+          <div class="w-8 h-8 rounded-lg bg-electric text-white flex items-center justify-center font-display font-bold">P</div>
+          <span class="font-display font-bold text-lg text-navy">PATHWAYS</span>
+        </button>
+        <span class="text-xs font-bold uppercase tracking-widest text-electric">Step 1 • Create Account</span>
+        <button type="button" onclick="goToLanding()" class="text-xs font-semibold text-slate-500 hover:text-navy cursor-pointer">← Front Page</button>
+      </div>
+    </header>
+
+    <main class="flex-1 py-10 px-4 sm:px-6 flex items-center justify-center">
+      <div class="max-w-xl w-full bg-white border-2 border-navy rounded-3xl p-6 sm:p-8 shadow-editorial space-y-6">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-electric mb-1">New Student Account</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy">Create your Pathways account</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Enter your name, Gmail, username, and location. Once saved, you will return to the front page to log in and pick your 8th–12th grade plan and student style.
+          </p>
+        </div>
+
+        <form onsubmit="handleCreateAccountSubmit(event)" class="space-y-4">
+          <div>
+            <label for="ca-name" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Full Name</label>
+            <input id="ca-name" type="text" required placeholder="e.g., Jordan Lee"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="ca-gmail" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Gmail Address</label>
+              <input id="ca-gmail" type="email" required placeholder="name@gmail.com"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric" />
+            </div>
+            <div>
+              <label for="ca-username" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Username</label>
+              <input id="ca-username" type="text" required placeholder="e.g., tam_student27"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric" />
+            </div>
+          </div>
+
+          <div>
+            <label for="ca-location" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Location &amp; School Area</label>
+            <input id="ca-location" type="text" required placeholder="Mill Valley / Strawberry, CA • Tamalpais High School"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric" />
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <button type="button" onclick="goToLanding()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-navy hover:bg-slate-50 cursor-pointer">
+              Cancel
+            </button>
+            <button type="submit" class="px-6 py-3 rounded-xl bg-electric hover:bg-electric-hover text-white font-bold text-sm shadow-electric transition cursor-pointer">
+              Save Account &amp; Return to Front Page →
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="login-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-navy/60 backdrop-blur-sm">
+    <div class="bg-white border-2 border-navy rounded-3xl shadow-2xl max-w-md w-full p-6 sm:p-8 relative stage-in">
+      <button type="button" onclick="closeLoginModal()" aria-label="Close modal" class="absolute top-5 right-5 w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500 font-bold cursor-pointer">✕</button>
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-electric-soft border border-electric-border text-electric text-[11px] font-bold mb-4">
+        Step 2 • Front Page Log In
+      </div>
+      <h2 class="font-display text-2xl font-bold text-navy mb-1">Log in to Pathways</h2>
+      <p class="text-sm text-slate-500 mb-5">Sign in with your created account to choose your 8th–12th grade plan and student style.</p>
+      <form onsubmit="handleQuickLoginSubmit(event)" class="space-y-3 mb-4">
+        <input id="login-email-input" type="email" placeholder="Gmail (optional if using saved account)"
+          class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-electric" />
+        <input id="login-username-input" type="text" placeholder="Username (optional if using saved account)"
+          class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-electric" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-navy hover:bg-slate-800 text-white font-bold text-xs cursor-pointer">
+          Continue with Entered Credentials →
+        </button>
+      </form>
+      <div id="login-resume-box" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 2: ACCOUNT & PLAN / 8TH-12TH GRADE + ARCHETYPE SETUP (#stage-account-plan) -->
+  <!-- ===================================================================== -->
+  <div id="stage-account-plan" class="hidden min-h-screen flex-col bg-slate-50 stage-in">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <button type="button" onclick="goToLanding()" class="flex items-center gap-2 cursor-pointer">
+          <div class="w-8 h-8 rounded-lg bg-electric text-white flex items-center justify-center font-display font-bold">P</div>
+          <span class="font-display font-bold text-lg text-navy">PATHWAYS</span>
+        </button>
+        <span class="text-xs font-bold uppercase tracking-widest text-electric">8th–12th Grade Plan + Student Archetype</span>
+        <button type="button" onclick="goToLanding()" class="text-xs font-semibold text-slate-500 hover:text-navy cursor-pointer">← Front Page</button>
+      </div>
+    </header>
+
+    <main class="flex-1 py-8 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto space-y-8">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-electric">Signed-In Account</div>
+            <div id="ap-stage-account-summary" class="text-sm font-bold text-navy mt-0.5">Student • Mill Valley / Strawberry, CA</div>
+          </div>
+          <button type="button" onclick="openCreateAccountSlide()" class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-bold text-navy cursor-pointer self-start sm:self-auto">
+            Edit Account Info
+          </button>
+        </div>
+
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-xs font-bold uppercase tracking-widest text-electric mb-2">Step 3 • Grade Track &amp; Style</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy">Choose your 8th–12th grade plan &amp; your student style.</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">
+            Pick your exact grade plan (8th, 9th, 10th, 11th, or 12th) and the archetype that fits you right now—<span class="font-bold text-navy">Focused Student</span>, <span class="font-bold text-navy">Higher Reaching Student</span>, or <span class="font-bold text-navy">Greek Life &amp; Social Scene</span>.
+          </p>
+        </div>
+
+        <!-- Step 1: 8th - 12th Grade Plan -->
+        <div class="space-y-3">
+          <div class="text-xs font-bold uppercase tracking-widest text-navy">1. Select Your Grade Plan (8th–12th)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <button type="button" id="plan-card-8" onclick="pickDraftPlan('8')" class="bg-white border-2 rounded-2xl p-4 text-left transition cursor-pointer">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-electric mb-1">Stage A • Early Start</div>
+              <div class="font-display text-lg font-bold text-navy">8th Grade</div>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Early habits, curiosity, and middle-to-high school bridge.</p>
+            </button>
+
+            <button type="button" id="plan-card-9" onclick="pickDraftPlan('9')" class="bg-white border-2 rounded-2xl p-4 text-left transition cursor-pointer">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-electric mb-1">Stage A • Freshman</div>
+              <div class="font-display text-lg font-bold text-navy">9th Grade</div>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">GPA foundations, clubs, volunteer hours &amp; Major Quiz.</p>
+            </button>
+
+            <button type="button" id="plan-card-10" onclick="pickDraftPlan('10')" class="bg-white border-2 rounded-2xl p-4 text-left transition cursor-pointer">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700 mb-1">Stage B • Sophomore</div>
+              <div class="font-display text-lg font-bold text-navy">10th Grade</div>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Study systems, Tam HS AP Advisor AI &amp; SAT/ACT prep.</p>
+            </button>
+
+            <button type="button" id="plan-card-11" onclick="pickDraftPlan('11')" class="bg-white border-2 rounded-2xl p-4 text-left transition cursor-pointer">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Stage C • Junior</div>
+              <div class="font-display text-lg font-bold text-navy">11th Grade</div>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Rigor push, college list building &amp; early essay outlines.</p>
+            </button>
+
+            <button type="button" id="plan-card-12" onclick="pickDraftPlan('12')" class="bg-white border-2 rounded-2xl p-4 text-left transition cursor-pointer">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Stage C • Senior</div>
+              <div class="font-display text-lg font-bold text-navy">12th Grade</div>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">ED/EA/RD deadlines, Personal Statements &amp; UC PIQs.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Student Archetype -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-widest text-navy">2. Select Your Student Archetype</span>
+            <span class="text-xs text-slate-500">Switch anytime inside your workspace</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Archetype 1: Greek Life & Social Scene -->
+            <button type="button" id="arch-card-greek_social" onclick="pickDraftArchetype('greek_social')" class="bg-white border-2 rounded-2xl p-5 text-left transition cursor-pointer flex flex-col justify-between">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold mb-2">
+                  Greek Life &amp; Social Scene
+                </div>
+                <h3 class="font-display text-lg font-bold text-navy mb-1.5">Social &amp; Greek Life Fit</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                  Prioritizes active campus community, Greek life visibility, school spirit, and keeping a healthy balance between social energy and grades.
+                </p>
+              </div>
+              <div class="text-[11px] font-semibold text-navy bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                Includes: Greek rush/campus culture reality checks + sleep &amp; study guardrails.
+              </div>
+            </button>
+
+            <!-- Archetype 2: Focused Student -->
+            <button type="button" id="arch-card-locked_in" onclick="pickDraftArchetype('locked_in')" class="bg-white border-2 rounded-2xl p-5 text-left transition cursor-pointer flex flex-col justify-between">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-electric-soft border border-electric-border text-electric text-[10px] font-bold mb-2">
+                  Focused Student
+                </div>
+                <h3 class="font-display text-lg font-bold text-navy mb-1.5">Steady Focus &amp; Strong Fit</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                  Built for consistent study habits, strong core grades, practical AP pacing, and dependable college matches without burnout.
+                </p>
+              </div>
+              <div class="text-[11px] font-semibold text-navy bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                Includes: Weekly study blocks, sustainable AP pacing &amp; strong-fit university targets.
+              </div>
+            </button>
+
+            <!-- Archetype 3: Higher Reaching Student -->
+            <button type="button" id="arch-card-god_tier" onclick="pickDraftArchetype('god_tier')" class="bg-white border-2 rounded-2xl p-5 text-left transition cursor-pointer flex flex-col justify-between">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-50 border border-purple-200 text-purple-800 text-[10px] font-bold mb-2">
+                  Higher Reaching Student
+                </div>
+                <h3 class="font-display text-lg font-bold text-navy mb-1.5">Ivy &amp; Reach Ambition</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                  For students aiming at Ivy League and highly selective reach universities with heavy AP/honors rigor, deep projects, and sharp essays.
+                </p>
+              </div>
+              <div class="text-[11px] font-semibold text-navy bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                Includes: High-rigor AP sequencing, selective/Ivy reach positioning &amp; burnout guardrails.
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Name + Launch -->
+        <div class="bg-white border-2 border-navy rounded-2xl p-4 sm:p-5 shadow-editorial flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 flex-1">
+            <label for="plan-name-input" class="text-xs font-bold uppercase tracking-wide text-slate-600 shrink-0">Display Name:</label>
+            <input id="plan-name-input" type="text" placeholder="e.g., Alex Rivera"
+              class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric" />
+          </div>
+          <button type="button" onclick="confirmPlanAndArchetype()" class="px-6 py-3 rounded-xl bg-electric hover:bg-electric-hover text-white font-bold text-sm shadow-electric transition cursor-pointer shrink-0">
+            Launch My Workspace →
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 3: FULL DASHBOARD (COURSE HUB IS "THE MEAT")                    -->
   <!-- ===================================================================== -->
   <div id="stage-dashboard" class="hidden min-h-screen flex-col md:flex-row bg-slate-50 stage-in">
     <!-- Sidebar -->
@@ -244,20 +491,19 @@
           <div class="w-8 h-8 rounded-lg bg-electric text-white flex items-center justify-center font-display font-bold">P</div>
           <span class="font-display font-bold text-lg tracking-wide">PATHWAYS</span>
         </button>
-        <button type="button" onclick="openAccountPlanSlide()" class="md:hidden px-3 py-1 rounded-lg bg-electric text-xs font-bold text-white cursor-pointer">Account &amp; Plan</button>
+        <button type="button" onclick="goToLanding()" class="md:hidden px-3 py-1 rounded-lg bg-white/10 text-xs font-semibold text-white cursor-pointer">Home</button>
       </div>
 
       <div class="hidden md:block p-4 mx-3 mt-3 rounded-2xl bg-white/5 border border-white/10">
         <div class="flex items-center gap-3">
           <div id="sb-avatar" class="w-9 h-9 rounded-xl bg-electric text-white font-display font-bold flex items-center justify-center shrink-0">A</div>
           <div class="min-w-0">
-            <div id="sb-name" class="text-sm font-bold text-white truncate">Alex Rivera</div>
-            <div id="sb-username-email" class="text-[11px] text-slate-300 truncate">@alex_tam • alex@gmail.com</div>
+            <div id="sb-name" class="text-sm font-bold text-white truncate">Alex</div>
+            <div id="sb-plan-label" class="text-[11px] text-slate-300 truncate">11th Grade Plan</div>
           </div>
         </div>
-        <div class="mt-2.5 flex items-center justify-between gap-1.5 text-[11px]">
-          <span id="sb-plan-label" class="px-2 py-0.5 rounded-md bg-white/10 text-slate-200 font-semibold truncate">11th / 12th Grade Plan</span>
-          <span id="sb-archetype-pill" class="px-2 py-0.5 rounded-md bg-electric/30 text-sky-200 font-bold truncate">🎯 Focused Student</span>
+        <div id="sb-archetype-pill" class="mt-2.5 px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-bold text-sky-200 truncate">
+          Focused Student
         </div>
         <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
           <span class="text-slate-300">Contextual GPA</span>
@@ -278,7 +524,7 @@
           <span id="sb-saved-count" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-electric/20 text-sky-200">0</span>
         </button>
         <button type="button" data-tab="majors" class="dash-tab shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
-          <span>🧭</span><span>Major Quiz</span>
+          <span>🧭</span><span>Major &amp; AP AI</span>
         </button>
         <button type="button" data-tab="checklist" class="dash-tab shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
           <span>✅</span><span>Checklist</span>
@@ -289,13 +535,12 @@
       </nav>
 
       <div class="hidden md:block p-3 border-t border-white/10 space-y-2">
-        <button type="button" onclick="openAccountPlanSlide()" class="w-full py-2.5 px-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-between transition cursor-pointer">
-          <span>✉️ Account &amp; Plan Slide</span>
-          <span class="px-1.5 py-0.5 rounded bg-electric text-[10px]">Next</span>
-        </button>
         <button type="button" onclick="openCoachDrawer()" class="w-full py-2.5 px-3.5 rounded-xl bg-electric hover:bg-electric-hover text-white text-xs font-bold flex items-center justify-between transition cursor-pointer shadow-sm">
           <span>💬 Admissions Coach AI</span>
           <span class="px-1.5 py-0.5 rounded bg-white/15 text-[10px]">Chat</span>
+        </button>
+        <button type="button" onclick="openPlanSelection()" class="w-full text-left px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition cursor-pointer">
+          ⇄ Change Plan / Archetype
         </button>
         <button type="button" onclick="goToLanding()" class="w-full text-left px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition cursor-pointer">
           ← Back to Landing Page
@@ -305,15 +550,15 @@
 
     <!-- Main Workspace Area -->
     <main class="flex-1 flex flex-col min-w-0">
-      <!-- Top Global Course Progression Bar + Next Slide Button -->
+      <!-- Top Global Course Progression Bar + Plan & Archetype Switchers -->
       <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-3">
         <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div class="flex-1 min-w-0 space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span class="font-bold text-navy flex flex-wrap items-center gap-2">
                 <span>Overall Course Progress</span>
-                <span id="top-plan-badge" class="px-2 py-0.5 rounded-full bg-electric-soft border border-electric-border text-electric text-[10px] font-bold">11th / 12th Grade Plan</span>
-                <span id="top-arch-badge" class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-300 text-navy text-[10px] font-bold">🎯 Focused Student</span>
+                <span id="top-plan-badge" class="px-2 py-0.5 rounded-full bg-electric-soft border border-electric-border text-electric text-[10px] font-bold">11th Grade Plan</span>
+                <span id="top-arch-badge" class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-300 text-navy text-[10px] font-bold">Focused Student</span>
               </span>
               <span id="top-global-pct-label" class="font-display font-bold text-electric">0%</span>
             </div>
@@ -325,19 +570,19 @@
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <select id="top-plan-select" onchange="switchPlan(this.value)" aria-label="Switch Grade Plan"
               class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-navy focus:outline-none focus:ring-2 focus:ring-electric cursor-pointer">
-              <option value="8-9">8th / 9th Plan</option>
-              <option value="10">10th Plan</option>
-              <option value="11-12">11th / 12th Plan</option>
+              <option value="8">8th Grade Plan</option>
+              <option value="9">9th Grade Plan</option>
+              <option value="10">10th Grade Plan</option>
+              <option value="11">11th Grade Plan</option>
+              <option value="12">12th Grade Plan</option>
             </select>
             <select id="top-arch-select" onchange="switchArchetype(this.value)" aria-label="Switch Student Archetype"
               class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-navy focus:outline-none focus:ring-2 focus:ring-electric cursor-pointer">
-              <option value="focused_student">🎯 Focused Student</option>
-              <option value="higher_reaching">⚡ Higher Reaching Student</option>
-              <option value="greek_social">🎉 Greek Life &amp; Social</option>
+              <option value="greek_social">Greek Life &amp; Social</option>
+              <option value="locked_in">Focused Student</option>
+              <option value="god_tier">Higher Reaching Student</option>
             </select>
-            <button type="button" onclick="openAccountPlanSlide()" class="px-3.5 py-1.5 rounded-xl bg-navy hover:bg-electric text-white text-xs font-bold transition cursor-pointer">
-              Gmail, Username &amp; Plan →
-            </button>
+            <button type="button" onclick="openCoachDrawer()" class="md:hidden px-3 py-1.5 rounded-xl bg-electric text-white text-xs font-bold cursor-pointer">AI Coach</button>
           </div>
         </div>
       </div>
@@ -350,18 +595,13 @@
         <section id="tab-course" class="dash-panel space-y-6 stage-in">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p class="text-xs font-bold uppercase tracking-widest text-electric mb-1">Tamalpais High School • Guided Course</p>
+              <p class="text-xs font-bold uppercase tracking-widest text-electric mb-1">Guided 3-Stage Curriculum</p>
               <h1 class="font-display text-2xl sm:text-3xl font-bold text-navy">Pathways Course Hub</h1>
-              <p class="text-sm text-slate-500 mt-1">Work through grade-paced lessons, unlock the live Major Quiz, plan Tamalpais HS APs, and draft essays &amp; UC PIQs.</p>
+              <p class="text-sm text-slate-500 mt-1">Lessons, AP advice, and milestones adapt to both your 8th–12th grade plan and your student archetype.</p>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="unlockAllCourseStages()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-navy text-xs font-bold cursor-pointer">
-                Skip Ahead / Unlock All
-              </button>
-              <button type="button" onclick="openAccountPlanSlide()" class="px-3.5 py-2 rounded-xl bg-electric hover:bg-electric-hover text-white text-xs font-bold cursor-pointer">
-                Set Gmail &amp; Archetype →
-              </button>
-            </div>
+            <button type="button" onclick="unlockAllCourseStages()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-navy text-xs font-bold cursor-pointer self-start sm:self-auto">
+              Skip Ahead / Unlock All
+            </button>
           </div>
 
           <!-- Archetype Strategy Banner in Course Hub -->
@@ -375,9 +615,9 @@
               <p id="ca-guardrail" class="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 mt-1.5"></p>
             </div>
             <div class="flex flex-wrap gap-1.5 shrink-0">
-              <button type="button" onclick="switchArchetype('focused_student')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer" id="ca-btn-focused_student">🎯 Focused</button>
-              <button type="button" onclick="switchArchetype('higher_reaching')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer" id="ca-btn-higher_reaching">⚡ Higher Reaching</button>
-              <button type="button" onclick="switchArchetype('greek_social')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer" id="ca-btn-greek_social">🎉 Greek &amp; Social</button>
+              <button type="button" onclick="switchArchetype('greek_social')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer" id="ca-btn-greek_social">Greek &amp; Social</button>
+              <button type="button" onclick="switchArchetype('locked_in')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer" id="ca-btn-locked_in">Focused Student</button>
+              <button type="button" onclick="switchArchetype('god_tier')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer" id="ca-btn-god_tier">Higher Reaching</button>
             </div>
           </div>
 
@@ -385,7 +625,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <button type="button" onclick="setCourseStageView('A')" id="cnav-A" class="p-4 rounded-2xl border-2 text-left transition cursor-pointer">
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-electric">Stage A • 8th/9th</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-electric">Stage 1 • 8th/9th</span>
                 <span id="cnav-A-pct" class="text-xs font-display font-bold text-navy">0%</span>
               </div>
               <div class="font-display font-bold text-sm text-navy">Foundations &amp; Major Quiz</div>
@@ -396,7 +636,7 @@
 
             <button type="button" onclick="setCourseStageView('B')" id="cnav-B" class="p-4 rounded-2xl border-2 text-left transition cursor-pointer">
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Stage B • 10th Grade</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Stage 2 • 10th Grade</span>
                 <span id="cnav-B-pct" class="text-xs font-display font-bold text-navy">0%</span>
               </div>
               <div class="font-display font-bold text-sm text-navy">Builder &amp; Tam HS AP AI</div>
@@ -407,7 +647,7 @@
 
             <button type="button" onclick="setCourseStageView('C')" id="cnav-C" class="p-4 rounded-2xl border-2 text-left transition cursor-pointer">
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Stage C • 11th/12th</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Stage 3 • 11th/12th</span>
                 <span id="cnav-C-pct" class="text-xs font-display font-bold text-navy">0%</span>
               </div>
               <div class="font-display font-bold text-sm text-navy">Finalize, Essays &amp; PIQs</div>
@@ -420,71 +660,83 @@
           <!-- Stage A Content -->
           <div id="course-stage-A" class="course-stage-panel space-y-5">
             <div id="videos-stage-A" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-            <div class="bg-electric-soft border-2 border-electric rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-electric">Next Up After Videos</div>
-                <div class="font-display font-bold text-lg text-navy">Real-Time Major Discovery Quiz</div>
-                <p class="text-xs text-slate-700">Complete all 4 foundation videos (or click Skip Ahead) to jump into the live major quiz with fun icebreakers.</p>
+
+            <div class="bg-white border-2 border-navy rounded-2xl p-5 sm:p-6 shadow-editorial space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-widest text-electric">Interactive Check-In • Stage A</span>
+                  <h2 class="font-display text-xl font-bold text-navy">Major Discovery Quiz</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="quiz-unlock-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-300 text-slate-600 text-[11px] font-bold"></span>
+                  <button type="button" id="quiz-skip-btn" onclick="unlockQuizForTesting()" class="px-2.5 py-1 rounded-lg bg-electric-soft text-electric text-[11px] font-bold cursor-pointer">
+                    Unlock Quiz
+                  </button>
+                </div>
               </div>
-              <button type="button" onclick="switchTab('majors')" class="px-4 py-2.5 rounded-xl bg-electric hover:bg-electric-hover text-white text-xs font-bold cursor-pointer shrink-0">
-                Open Major Quiz →
-              </button>
+
+              <div class="flex items-center justify-between text-xs text-slate-500">
+                <span>Live major alignment updates as you click answers</span>
+                <span id="quiz-answered-count" class="font-bold text-navy">0 / 6 answered</span>
+              </div>
+              <div id="realtime-major-bars" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+              <div id="realtime-quiz-questions" class="space-y-4"></div>
+              <div id="realtime-quiz-summary" class="hidden bg-electric-soft border-2 border-electric rounded-2xl p-4"></div>
             </div>
           </div>
 
           <!-- Stage B Content -->
           <div id="course-stage-B" class="course-stage-panel hidden space-y-5">
             <div id="videos-stage-B" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-            <div class="bg-white border-2 border-navy rounded-3xl p-5 sm:p-7 shadow-editorial space-y-4">
+
+            <div class="bg-white border-2 border-navy rounded-2xl p-5 sm:p-6 shadow-editorial space-y-4">
               <div>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-electric-soft border border-electric-border text-electric text-[11px] font-bold mb-1.5">
-                  Tamalpais High School Course Catalog • AP Advisor AI
-                </span>
-                <h2 class="font-display text-xl sm:text-2xl font-bold text-navy">Which Tamalpais HS AP classes should you take?</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Tap real Tamalpais High School courses, choose a major, and get tailored recommendations for your archetype.</p>
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Tamalpais High School • Stage B</span>
+                <h2 class="font-display text-xl font-bold text-navy">AP Class &amp; Major Advisor AI</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Select your intended major and tap Tamalpais HS / AP courses to generate a balanced pacing plan.</p>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="sm:col-span-2">
-                  <label for="ap-input" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Your Classes (Tamalpais HS Course Chips)</label>
-                  <input id="ap-input" type="text" placeholder="e.g., AP Calculus AB, AP Computer Science A, AP English Language, AP US History"
-                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric" />
-                  <div class="flex flex-wrap gap-1.5 mt-2">
-                    <button type="button" onclick="addApChip('AP Calculus AB')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-electric-soft text-[11px] font-semibold text-navy cursor-pointer">+ AP Calc AB</button>
-                    <button type="button" onclick="addApChip('AP Calculus BC')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-electric-soft text-[11px] font-semibold text-navy cursor-pointer">+ AP Calc BC</button>
-                    <button type="button" onclick="addApChip('AP Computer Science A')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-electric-soft text-[11px] font-semibold text-navy cursor-pointer">+ AP CSA</button>
-                    <button type="button" onclick="addApChip('AP Biology')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-electric-soft text-[11px] font-semibold text-navy cursor-pointer">+ AP Bio</button>
-                    <button type="button" onclick="addApChip('AP Environmental Science')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-electric-soft text-[11px] font-semibold text-navy cursor-pointer">+ APES</button>
-                    <button type="button" onclick="addApChip('AP English Language')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-electric-soft text-[11px] font-semibold text-navy cursor-pointer">+ AP Lang</button>
-                    <button type="button" onclick="addApChip('AP US History')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-electric-soft text-[11px] font-semibold text-navy cursor-pointer">+ APUSH</button>
-                    <button type="button" onclick="addApChip('AP Economics')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-electric-soft text-[11px] font-semibold text-navy cursor-pointer">+ AP Econ</button>
-                    <button type="button" onclick="addApChip('AP Psychology')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-electric-soft text-[11px] font-semibold text-navy cursor-pointer">+ AP Psych</button>
-                    <button type="button" onclick="addApChip('AP Capstone Seminar')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-electric-soft text-[11px] font-semibold text-navy cursor-pointer">+ AP Seminar</button>
-                  </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="ap-major-select" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Target Major</label>
+                  <select id="ap-major-select" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-electric"></select>
                 </div>
                 <div>
-                  <label for="ap-major-select" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Intended Major</label>
-                  <select id="ap-major-select" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-electric"></select>
-                  <button type="button" onclick="runApAdvisor()" class="mt-3 w-full py-2.5 rounded-xl bg-electric hover:bg-electric-hover text-white font-bold text-sm shadow-sm transition cursor-pointer">
-                    Get AP Recommendations
-                  </button>
+                  <label for="ap-input" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Current / Planned AP or Honors Courses</label>
+                  <input id="ap-input" type="text" placeholder="e.g., AP CSP, Honors Algebra II / Trig"
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric" />
                 </div>
               </div>
-              <div id="ap-advisor-output" class="hidden bg-electric-soft/75 border border-electric-border rounded-2xl p-4 space-y-2"></div>
+
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="addApChip('AP Computer Science Principles')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-electric-soft text-xs font-semibold text-navy cursor-pointer">+ AP CSP</button>
+                <button type="button" onclick="addApChip('AP Computer Science A')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-electric-soft text-xs font-semibold text-navy cursor-pointer">+ AP CSA</button>
+                <button type="button" onclick="addApChip('AP Calculus AB')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-electric-soft text-xs font-semibold text-navy cursor-pointer">+ AP Calc AB</button>
+                <button type="button" onclick="addApChip('AP Biology')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-electric-soft text-xs font-semibold text-navy cursor-pointer">+ AP Bio</button>
+                <button type="button" onclick="addApChip('AP English Language')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-electric-soft text-xs font-semibold text-navy cursor-pointer">+ AP Lang</button>
+              </div>
+
+              <button type="button" onclick="runApAdvisor()" class="px-5 py-2.5 rounded-xl bg-electric hover:bg-electric-hover text-white font-bold text-xs sm:text-sm cursor-pointer">
+                Generate AP &amp; Major Plan
+              </button>
+
+              <div id="ap-advisor-output" class="hidden bg-electric-soft border border-electric-border rounded-2xl p-4 space-y-2"></div>
             </div>
           </div>
 
           <!-- Stage C Content -->
           <div id="course-stage-C" class="course-stage-panel hidden space-y-5">
             <div id="videos-stage-C" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-            <div class="bg-navy text-white rounded-3xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+
+            <div class="bg-white border-2 border-navy rounded-2xl p-5 sm:p-6 shadow-editorial flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-sky-300">Ready to Apply</span>
-                <h2 class="font-display text-xl font-bold mt-0.5">Finalize your college list &amp; draft essays / UC PIQs.</h2>
-                <p class="text-xs text-slate-300 mt-1">Open Saved Colleges to edit Personal Statements, Supplementals, and UC PIQs with live word counts.</p>
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Stage C • Applications &amp; Essays</span>
+                <h2 class="font-display text-xl font-bold text-navy">Ready to match schools, draft PIQs, or check deadlines?</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Jump straight to Match Explorer, Saved Colleges essay drafts, or your application Checklist.</p>
               </div>
-              <div class="flex flex-wrap gap-2.5 shrink-0">
-                <button type="button" onclick="switchTab('saved')" class="px-4 py-2.5 rounded-xl bg-electric hover:bg-electric-hover text-white font-bold text-xs cursor-pointer">Open Saved Colleges</button>
-                <button type="button" onclick="switchTab('checklist')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 cursor-pointer">View Checklist</button>
+              <div class="flex flex-wrap gap-2 shrink-0">
+                <button type="button" onclick="switchTab('matches')" class="px-4 py-2.5 rounded-xl bg-electric hover:bg-electric-hover text-white text-xs font-bold cursor-pointer">Match Explorer</button>
+                <button type="button" onclick="switchTab('saved')" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-navy text-xs font-bold cursor-pointer">Saved &amp; Essays</button>
               </div>
             </div>
           </div>
@@ -496,99 +748,86 @@
         <section id="tab-matches" class="dash-panel hidden space-y-6 stage-in">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p class="text-xs font-bold uppercase tracking-widest text-electric mb-1">Contextual GPA &amp; Social Balance</p>
-              <h1 class="font-display text-2xl sm:text-3xl font-bold text-navy">Match Explorer</h1>
+              <p class="text-xs font-bold uppercase tracking-widest text-electric mb-1">Contextual Admissions Model</p>
+              <h1 class="font-display text-2xl sm:text-3xl font-bold text-navy">College Match Explorer</h1>
+              <p class="text-sm text-slate-500 mt-1">Scores adapt to your contextual GPA, major, social/Greek vibe preference, and student archetype.</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="dash-ctx-pill" class="px-3 py-1.5 rounded-full bg-electric-soft border border-electric-border text-electric text-xs font-bold">Ctx GPA: 3.75</span>
-              <span id="dash-major-pill" class="px-3 py-1.5 rounded-full bg-white border border-slate-300 text-navy text-xs font-bold">Major: Computer Science</span>
-              <span id="dash-arch-pill" class="px-3 py-1.5 rounded-full bg-navy text-white text-xs font-bold">🎯 Focused Student</span>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span id="dash-arch-pill" class="px-3 py-1.5 rounded-full bg-electric text-white font-bold">Focused Student</span>
+              <span id="dash-ctx-pill" class="px-3 py-1.5 rounded-full bg-electric-soft border border-electric-border text-electric font-bold">Ctx GPA: 3.75</span>
+              <span id="dash-major-pill" class="px-3 py-1.5 rounded-full bg-slate-100 border border-slate-300 text-navy font-bold">Major: Computer Science</span>
+              <span id="dash-finish-pill" class="px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-bold">Target Finish: Nov 1</span>
             </div>
           </div>
 
-          <!-- Social & Party Vibe / Archetype Guidance Bar -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-              <div>
-                <div class="text-[11px] font-bold uppercase tracking-widest text-electric">Social, Greek Life &amp; Party Impact</div>
-                <h2 class="font-display text-base font-bold text-navy">How should campus social &amp; party culture factor into your experience?</h2>
-              </div>
-              <div id="dash-social-chips" class="grid grid-cols-1 sm:grid-cols-3 gap-2 shrink-0"></div>
-            </div>
-            <p id="dash-social-impact-note" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 leading-relaxed"></p>
-          </div>
-
-          <!-- KPI Cards -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <!-- KPI Row -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="bg-white border border-slate-200 rounded-2xl p-4">
-              <div class="text-xs font-semibold text-slate-500">Adjusted Ctx GPA</div>
-              <div id="kpi-ctx" class="font-display text-2xl font-bold text-electric mt-0.5">3.75</div>
-              <div id="kpi-raw" class="text-[11px] text-slate-400">Raw: 3.60 UW</div>
+              <div class="text-xs font-semibold text-slate-500">Contextual GPA</div>
+              <div id="kpi-ctx" class="font-display text-2xl font-bold text-electric mt-1">3.75</div>
+              <div id="kpi-raw" class="text-[11px] text-slate-400 mt-0.5">Raw: 3.60 UW (+0.15)</div>
             </div>
-            <div class="bg-white border border-emerald-200 rounded-2xl p-4">
-              <div class="text-xs font-semibold text-emerald-700">Likely</div>
-              <div id="kpi-likely" class="font-display text-2xl font-bold text-emerald-700 mt-0.5">0</div>
-              <div class="text-[11px] text-slate-400">High match odds</div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-4">
+              <div class="text-xs font-semibold text-slate-500">Likely Matches</div>
+              <div id="kpi-likely" class="font-display text-2xl font-bold text-emerald-600 mt-1">0</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Strong statistical fit</div>
             </div>
-            <div class="bg-white border border-amber-200 rounded-2xl p-4">
-              <div class="text-xs font-semibold text-amber-700">Target</div>
-              <div id="kpi-target" class="font-display text-2xl font-bold text-amber-700 mt-0.5">0</div>
-              <div class="text-[11px] text-slate-400">Balanced fit</div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-4">
+              <div class="text-xs font-semibold text-slate-500">Target Matches</div>
+              <div id="kpi-target" class="font-display text-2xl font-bold text-amber-600 mt-1">0</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Competitive match range</div>
             </div>
-            <div class="bg-white border border-rose-200 rounded-2xl p-4">
-              <div class="text-xs font-semibold text-rose-700">Reach</div>
-              <div id="kpi-reach" class="font-display text-2xl font-bold text-rose-700 mt-0.5">0</div>
-              <div class="text-[11px] text-slate-400">High selectivity</div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-4">
+              <div class="text-xs font-semibold text-slate-500">Reach Matches</div>
+              <div id="kpi-reach" class="font-display text-2xl font-bold text-rose-600 mt-1">0</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Selective / stretch targets</div>
             </div>
           </div>
 
-          <!-- Search & Filter Bar -->
+          <!-- Social & Greek Life Balance Bar -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-widest text-navy">Campus Social &amp; Greek Life Preference</span>
+              <div id="dash-social-chips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <p id="dash-social-impact-note" class="text-xs text-slate-600 leading-relaxed"></p>
+          </div>
+
+          <!-- Add College Search + Filters -->
           <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
-            <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-              <input id="match-search" type="text" placeholder="Filter by college, city/state, Greek/social vibe, or major..."
+            <div class="relative">
+              <label for="autofill-college-input" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Add More Universities to Explorer</label>
+              <input id="autofill-college-input" type="text" onfocus="handleAutofillInput()" oninput="handleAutofillInput()"
+                placeholder="Search catalog (e.g., USC, Duke, Cornell)..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-electric" />
+              <div id="autofill-dropdown" class="hidden absolute left-0 right-0 mt-1 bg-white border-2 border-navy rounded-2xl shadow-xl z-30 divide-y divide-slate-100 max-h-64 overflow-y-auto"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
+              <input id="match-search" type="text" placeholder="Filter by college name, city, or Greek/social vibe..."
                 class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-electric" />
-              <div class="flex flex-wrap gap-1.5" id="band-filters">
+              <div class="flex flex-wrap items-center gap-2">
                 <button type="button" data-band="ALL" class="band-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy text-white cursor-pointer">All</button>
                 <button type="button" data-band="Likely" class="band-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer">Likely</button>
                 <button type="button" data-band="Target" class="band-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer">Target</button>
                 <button type="button" data-band="Reach" class="band-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer">Reach</button>
+                <select id="match-region-filter" onchange="renderColleges()" aria-label="Filter by Region"
+                  class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-navy cursor-pointer">
+                  <option value="ALL">All Regions</option>
+                  <option value="West Coast">West Coast</option>
+                  <option value="Southwest">Southwest</option>
+                  <option value="Midwest">Midwest</option>
+                  <option value="Southeast">Southeast</option>
+                  <option value="Northeast">Northeast</option>
+                </select>
+                <select id="match-social-filter" onchange="renderColleges()" aria-label="Filter by Social Scene"
+                  class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-navy cursor-pointer">
+                  <option value="ALL">All Social Vibes</option>
+                  <option value="active">Active / Greek</option>
+                  <option value="balanced">Balanced</option>
+                  <option value="quiet">Quiet</option>
+                </select>
               </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <span class="font-bold text-slate-500">Region / Climate:</span>
-              <select id="match-region-filter" onchange="renderColleges()" class="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-navy cursor-pointer">
-                <option value="ALL">All Regions</option>
-                <option value="West Coast">West Coast</option>
-                <option value="Southwest">Southwest</option>
-                <option value="Midwest">Midwest</option>
-                <option value="Northeast">Northeast</option>
-                <option value="Southeast">Southeast</option>
-              </select>
-              <span class="font-bold text-slate-500 ml-2">Social Scene:</span>
-              <select id="match-social-filter" onchange="renderColleges()" class="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-navy cursor-pointer">
-                <option value="ALL">Any Social Scene</option>
-                <option value="active">Active / Greek &amp; Social</option>
-                <option value="balanced">Balanced Social</option>
-                <option value="quiet">Quiet / Study-Focused</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Smart Autofill Search & Add Box -->
-          <div class="bg-electric-soft/70 border border-electric-border rounded-2xl p-4 space-y-2">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <div>
-                <h2 class="font-display text-sm font-bold text-navy">Add a College with Autofill</h2>
-                <p class="text-xs text-slate-600">Search and add more colleges to compare match scores, social/party impact, essays, and deadlines.</p>
-              </div>
-              <span id="dash-finish-pill" class="text-[11px] font-bold text-electric">Target Finish: Nov 1</span>
-            </div>
-            <div class="relative">
-              <input id="autofill-college-input" type="text" autocomplete="off"
-                oninput="handleAutofillInput()" onfocus="handleAutofillInput()"
-                placeholder="Start typing a college (e.g., USC, Cal Poly, Santa Clara, Duke, Cornell, UC San Diego)..."
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-electric" />
-              <div id="autofill-dropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white border-2 border-navy rounded-2xl shadow-2xl z-30 max-h-72 overflow-y-auto divide-y divide-slate-100"></div>
             </div>
           </div>
 
@@ -596,94 +835,98 @@
         </section>
 
         <!-- =============================================================== -->
-        <!-- TAB 2: SAVED COLLEGES                                           -->
+        <!-- TAB 2: SAVED COLLEGES & ESSAYS / PIQS                           -->
         <!-- =============================================================== -->
         <section id="tab-saved" class="dash-panel hidden space-y-6 stage-in">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <p class="text-xs font-bold uppercase tracking-widest text-electric mb-1">Shortlist, Supplementals &amp; UC PIQs</p>
-              <h1 class="font-display text-2xl sm:text-3xl font-bold text-navy">Saved Colleges</h1>
-              <p class="text-sm text-slate-500 mt-1">Click any saved college card to open its campus visual, video tour, U.S. map pin, and auto-saving essay &amp; PIQ draft editor.</p>
-            </div>
-            <button type="button" onclick="switchTab('matches')" class="px-4 py-2 rounded-xl bg-electric-soft border border-electric-border text-electric text-xs font-bold hover:bg-electric hover:text-white transition cursor-pointer self-start sm:self-auto">
-              + Browse Schools
-            </button>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-electric mb-1">Essays, Supplementals &amp; UC PIQs</p>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-navy">Saved Colleges Workspace</h1>
+            <p class="text-sm text-slate-500 mt-1">Click any saved college card to inspect its U.S. map pin, tour video, deadlines, and draft essays/PIQs.</p>
           </div>
           <div id="saved-colleges-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
         <!-- =============================================================== -->
-        <!-- TAB 3: REAL-TIME MAJOR QUIZ                                     -->
+        <!-- TAB 3: MAJOR QUIZ & TAM HS AP ADVISOR AI                        -->
         <!-- =============================================================== -->
         <section id="tab-majors" class="dash-panel hidden space-y-6 stage-in">
-          <div class="bg-white border-2 border-navy rounded-3xl p-6 sm:p-8 shadow-editorial space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-electric mb-1">Exploration &amp; Course Planning</p>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-navy">Major Quiz &amp; Tamalpais HS AP Advisor</h1>
+            <p class="text-sm text-slate-500 mt-1">Explore majors and plan AP/honors pacing aligned with your archetype.</p>
+          </div>
+
+          <div class="bg-white border-2 border-navy rounded-2xl p-5 sm:p-6 shadow-editorial space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <span id="quiz-unlock-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-300 text-slate-600 text-[11px] font-bold mb-1.5">
-                  🔒 Locked — Complete all 4 Stage A videos
-                </span>
-                <h1 class="font-display text-2xl sm:text-3xl font-bold text-navy">Real-Time Major Discovery Quiz</h1>
-                <p class="text-sm text-slate-500 mt-1">Watch your live major match bars update as you answer. Fun icebreaker questions are marked clearly and have zero impact on your score.</p>
+                <span class="text-xs font-bold uppercase tracking-widest text-electric">Interactive Quiz</span>
+                <h2 class="font-display text-xl font-bold text-navy">Live Major Discovery Quiz</h2>
               </div>
-              <button type="button" id="quiz-skip-btn" onclick="unlockQuizForTesting()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-navy text-xs font-bold cursor-pointer shrink-0">
-                Skip Ahead / Unlock Quiz
+              <button type="button" onclick="unlockQuizForTesting()" class="px-3 py-1.5 rounded-xl bg-electric-soft text-electric text-xs font-bold cursor-pointer self-start sm:self-auto">
+                Unlock Quiz
               </button>
             </div>
-
-            <!-- Live Major Bars -->
-            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold uppercase tracking-wider text-navy">Live Major Match Meter</span>
-                <span id="quiz-answered-count" class="font-semibold text-slate-500">0 / 6 answered</span>
-              </div>
-              <div id="realtime-major-bars" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
-            </div>
-
-            <!-- Quiz Questions -->
+            <div id="realtime-major-bars" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
             <div id="realtime-quiz-questions" class="space-y-4"></div>
+            <div id="realtime-quiz-summary" class="hidden bg-electric-soft border-2 border-electric rounded-2xl p-4"></div>
+          </div>
 
-            <!-- Top Recommendation Summary -->
-            <div id="realtime-quiz-summary" class="hidden bg-electric-soft border-2 border-electric rounded-2xl p-5"></div>
+          <div class="bg-white border-2 border-navy rounded-2xl p-5 sm:p-6 shadow-editorial space-y-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Tamalpais High School AI Advisor</span>
+              <h2 class="font-display text-xl font-bold text-navy">AP Class &amp; Major Advisor</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="ap-major-select" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Intended Major</label>
+                <select id="ap-major-select" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white"></select>
+              </div>
+              <div>
+                <label for="ap-input" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Your AP / Honors Classes</label>
+                <input id="ap-input" type="text" placeholder="e.g., AP CSP, AP Calc AB" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+              </div>
+            </div>
+            <button type="button" onclick="runApAdvisor()" class="px-5 py-2.5 rounded-xl bg-electric hover:bg-electric-hover text-white font-bold text-xs sm:text-sm cursor-pointer">
+              Run AP Advisor
+            </button>
+            <div id="ap-advisor-output" class="hidden bg-electric-soft border border-electric-border rounded-2xl p-4 space-y-2"></div>
           </div>
         </section>
 
         <!-- =============================================================== -->
         <!-- TAB 4: CHECKLIST                                                -->
         <!-- =============================================================== -->
-        <section id="tab-checklist" class="dash-panel hidden space-y-5 stage-in">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section id="tab-checklist" class="dash-panel hidden space-y-6 stage-in">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p class="text-xs font-bold uppercase tracking-widest text-electric mb-1">Timeline &amp; Archetype Tracker</p>
+              <p class="text-xs font-bold uppercase tracking-widest text-electric mb-1">Timeline &amp; Deadlines</p>
               <h1 class="font-display text-2xl sm:text-3xl font-bold text-navy">Application Checklist</h1>
-              <p class="text-xs text-slate-500 mt-1">Milestones adapt to your selected archetype (<span id="chk-arch-label" class="font-bold text-navy"></span>). Click any status pill to cycle <strong class="text-slate-700">To Do</strong>, <strong class="text-emerald-700">On Pace</strong>, and <strong class="text-rose-700">Behind Schedule</strong>.</p>
+              <p class="text-sm text-slate-500 mt-1">Tailored for <span id="chk-arch-label" class="font-bold text-navy">Focused Student</span> • Click status pills to cycle pace.</p>
             </div>
-            <div class="inline-flex bg-slate-200 p-1 rounded-xl shrink-0">
-              <button type="button" id="round-ea-btn" onclick="setAppRound('EA')" class="px-4 py-2 rounded-lg text-xs font-bold cursor-pointer">Early Action</button>
-              <button type="button" id="round-rd-btn" onclick="setAppRound('RD')" class="px-4 py-2 rounded-lg text-xs font-bold cursor-pointer">Regular Decision</button>
-            </div>
-          </div>
-
-          <div class="bg-white border border-slate-200 rounded-2xl p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="text-sm font-bold text-navy">Completion Progress</span>
-              <div class="flex items-center gap-2 text-xs font-bold">
-                <span id="check-status-summary" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-navy"></span>
-                <span id="check-pct-label" class="font-display text-electric text-sm">0%</span>
-              </div>
-            </div>
-            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
-              <div id="check-pct-bar" class="h-3 bg-electric rounded-full meter-fill" style="width: 0%"></div>
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start sm:self-auto">
+              <button type="button" id="round-ea-btn" onclick="setAppRound('EA')" class="px-4 py-2 rounded-lg text-xs font-bold bg-white text-navy shadow-sm cursor-pointer">Early Action / ED</button>
+              <button type="button" id="round-rd-btn" onclick="setAppRound('RD')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-500 cursor-pointer">Regular Decision</button>
             </div>
           </div>
 
           <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2.5">
-            <h2 class="font-display font-bold text-base text-navy mb-2">Core &amp; Archetype Milestones</h2>
-            <div id="core-tasks" class="space-y-2"></div>
+            <div class="flex items-center justify-between text-xs">
+              <span id="check-status-summary" class="font-bold text-navy">On Track</span>
+              <span id="check-pct-label" class="font-display font-bold text-electric">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="check-pct-bar" class="h-2.5 bg-electric rounded-full meter-fill" style="width: 0%"></div>
+            </div>
           </div>
 
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2.5">
-            <h2 class="font-display font-bold text-base text-navy mb-2">Saved Shortlist Tasks</h2>
-            <div id="saved-tasks" class="space-y-2"></div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+            <h2 class="font-display font-bold text-base text-navy">Core &amp; Archetype Milestones</h2>
+            <div id="core-tasks" class="space-y-2.5"></div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+            <h2 class="font-display font-bold text-base text-navy">Saved College Submissions</h2>
+            <div id="saved-tasks" class="space-y-2.5"></div>
           </div>
         </section>
 
@@ -691,70 +934,53 @@
         <!-- TAB 5: PROFILE & CONTEXT                                        -->
         <!-- =============================================================== -->
         <section id="tab-profile" class="dash-panel hidden space-y-6 stage-in">
-          <div class="bg-white border-2 border-navy rounded-2xl p-6 sm:p-8 shadow-editorial space-y-6">
-            <div>
-              <p class="text-xs font-bold uppercase tracking-widest text-electric mb-1">Live Recalculation</p>
-              <h1 class="font-display text-2xl sm:text-3xl font-bold text-navy">Profile &amp; Context</h1>
-              <p class="text-sm text-slate-500 mt-1">Edit your Gmail, username, grade plan, student archetype, GPA, test scores, and school context anytime.</p>
-            </div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-electric mb-1">Academic &amp; Lifestyle Inputs</p>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-navy">Profile &amp; Context</h1>
+            <p class="text-sm text-slate-500 mt-1">Update your grade plan, student archetype, GPA, test scores, and social/Greek life balance.</p>
+          </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-white border-2 border-navy rounded-2xl p-5 sm:p-6 shadow-editorial space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="prof-name" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Display Name</label>
-                <input id="prof-name" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-electric" />
+                <input id="prof-name" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
               </div>
               <div>
-                <label for="prof-username" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Username</label>
-                <input id="prof-username" type="text" placeholder="alex_tam" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-electric" />
-              </div>
-              <div>
-                <label for="prof-gmail" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Gmail Address</label>
-                <input id="prof-gmail" type="email" placeholder="alex.rivera@gmail.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-electric" />
+                <label for="prof-grad-year" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Expected High School Grad Year</label>
+                <input id="prof-grad-year" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-electric-soft border-2 border-electric rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="prof-grad-year" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Graduation Year</label>
-                <select id="prof-grad-year" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-electric">
-                  <option value="2026">2026</option>
-                  <option value="2027">2027</option>
-                  <option value="2028">2028</option>
-                  <option value="2029">2029</option>
-                  <option value="2030">2030</option>
-                </select>
-              </div>
-              <div>
-                <label for="prof-plan" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Grade Plan</label>
+                <label for="prof-plan" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Grade Plan (8th–12th)</label>
                 <select id="prof-plan" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-electric">
-                  <option value="8-9">8th / 9th Grade Plan</option>
+                  <option value="8">8th Grade Plan</option>
+                  <option value="9">9th Grade Plan</option>
                   <option value="10">10th Grade Plan</option>
-                  <option value="11-12">11th / 12th Grade Plan</option>
+                  <option value="11">11th Grade Plan</option>
+                  <option value="12">12th Grade Plan</option>
                 </select>
               </div>
               <div>
                 <label for="prof-archetype" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Student Archetype</label>
                 <select id="prof-archetype" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-electric">
-                  <option value="focused_student">Focused Student</option>
-                  <option value="higher_reaching">Higher Reaching Student</option>
                   <option value="greek_social">Greek Life &amp; Social Scene</option>
+                  <option value="locked_in">Focused Student</option>
+                  <option value="god_tier">Higher Reaching Student</option>
                 </select>
-              </div>
-              <div>
-                <label for="prof-major" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Intended Major</label>
-                <select id="prof-major" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-electric"></select>
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
+                <label for="prof-major" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Intended Major</label>
+                <select id="prof-major" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-electric"></select>
+              </div>
+              <div>
                 <label for="prof-finish-date" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Target Completion Date</label>
                 <input id="prof-finish-date" type="date" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-electric" />
-              </div>
-              <div class="flex items-end">
-                <button type="button" onclick="openAccountPlanSlide()" class="w-full py-2.5 px-4 rounded-xl border-2 border-navy text-navy hover:bg-navy hover:text-white text-xs font-bold transition cursor-pointer">
-                  Open Account &amp; Plan Slide →
-                </button>
               </div>
             </div>
 
@@ -803,11 +1029,11 @@
                 </select>
               </div>
               <div>
-                <label for="prof-social" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Social &amp; Party Scene</label>
+                <label for="prof-social" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Social &amp; Greek Scene</label>
                 <select id="prof-social" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
                   <option value="quiet">Quiet / Study-Focused</option>
                   <option value="balanced">Balanced Social</option>
-                  <option value="active">Active / High-Energy Social Scene</option>
+                  <option value="active">Active / Greek &amp; Social Scene</option>
                 </select>
               </div>
             </div>
@@ -830,153 +1056,6 @@
       class="fixed bottom-5 left-5 z-30 md:hidden px-4 py-3 rounded-2xl bg-electric hover:bg-electric-hover text-white font-display font-bold text-xs shadow-electric flex items-center gap-2 cursor-pointer">
       <span>💬</span><span>Admissions Coach</span>
     </button>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- STAGE 3: ACCOUNT (GMAIL + USERNAME) & PLAN SLIDE (AFTER DASHBOARD)    -->
-  <!-- ===================================================================== -->
-  <div id="stage-account-plan" class="hidden min-h-screen flex-col bg-slate-50 stage-in">
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <button type="button" onclick="goToLanding()" class="flex items-center gap-2 cursor-pointer">
-          <div class="w-8 h-8 rounded-lg bg-electric text-white flex items-center justify-center font-display font-bold">P</div>
-          <span class="font-display font-bold text-lg text-navy">PATHWAYS</span>
-        </button>
-        <span class="text-xs font-bold uppercase tracking-widest text-electric">Slide 3 • Account, Plan &amp; Archetype</span>
-        <button type="button" onclick="openDashboard()" class="px-3.5 py-1.5 rounded-xl bg-electric text-white text-xs font-bold cursor-pointer">← Back to Dashboard</button>
-      </div>
-    </header>
-
-    <main class="flex-1 py-8 px-4 sm:px-6">
-      <div class="max-w-5xl mx-auto space-y-8">
-        <div class="text-center max-w-2xl mx-auto">
-          <p class="text-xs font-bold uppercase tracking-widest text-electric mb-2">Account Setup &amp; Personalization</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy">Sign in with Gmail + Username and pick your plan.</h2>
-          <p class="text-sm sm:text-base text-slate-600 mt-2">
-            Customize your Gmail, username, grade plan, and student archetype—then jump straight back into your updated Dashboard.
-          </p>
-        </div>
-
-        <!-- Step 1: Gmail + Username -->
-        <div class="bg-white border-2 border-navy rounded-3xl p-5 sm:p-6 shadow-editorial space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs font-bold uppercase tracking-widest text-navy">1. Gmail &amp; Username</div>
-            <button type="button" onclick="fillSampleGmailUser()" class="px-3 py-1 rounded-full bg-electric-soft border border-electric-border text-electric text-xs font-bold hover:bg-electric hover:text-white transition cursor-pointer">
-              Use Sample Gmail &amp; Username
-            </button>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label for="acct-name-input" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Full Name</label>
-              <input id="acct-name-input" type="text" placeholder="Alex Rivera"
-                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric" />
-            </div>
-            <div>
-              <label for="acct-username-input" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Username</label>
-              <input id="acct-username-input" type="text" placeholder="alex_tamhs"
-                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric" />
-            </div>
-            <div>
-              <label for="acct-gmail-input" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Gmail Address</label>
-              <input id="acct-gmail-input" type="email" placeholder="alex.rivera@gmail.com"
-                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 2: Grade Plan -->
-        <div class="space-y-3">
-          <div class="text-xs font-bold uppercase tracking-widest text-navy">2. Select Your Grade Plan</div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <button type="button" id="plan-card-8-9" onclick="pickDraftPlan('8-9')" class="bg-white border-2 rounded-2xl p-5 text-left transition cursor-pointer">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-electric mb-1">Stage A • Foundations</div>
-              <div class="font-display text-xl font-bold text-navy">8th / 9th Grade Plan</div>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">High school overview, GPA basics, clubs, internships, volunteer hours &amp; live Major Quiz.</p>
-            </button>
-
-            <button type="button" id="plan-card-10" onclick="pickDraftPlan('10')" class="bg-white border-2 rounded-2xl p-5 text-left transition cursor-pointer">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1">Stage B • Sophomore Builder</div>
-              <div class="font-display text-xl font-bold text-navy">10th Grade Plan</div>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Study routines, junior-year prep, rec letters, SAT/ACT basics &amp; Tamalpais HS AP Advisor AI.</p>
-            </button>
-
-            <button type="button" id="plan-card-11-12" onclick="pickDraftPlan('11-12')" class="bg-white border-2 rounded-2xl p-5 text-left transition cursor-pointer">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Stage C • Finalizer</div>
-              <div class="font-display text-xl font-bold text-navy">11th / 12th Grade Plan</div>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Balanced college list, ED/EA/RD, Personal Statements, Supplementals &amp; UC PIQs.</p>
-            </button>
-          </div>
-        </div>
-
-        <!-- Step 3: Student Archetype -->
-        <div class="space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase tracking-widest text-navy">3. Select Your Student Archetype</span>
-            <span class="text-xs text-slate-500">Focused Student • Higher Reaching Student • Greek Life &amp; Social Scene</span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <!-- Archetype 1: Focused Student -->
-            <button type="button" id="arch-card-focused_student" onclick="pickDraftArchetype('focused_student')" class="bg-white border-2 rounded-2xl p-5 text-left transition cursor-pointer flex flex-col justify-between">
-              <div>
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-electric-soft border border-electric-border text-electric text-[10px] font-bold mb-2">
-                  🎯 Focused Student
-                </div>
-                <h3 class="font-display text-lg font-bold text-navy mb-1.5">Steady Focus &amp; Strong Fit</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  Built for steady study routines, reliable class momentum, smart Tamalpais HS AP pacing, and strong-fit universities.
-                </p>
-              </div>
-              <div class="text-[11px] font-semibold text-navy bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-                Includes: Weekly study habits, sustainable AP pacing &amp; balanced targets.
-              </div>
-            </button>
-
-            <!-- Archetype 2: Higher Reaching Student -->
-            <button type="button" id="arch-card-higher_reaching" onclick="pickDraftArchetype('higher_reaching')" class="bg-white border-2 rounded-2xl p-5 text-left transition cursor-pointer flex flex-col justify-between">
-              <div>
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-50 border border-purple-200 text-purple-800 text-[10px] font-bold mb-2">
-                  ⚡ Higher Reaching Student
-                </div>
-                <h3 class="font-display text-lg font-bold text-navy mb-1.5">Ivy League &amp; Reach Ambition</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  Oriented toward Ivy League and high-selectivity reach colleges, heavy AP/honors rigor, and standout projects or leadership.
-                </p>
-              </div>
-              <div class="text-[11px] font-semibold text-navy bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-                Includes: High-rigor AP sequencing, reach/Ivy strategy &amp; burnout checks.
-              </div>
-            </button>
-
-            <!-- Archetype 3: Greek Life & Social Scene -->
-            <button type="button" id="arch-card-greek_social" onclick="pickDraftArchetype('greek_social')" class="bg-white border-2 rounded-2xl p-5 text-left transition cursor-pointer flex flex-col justify-between">
-              <div>
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold mb-2">
-                  🎉 Greek Life &amp; Social Scene
-                </div>
-                <h3 class="font-display text-lg font-bold text-navy mb-1.5">Social &amp; Greek Life Fit</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  Focuses on campus social life, Greek life visibility, school traditions, and keeping a healthy balance between partying/social time and grades.
-                </p>
-              </div>
-              <div class="text-[11px] font-semibold text-navy bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-                Includes: Social/party impact notes + sleep &amp; study guardrails.
-              </div>
-            </button>
-          </div>
-        </div>
-
-        <!-- Save & Return to Dashboard -->
-        <div class="bg-white border-2 border-navy rounded-2xl p-4 sm:p-5 shadow-editorial flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-          <p class="text-xs text-slate-600">
-            Saves locally to your browser and updates your Dashboard, Course Hub, Match Explorer, Checklist, and Admissions Coach AI.
-          </p>
-          <button type="button" onclick="confirmAccountPlanAndReturn()" class="px-6 py-3 rounded-xl bg-electric hover:bg-electric-hover text-white font-bold text-sm shadow-electric transition cursor-pointer shrink-0">
-            Save &amp; Return to Dashboard →
-          </button>
-        </div>
-      </div>
-    </main>
   </div>
 
   <!-- ===================================================================== -->
@@ -1097,7 +1176,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <div class="text-xs font-bold uppercase tracking-widest text-electric">Personal Statement, Supplementals &amp; UC PIQs</div>
-              <h3 class="font-display text-lg font-bold text-navy">Essay Draft Workspace</h3>
+              <h3 id="cd-essay-heading" class="font-display text-lg font-bold text-navy">Essay Draft Workspace</h3>
             </div>
             <span id="cd-save-status" class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full self-start sm:self-auto">
               Drafts auto-save locally
@@ -1120,22 +1199,22 @@
             <span class="font-display font-bold text-base">Admissions Coach AI</span>
             <span class="px-2 py-0.5 rounded-full bg-electric text-white text-[10px] font-bold uppercase">Admissions Only</span>
           </div>
-          <p class="text-[11px] text-slate-300 mt-0.5">Deadlines, ED/EA/RD, Tam HS APs, Greek/social balance &amp; PIQs.</p>
+          <p class="text-[11px] text-slate-300 mt-0.5">Deadlines, ED/EA/RD, AP picks, Greek/social balance &amp; PIQs.</p>
         </div>
         <button type="button" onclick="closeCoachDrawer()" aria-label="Close Admissions Coach" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold cursor-pointer">✕</button>
       </div>
 
       <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-1.5 shrink-0">
         <button type="button" onclick="sendCoachPrompt('ED vs EA vs RD deadlines?')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-electric text-[11px] font-semibold text-navy cursor-pointer">ED vs EA vs RD</button>
-        <button type="button" onclick="sendCoachPrompt('How does partying or Greek life affect college?')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-electric text-[11px] font-semibold text-navy cursor-pointer">Greek &amp; Party Impact</button>
+        <button type="button" onclick="sendCoachPrompt('How does Greek life & social balance affect college?')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-electric text-[11px] font-semibold text-navy cursor-pointer">Greek &amp; Social</button>
         <button type="button" onclick="sendCoachPrompt('Tips for UC PIQs and personal statements?')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-electric text-[11px] font-semibold text-navy cursor-pointer">PIQs &amp; Essays</button>
-        <button type="button" onclick="sendCoachPrompt('What Tamalpais HS APs fit my archetype and major?')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-electric text-[11px] font-semibold text-navy cursor-pointer">Tam HS AP Picks</button>
+        <button type="button" onclick="sendCoachPrompt('What APs fit my archetype and major?')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-electric text-[11px] font-semibold text-navy cursor-pointer">AP Picks</button>
       </div>
 
       <div id="coach-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/60"></div>
 
       <form onsubmit="handleCoachSubmit(event)" class="p-3 sm:p-4 bg-white border-t border-slate-200 flex gap-2 shrink-0">
-        <input id="coach-input" type="text" placeholder="Ask about deadlines, Tam HS APs, Greek/social vibe, or PIQs..."
+        <input id="coach-input" type="text" placeholder="Ask about deadlines, APs, Greek/social vibe, or PIQs..."
           class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric" />
         <button type="submit" class="px-4 py-2.5 rounded-xl bg-electric hover:bg-electric-hover text-white font-bold text-sm cursor-pointer">Send</button>
       </form>
@@ -1149,47 +1228,56 @@
     const MAJORS = ['Computer Science', 'Engineering', 'Biology', 'Business', 'Psychology', 'Design', 'Humanities'];
 
     const PLAN_LABELS = {
-      '8-9': '8th / 9th Grade Plan',
+      '8': '8th Grade Plan',
+      '9': '9th Grade Plan',
       '10': '10th Grade Plan',
-      '11-12': '11th / 12th Grade Plan'
+      '11': '11th Grade Plan',
+      '12': '12th Grade Plan'
     };
 
+    const CREATOR_IMAGE_CANDIDATES = [
+      './creator.jpg',
+      'creator.jpg',
+      './IMG_4548.jpeg',
+      'IMG_4548.jpeg'
+    ];
+
     const ARCHETYPES = {
-      focused_student: {
-        key: 'focused_student',
-        badge: '🎯 Focused Student',
-        title: 'Steady Routines, Momentum & Strong-Fit Colleges',
-        shortLabel: '🎯 Focused Student',
-        desc: 'Built for keeping consistent study habits, building confidence step by step, picking realistic Tamalpais HS APs, and targeting strong-fit universities.',
-        guardrail: 'Focus Check: Steady weekly study habits and a well-paced class load outperform last-minute cramming and help keep stress manageable.',
-        matchBonusSocial: { quiet: 4, balanced: 6, active: 0 },
-        matchNote: (c) => `Focused-pace fit: ${c.band} profile with ${c.socialVibe.toLowerCase()}—supports steady habits and solid college options.`
-      },
-      higher_reaching: {
-        key: 'higher_reaching',
-        badge: '⚡ Higher Reaching Student',
-        title: 'Ivy League, Reach Targets & High Rigor',
-        shortLabel: '⚡ Higher Reaching',
-        desc: 'Geared toward Ivy League and higher-reaching aspirations, challenging Tamalpais HS AP/honors coursework, and deep initiative or leadership.',
-        guardrail: 'Reach & Rigor Check: Ivy League and higher-reaching colleges look for strong grades in demanding classes plus real initiative—balance ambitious reach picks with realistic Target and Likely schools.',
-        matchBonusSocial: { quiet: 3, balanced: 5, active: 2 },
-        matchNote: (c) => c.band === 'Reach'
-          ? 'Higher-reaching / selective target—strengthen grades, rigor, major depth, and essays while keeping balanced backups.'
-          : 'Balanced or foundation option—useful alongside higher-reaching targets.'
-      },
       greek_social: {
         key: 'greek_social',
-        badge: '🎉 Greek Life & Social Scene',
-        title: 'Greek Life, Campus Traditions & Social Balance',
-        shortLabel: '🎉 Greek & Social',
-        desc: 'Designed for students who care about active campus social energy, Greek life visibility, and school spirit while protecting grades and well-being.',
-        guardrail: 'Party & Social Impact Check: Frequent late nights or heavy weekend partying can cut into sleep, class readiness, and GPA—set clear study boundaries so social life stays fun without hurting your academic experience.',
+        badge: 'Greek Life & Social Scene',
+        title: 'Greek Life, Campus Spirit & Social Balance',
+        shortLabel: 'Greek Life & Social',
+        desc: 'Designed around vibrant campus social energy, Greek life visibility, school traditions, and keeping strong grades while enjoying community life.',
+        guardrail: 'Balance Check: Greek recruitment or active weekend social calendars can take real time and energy—set clear study blocks before weekends so GPA stays protected.',
         matchBonusSocial: { active: 8, balanced: 4, quiet: -4 },
         matchNote: (c) => c.socialLevel === 'active'
-          ? 'High social & Greek/spirit visibility—factor in rush/event time, chapter costs, and GPA minimums.'
+          ? 'Strong social & Greek/spirit fit—verify recruitment timelines, dues/costs, and academic chapter GPA minimums.'
           : c.socialLevel === 'balanced'
-          ? 'Balanced social & academic scene—social energy without overwhelming study routines.'
-          : 'Quieter campus vibe—less traditional Greek/party focus, more low-key or academic community feel.'
+          ? 'Balanced social & academic scene—offers social energy without overwhelming study routines.'
+          : 'Quieter campus vibe—less Greek/party focus, more low-key or academic community feel.'
+      },
+      locked_in: {
+        key: 'locked_in',
+        badge: 'Focused Student',
+        title: 'Steady Focus, Strong Routines & Good School Fit',
+        shortLabel: 'Focused Student',
+        desc: 'Tailored for building or keeping consistent study habits, solid core grades, practical AP pacing, and strong-fit universities without burnout.',
+        guardrail: 'Momentum Check: You do not need to take every hard class at once—consistent weekly habits and solid grades in a smart load beat cramming and burnout.',
+        matchBonusSocial: { quiet: 4, balanced: 6, active: 0 },
+        matchNote: (c) => `Steady-pace fit: ${c.band} profile with ${c.socialVibe.toLowerCase()}—great for building dependable study routines.`
+      },
+      god_tier: {
+        key: 'god_tier',
+        badge: 'Higher Reaching Student',
+        title: 'Ivy League, Reach Ambition & High Rigor',
+        shortLabel: 'Higher Reaching Student',
+        desc: 'Built for students aiming toward Ivy League and highly selective reach colleges with heavy AP/honors rigor, deep projects, and sharp essays.',
+        guardrail: 'Rigor Check: High-intensity schedules reward deep focus and real impact—protect sleep and avoid stacking classes purely for prestige when workload collides.',
+        matchBonusSocial: { quiet: 3, balanced: 5, active: 2 },
+        matchNote: (c) => c.band === 'Reach'
+          ? 'High-selectivity Reach / Ivy-caliber stretch target—pair with strong major depth, essays, and balanced Target/Likely options.'
+          : 'Solid foundation school—useful for pairing alongside higher-reaching targets to keep your list balanced.'
       }
     };
 
@@ -1200,93 +1288,93 @@
           title: 'What High School Really Is & How GPA Works',
           videoId: 'f4g9_q9L7hM',
           takeaways: [
-            'Freshman grades build your cumulative GPA from day one—steady weekly habits beat last-minute cramming.',
-            'Unweighted GPA is on a 4.0 scale; weighted adds points for Honors/AP/IB courses.',
-            'Colleges value upward growth and steady follow-through across high school.'
+            'Freshman grades count toward your cumulative GPA—steady weekly habits beat last-minute cramming.',
+            'Unweighted GPA uses a 4.0 scale; weighted adds points for Honors/AP/IB.',
+            'Colleges look closely at upward trends and how you handle challenges over time.'
           ]
         },
         {
           id: 'v_a2', stage: 'Stage A • 8th/9th Foundation', duration: '7 min',
-          title: 'Extracurriculars, Internships & Starting Early',
+          title: 'Building Extracurriculars, Clubs & Internships',
           videoId: 'J6e1r0D8g4E',
           takeaways: [
-            'Focus on 2–3 meaningful clubs, projects, or activities you care about rather than collecting titles.',
-            'Look into local internships, summer programs, and hands-on projects as you gain experience.',
-            'Consistent effort over time tells a much stronger story than rushing at the end.'
+            'Stick with 2–3 activities or projects you genuinely enjoy rather than joining ten clubs passively.',
+            'Look for local volunteer work, summer programs, or internships as you grow.',
+            'Self-driven projects and consistent effort matter just as much as titles.'
           ]
         },
         {
           id: 'v_a3', stage: 'Stage A • 8th/9th Foundation', duration: '5 min',
-          title: 'Volunteer Hours & Community Service',
+          title: 'Volunteer Hours & Community Impact',
           videoId: 't7t8o5v1m2A',
           takeaways: [
-            'Ongoing volunteer hours with one organization show real commitment and reliability.',
-            'Track what you did, hours served, and what you learned along the way.',
-            'Service can happen at school, local nonprofits, libraries, or community clinics.'
+            'Showing up consistently for one cause builds a clearer story than one-off hours.',
+            'Keep notes on what you did and how it helped others.',
+            'Community impact can happen at school, local libraries, clinics, or neighborhood groups.'
           ]
         },
         {
           id: 'v_a4', stage: 'Stage A • 8th/9th Foundation', duration: '6 min',
-          title: 'Preparing for Your Real-Time Major Quiz',
+          title: 'How Colleges Read a 9th/10th Transcript',
           videoId: 'r9k8p7m6n5B',
           takeaways: [
-            'Your major does not have to be locked in forever—exploration is normal.',
-            'Notice which subjects and problems hold your attention naturally.',
-            'After finishing Stage A videos, open the Real-Time Major Discovery Quiz.'
+            'Admissions readers evaluate grades in context of what your school offers.',
+            'Choosing a sustainable course load lets you learn deeply and stay healthy.',
+            'Strong study and sleep habits now make junior year much easier.'
           ]
         }
       ],
       B: [
         {
           id: 'v_b1', stage: 'Stage B • 10th Grade Builder', duration: '6 min',
-          title: 'How to Study for Hard Classes Effectively',
+          title: 'How to Study for Hard Classes Without Burnout',
           videoId: 'w2x3c4v5b6N',
           takeaways: [
-            'Use active recall (practice problems, self-quizzing, explaining concepts aloud) over passive rereading.',
-            'Space out study blocks across the week and protect your sleep.',
-            'Adjust early if a class load feels too heavy or too light.'
+            'Use active recall (practice problems, flashcards, teaching out loud) instead of passive re-reading.',
+            'Space out review sessions across the week and protect your sleep.',
+            'Adjust your pace early when a class ramps up rather than waiting until finals.'
           ]
         },
         {
           id: 'v_b2', stage: 'Stage B • 10th Grade Builder', duration: '7 min',
-          title: 'Surviving Junior Year & Managing Social / Party Balance',
+          title: 'Preparing for Junior Year & Balancing Social Life',
           videoId: 'q1w2e3r4t5Y',
           takeaways: [
-            '11th grade is often the most demanding academic year—plan ahead for heavier workloads.',
-            'Frequent partying or late nights can hurt sleep, focus, and grades—keep social energy intentional.',
-            'Use a weekly planner to balance classes, activities, rest, and college research.'
+            '11th grade brings heavier classes, testing, and early college research—plan ahead.',
+            'Social life and campus traditions are part of the experience, but protect focused work blocks.',
+            'Use a weekly Sunday reset to stay ahead of tests, projects, and commitments.'
           ]
         },
         {
           id: 'v_b3', stage: 'Stage B • 10th Grade Builder', duration: '5 min',
-          title: 'Being Interactive in Class for Strong Rec Letters',
+          title: 'Class Participation & Letters of Recommendation',
           videoId: 'f4g9_q9L7hM',
           takeaways: [
-            'Participate thoughtfully, ask questions, and visit office hours or check-ins when stuck.',
-            'Teachers write stronger letters when they see curiosity, resilience, and genuine engagement.',
-            'Start building rapport in 10th and 11th grade.'
+            'Ask questions, contribute thoughtfully, and check in with teachers when stuck.',
+            'Strong recommendation letters come from genuine engagement and growth—not perfection.',
+            'Build rapport with teachers in 10th and 11th grade.'
           ]
         },
         {
           id: 'v_b4', stage: 'Stage B • 10th Grade Builder', duration: '6 min',
-          title: 'SAT & ACT Basics + Tamalpais HS AP Planning',
+          title: 'SAT vs. ACT & Test-Optional Basics',
           videoId: 'J6e1r0D8g4E',
           takeaways: [
-            'Try practice tests to compare SAT vs. ACT pacing and check test-optional rules per college.',
-            'Use the Tamalpais High School AP Advisor AI below to pair classes with your major and archetype.',
-            'Always confirm prerequisites with your counselor.'
+            'Compare a practice SAT and practice ACT to see which format suits you.',
+            'Check test-optional policies school by school—never assume one rule fits all.',
+            'Pair testing decisions with your GPA and course rigor.'
           ]
         }
       ],
       C: [
         {
           id: 'v_c1', stage: 'Stage C • 11th/12th Finalizer', duration: '6 min',
-          title: 'Finalizing Your College List (Likely, Target, Reach)',
+          title: 'Finalizing Your Balanced College List (Likely, Target, Reach)',
           videoId: 't7t8o5v1m2A',
           takeaways: [
-            'Balance Likely, Target, and Reach schools based on fit, cost, major, and academic odds.',
-            'Weigh social/Greek culture, campus climate, and study environment honestly.',
-            'Make sure every school on your list is one you would genuinely attend.'
+            'Include Likely, Target, and Reach options that fit your academics, budget, and campus vibe.',
+            'Factor in Greek life/social energy, location, and academic support realistically.',
+            'Make sure every school on your list is somewhere you would truly want to attend.'
           ]
         },
         {
@@ -1294,19 +1382,19 @@
           title: 'Early Decision (ED), Early Action (EA) & Regular Decision',
           videoId: 'r9k8p7m6n5B',
           takeaways: [
-            'ED is binding if admitted—only apply ED if it is your top choice and affordable.',
-            'EA gives early decisions without a binding contract (check single-choice/restrictive rules).',
-            'RD gives extra time for first-semester senior grades and polished essays.'
+            'ED is binding if admitted—only commit if it is your clear #1 and affordable.',
+            'EA lets you apply early without a binding commitment (verify single-choice rules).',
+            'RD gives you more time to strengthen grades and essays.'
           ]
         },
         {
           id: 'v_c3', stage: 'Stage C • 11th/12th Finalizer', duration: '7 min',
-          title: 'Personal Statements & College Supplemental Essays',
+          title: 'Personal Statements & Supplemental Essays',
           videoId: 'w2x3c4v5b6N',
           takeaways: [
-            'Your Personal Statement shares your authentic voice, growth, and perspective.',
-            'Supplemental essays show why a specific college and its offerings match your goals.',
-            'Revise across multiple drafts and get feedback.'
+            'Write honestly about what shaped your perspective, resilience, or curiosity.',
+            'Tailor supplemental essays to specific programs, communities, and opportunities at each college.',
+            'Edit multiple drafts and read aloud for clarity.'
           ]
         },
         {
@@ -1314,9 +1402,9 @@
           title: 'California Schools & UC Personal Insight Questions (PIQs)',
           videoId: 'q1w2e3r4t5Y',
           takeaways: [
-            'For UC applications, answer 4 of 8 PIQ prompts (up to 350 words each) with concrete examples.',
-            'Focus on what you did, what you learned, and how you grew.',
-            'Check official UC and CSU deadlines and requirements.'
+            'Choose 4 of 8 UC PIQ prompts (up to 350 words each) and highlight your specific role and growth.',
+            'Understand how UC PIQs differ from Common App personal statements and supplementals.',
+            'Double-check official deadlines and application portals.'
           ]
         }
       ]
@@ -1335,7 +1423,7 @@
       },
       {
         id: 'rq_fun1', fun: true,
-        q: '🎉 Fun Question: Pick your go-to study or hangout snack!',
+        q: 'Fun Question: Pick your go-to study or hangout snack!',
         opts: [
           { label: 'Iced matcha or boba', tags: [] },
           { label: 'Chips & salsa', tags: [] },
@@ -1365,7 +1453,7 @@
       },
       {
         id: 'rq_fun2', fun: true,
-        q: '🎉 Fun Question: Ideal campus weather?',
+        q: 'Fun Question: Ideal campus weather?',
         opts: [
           { label: 'Sunny & warm most days', tags: [] },
           { label: 'Crisp fall leaves & hoodie weather', tags: [] },
@@ -1408,15 +1496,15 @@
     const SOCIAL_PREFERENCES = {
       quiet: {
         label: 'Quiet / Study-Focused',
-        impactGuide: 'Prioritizes calmer study spaces and fewer weekend party distractions. Even on quieter campuses, steady sleep and study habits shape your grades.'
+        impactGuide: 'Prioritizes calmer study environments and lower weekend party noise. Even on quieter campuses, pacing coursework and sleep matters for steady grades.'
       },
       balanced: {
         label: 'Balanced Social',
-        impactGuide: 'Balances clubs, social events, and study routines so you can enjoy campus life while keeping strong academic momentum.'
+        impactGuide: 'Balances clubs, social events, and study routines so you can enjoy campus community while keeping academic momentum.'
       },
       active: {
-        label: 'Active / Greek & Party Scene',
-        impactGuide: 'Highlights active Greek life, school spirit, and social energy. Frequent late nights or heavy partying can impact sleep, focus, and GPA if not paced intentionally.'
+        label: 'Active / Greek & Social Scene',
+        impactGuide: 'Highlights active Greek life, school spirit, and social energy. Frequent late nights or heavy partying can affect sleep and grades if not paced intentionally.'
       }
     };
 
@@ -1426,7 +1514,7 @@
         loc: 'Seattle, WA', region: 'West Coast', tier: 'Public Research University',
         acceptRate: 48, targetCtx: 3.75, satMid: 1360, socialLevel: 'balanced',
         socialVibe: 'Balanced Husky Spirit & Clubs',
-        socialImpact: 'Active sports, clubs, and Greek options balanced with strong research and Seattle access.',
+        socialImpact: 'Active sports and Greek/club life balanced with strong research and city access.',
         majors: ['Computer Science', 'Biology', 'Business', 'Psychology'],
         nicheMajors: ['Human-Centered Design & Engineering', 'Computational Biology'],
         eaDate: 'Nov 15', rdDate: 'Jan 15', mapX: 145, mapY: 120,
@@ -1442,8 +1530,8 @@
         id: 'ut', name: 'UT Austin', mono: 'UT', bg: '#BF5700', fg: '#FFFFFF',
         loc: 'Austin, TX', region: 'Southwest', tier: 'Public Flagship',
         acceptRate: 31, targetCtx: 3.85, satMid: 1410, socialLevel: 'active',
-        socialVibe: 'Big-Time Spirit, Greek & Party Energy',
-        socialImpact: 'Prominent Greek life, big athletics, and active social scene—heavy weekend partying or late nights can hurt grades if you do not protect study blocks.',
+        socialVibe: 'Big-Time Spirit & Greek Scene',
+        socialImpact: 'Strong athletics, Greek life, and live-music city energy—requires clear study boundaries during busy weekends.',
         majors: ['Computer Science', 'Business', 'Engineering', 'Design'],
         nicheMajors: ['Arts & Entertainment Technologies', 'Computational Media'],
         eaDate: 'Oct 15', rdDate: 'Dec 1', mapX: 430, mapY: 365,
@@ -1459,8 +1547,8 @@
         id: 'uiuc', name: 'UIUC', mono: 'UIUC', bg: '#13294B', fg: '#FF5F05',
         loc: 'Champaign, IL', region: 'Midwest', tier: 'Public STEM & Research',
         acceptRate: 45, targetCtx: 3.80, satMid: 1400, socialLevel: 'active',
-        socialVibe: 'Active Greek & Quad Social Scene',
-        socialImpact: 'Notable Greek life and lively campus social scene paired with rigorous STEM programs—balancing weekend social time and coursework is key.',
+        socialVibe: 'Large Greek & Quad Culture',
+        socialImpact: 'Notable Greek life and major-specific admissions—plan coursework early and balance weekend social time with STEM workload.',
         majors: ['Computer Science', 'Engineering', 'Business'],
         nicheMajors: ['CS + X Interdisciplinary Majors', 'Information Sciences'],
         eaDate: 'Nov 1', rdDate: 'Jan 5', mapX: 545, mapY: 215,
@@ -1476,8 +1564,8 @@
         id: 'ucsd', name: 'UC San Diego', mono: 'UCSD', bg: '#182B49', fg: '#FACC15',
         loc: 'La Jolla, CA', region: 'West Coast', tier: 'UC System (Colleges Model)',
         acceptRate: 24, targetCtx: 3.90, satMid: 1420, socialLevel: 'balanced',
-        socialVibe: 'Coastal & Residential College Vibe',
-        socialImpact: 'Coastal setting with residential colleges; less traditional party-centric than big-party flagships, with strong research and club life.',
+        socialVibe: 'Coastal & College-System Vibe',
+        socialImpact: 'Coastal setting with distinct residential colleges; less traditional party-centric than some flagships, strong research focus.',
         majors: ['Biology', 'Computer Science', 'Engineering', 'Psychology'],
         nicheMajors: ['Marine Biology', 'Cognitive Science with Specialization in HCI'],
         eaDate: 'Nov 30 (UC)', rdDate: 'Nov 30 (UC)', mapX: 135, mapY: 295,
@@ -1494,7 +1582,7 @@
         loc: 'Santa Clara, CA', region: 'West Coast', tier: 'Private Jesuit University',
         acceptRate: 46, targetCtx: 3.72, satMid: 1350, socialLevel: 'balanced',
         socialVibe: 'Tight-Knit Silicon Valley Campus',
-        socialImpact: 'Smaller classes, approachable professors, and active clubs/Greek chapters in the Bay Area.',
+        socialImpact: 'Smaller classes, approachable professors, and active student clubs/Greek organizations in the Bay Area.',
         majors: ['Business', 'Engineering', 'Computer Science', 'Psychology'],
         nicheMajors: ['Web Design & Engineering', 'Finance & Social Impact'],
         eaDate: 'Nov 1', rdDate: 'Jan 7', mapX: 115, mapY: 245,
@@ -1502,7 +1590,7 @@
         photoCaption: 'Mission-style campus walkways', videoId: 'r9k8p7m6n5B',
         url: 'https://www.scu.edu/admissions/',
         prompts: [
-          { type: 'Supplemental', text: 'How do Santa Clara\'s values and Silicon Valley location align with your goals?' }
+          { type: 'Supplemental', text: "How do Santa Clara's values and Silicon Valley location align with your goals?" }
         ]
       },
       {
@@ -1529,7 +1617,7 @@
         loc: 'Los Angeles, CA', region: 'West Coast', tier: 'Private Research University',
         acceptRate: 10, targetCtx: 3.95, satMid: 1480, socialLevel: 'active',
         socialVibe: 'Prominent Greek Life & Trojan Spirit',
-        socialImpact: 'High-visibility Greek life, school spirit, and active social calendar; stay disciplined with academics and sleep.',
+        socialImpact: 'High-visibility Greek life, school spirit, and interdisciplinary programs; stay organized with academics and city life.',
         majors: ['Business', 'Design', 'Computer Science', 'Humanities'],
         nicheMajors: ['Cinematic Arts / Media', 'Interactive Media & Games'],
         eaDate: 'Nov 1', rdDate: 'Jan 15', mapX: 130, mapY: 285,
@@ -1545,8 +1633,8 @@
         id: 'duke', name: 'Duke University', mono: 'DUKE', bg: '#003087', fg: '#FFFFFF',
         loc: 'Durham, NC', region: 'Southeast', tier: 'Private Research University',
         acceptRate: 6, targetCtx: 4.02, satMid: 1520, socialLevel: 'active',
-        socialVibe: 'Basketball Spirit & Selective Social Scene',
-        socialImpact: 'Strong school spirit and active campus/Greek social options alongside demanding coursework.',
+        socialVibe: 'Basketball Spirit & Selective Living Groups',
+        socialImpact: 'Strong school spirit and selective living groups/Greek options alongside demanding academics.',
         majors: ['Computer Science', 'Biology', 'Business', 'Psychology'],
         nicheMajors: ['Public Policy', 'Neuroscience & Computation'],
         eaDate: 'Nov 1 (ED)', rdDate: 'Jan 3', mapX: 645, mapY: 285,
@@ -1575,14 +1663,18 @@
       }
     ];
 
-    const STORAGE_KEY = 'pathways_tamhs_v1';
+    const STORAGE_KEY = 'pathways_archetype_state_v1';
     const DEFAULT_STATE = {
+      accountCreated: false,
+      gmail: '',
+      username: '',
+      location: 'Mill Valley / Strawberry, CA • Tamalpais High School',
+      hasProfile: false,
       name: 'Alex Rivera',
-      username: 'alex_tamhs',
-      gmail: 'alex.rivera@gmail.com',
       gradYear: '2027',
-      plan: '11-12',
-      archetype: 'focused_student',
+      plan: '11',
+      archetype: 'locked_in',
+      customCreatorPhoto: '',
       targetFinishDate: '2026-11-01',
       gpa: 3.60,
       sat: 1340,
@@ -1604,14 +1696,21 @@
       essayDrafts: {}
     };
 
+    function normalizePlanCode(p) {
+      if (PLAN_LABELS[p]) return p;
+      if (p === '8-9') return '9';
+      if (p === '11-12') return '11';
+      return '11';
+    }
+
     let state = (() => {
       try {
         const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
         return parsed ? {
           ...DEFAULT_STATE,
           ...parsed,
-          plan: PLAN_LABELS[parsed.plan] ? parsed.plan : '11-12',
-          archetype: ARCHETYPES[parsed.archetype] ? parsed.archetype : 'focused_student',
+          plan: normalizePlanCode(parsed.plan),
+          archetype: ARCHETYPES[parsed.archetype] ? parsed.archetype : 'locked_in',
           socialPref: SOCIAL_PREFERENCES[parsed.socialPref] ? parsed.socialPref : 'balanced',
           completedVideos: parsed.completedVideos || {},
           quizAnswers: parsed.quizAnswers || {},
@@ -1626,13 +1725,19 @@
       }
     })();
 
-    let draftPlan = state.plan || '11-12';
-    let draftArchetype = state.archetype || 'focused_student';
-    let activeCourseStage = 'C';
+    let draftPlan = state.plan || '11';
+    let draftArchetype = state.archetype || 'locked_in';
+    let activeCourseStage = getStageKeyForPlan(state.plan);
     let activeVideoId = null;
     let activeBand = 'ALL';
     let activeDetailCollegeId = null;
     let coachInitialized = false;
+
+    function getStageKeyForPlan(planCode) {
+      if (planCode === '8' || planCode === '9') return 'A';
+      if (planCode === '10') return 'B';
+      return 'C';
+    }
 
     function persist() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -1649,64 +1754,197 @@
     }
 
     function showStage(id) {
-      ['stage-landing', 'stage-dashboard', 'stage-account-plan'].forEach(sid => {
+      ['stage-landing', 'stage-create-account', 'stage-account-plan', 'stage-dashboard'].forEach(sid => {
         const el = document.getElementById(sid);
         if (!el) return;
         el.classList.add('hidden');
         el.classList.remove('flex');
       });
       const t = document.getElementById(id);
-      if (t) { t.classList.remove('hidden'); if (id !== 'stage-landing') t.classList.add('flex'); }
+      if (t) {
+        t.classList.remove('hidden');
+        if (id !== 'stage-landing') t.classList.add('flex');
+      }
+      if (id === 'stage-landing') {
+        const notice = document.getElementById('landing-account-notice');
+        if (notice) notice.classList.toggle('hidden', !state.accountCreated);
+        renderCreatorPortrait();
+      }
       window.scrollTo(0, 0);
     }
 
     function goToLanding() { showStage('stage-landing'); }
 
-    /* Open Dashboard first on Sign Up / Log In */
-    function openDashboardFromEntry(mode) {
-      openDashboard();
-      if (mode === 'signup') {
-        showToast('Dashboard opened! Click "Gmail, Username & Plan →" anytime to customize your account & plan.');
-      } else {
-        showToast(`Welcome back, ${state.name}!`);
+    /* Creator Photo Loader + File Upload */
+    function renderCreatorPortrait() {
+      const img = document.getElementById('creator-portrait-img');
+      const fallback = document.getElementById('creator-photo-fallback');
+      if (!img || !fallback) return;
+
+      fallback.classList.add('hidden');
+      img.classList.remove('hidden');
+
+      if (state.customCreatorPhoto) {
+        img.onerror = () => {
+          img.classList.add('hidden');
+          fallback.classList.remove('hidden');
+        };
+        img.src = state.customCreatorPhoto;
+        return;
       }
+
+      let idx = 0;
+      const tryNext = () => {
+        if (idx >= CREATOR_IMAGE_CANDIDATES.length) {
+          img.classList.add('hidden');
+          fallback.classList.remove('hidden');
+          return;
+        }
+        img.src = CREATOR_IMAGE_CANDIDATES[idx++];
+      };
+      img.onerror = tryNext;
+      tryNext();
     }
 
-    /* Slide 3: Account (Gmail + Username) & Plan / Archetype */
-    function openAccountPlanSlide() {
-      draftPlan = state.plan || '11-12';
-      draftArchetype = state.archetype || 'focused_student';
-      document.getElementById('acct-name-input').value = state.name || '';
-      document.getElementById('acct-username-input').value = state.username || '';
-      document.getElementById('acct-gmail-input').value = state.gmail || '';
+    function handleCreatorPhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.customCreatorPhoto = typeof reader.result === 'string' ? reader.result : '';
+        persist();
+        renderCreatorPortrait();
+        showToast('Creator photo loaded in your browser!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCustomCreatorPhoto() {
+      state.customCreatorPhoto = '';
+      const uploadInput = document.getElementById('creator-photo-upload');
+      if (uploadInput) uploadInput.value = '';
+      persist();
+      renderCreatorPortrait();
+      showToast('Reverted to local repository file lookup.');
+    }
+
+    /* Create Account Slide -> Return to Front Page */
+    function openCreateAccountSlide() {
+      closeLoginModal();
+      document.getElementById('ca-name').value = state.name || '';
+      document.getElementById('ca-gmail').value = state.gmail || '';
+      document.getElementById('ca-username').value = state.username || '';
+      document.getElementById('ca-location').value = state.location || 'Mill Valley / Strawberry, CA • Tamalpais High School';
+      showStage('stage-create-account');
+    }
+
+    function handleCreateAccountSubmit(event) {
+      event.preventDefault();
+      const nameVal = document.getElementById('ca-name').value.trim();
+      const gmailVal = document.getElementById('ca-gmail').value.trim();
+      const usernameVal = document.getElementById('ca-username').value.trim();
+      const locationVal = document.getElementById('ca-location').value.trim();
+
+      if (!nameVal || !gmailVal || !usernameVal || !locationVal) {
+        showToast('Please complete your name, Gmail, username, and location.', 'error');
+        return;
+      }
+
+      state.name = nameVal;
+      state.gmail = gmailVal;
+      state.username = usernameVal;
+      state.location = locationVal;
+      state.accountCreated = true;
+      persist();
+      goToLanding();
+      showToast('Account created! Click Log In on the front page to continue.');
+    }
+
+    function handleQuickLoginSubmit(event) {
+      event.preventDefault();
+      const emailVal = document.getElementById('login-email-input').value.trim();
+      const userVal = document.getElementById('login-username-input').value.trim();
+      if (emailVal) state.gmail = emailVal;
+      if (userVal) {
+        state.username = userVal;
+        if (!state.accountCreated && !state.name) state.name = userVal;
+      }
+      if (emailVal || userVal) {
+        state.accountCreated = true;
+        persist();
+      }
+      closeLoginModal();
+      openPlanSelection();
+    }
+
+    /* Login Modal -> Goes into 8th - 12th Grade & Archetype Flow */
+    function openLoginModal() {
+      const box = document.getElementById('login-resume-box');
+      if (state.accountCreated || state.hasProfile) {
+        const arch = ARCHETYPES[state.archetype] || ARCHETYPES.locked_in;
+        const handleLine = state.username ? `@${state.username}` : (state.gmail || 'Saved Account');
+        box.innerHTML = `
+          <button type="button" onclick="closeLoginModal(); openPlanSelection();" class="w-full p-4 rounded-2xl border-2 border-electric bg-electric-soft hover:bg-electric hover:text-white text-left transition cursor-pointer group">
+            <div class="font-display font-bold text-base text-navy group-hover:text-white">Log in as ${state.name} (${handleLine})</div>
+            <div class="text-xs text-slate-600 group-hover:text-white/90 mt-0.5">${state.location || 'Mill Valley / Strawberry, CA'} • Next: 8th–12th Grade &amp; ${arch.shortLabel}</div>
+          </button>
+          <button type="button" onclick="openCreateAccountSlide();" class="w-full py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-navy hover:bg-slate-50 cursor-pointer">
+            Update Account Details
+          </button>
+        `;
+      } else {
+        box.innerHTML = `
+          <p class="text-sm text-slate-600 mb-2">No saved account yet. You can enter credentials above or create a full account first.</p>
+          <button type="button" onclick="openCreateAccountSlide();" class="w-full py-3 rounded-xl bg-electric hover:bg-electric-hover text-white font-bold text-sm cursor-pointer">
+            Go to Create Account →
+          </button>
+        `;
+      }
+      const m = document.getElementById('login-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeLoginModal() {
+      const m = document.getElementById('login-modal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    /* 8th - 12th Grade Plan & Archetype Selection */
+    function openPlanSelection() {
+      draftPlan = normalizePlanCode(state.plan || '11');
+      draftArchetype = state.archetype || 'locked_in';
+      document.getElementById('plan-name-input').value = state.name || '';
+      const summaryEl = document.getElementById('ap-stage-account-summary');
+      if (summaryEl) {
+        const uText = state.username ? `@${state.username}` : 'Student';
+        const gText = state.gmail ? ` • ${state.gmail}` : '';
+        const lText = state.location ? ` • ${state.location}` : '';
+        summaryEl.textContent = `${state.name} (${uText})${gText}${lText}`;
+      }
       renderPlanSelectionCards();
       showStage('stage-account-plan');
     }
 
-    function fillSampleGmailUser() {
-      document.getElementById('acct-name-input').value = 'Maya Lin';
-      document.getElementById('acct-username-input').value = 'maya_lin_tam';
-      document.getElementById('acct-gmail-input').value = 'maya.lin.tam@gmail.com';
-      showToast('Filled sample Gmail & username.');
-    }
-
     function pickDraftPlan(p) {
-      draftPlan = p;
+      draftPlan = normalizePlanCode(p);
       renderPlanSelectionCards();
     }
 
     function pickDraftArchetype(a) {
-      draftArchetype = a;
+      draftArchetype = ARCHETYPES[a] ? a : 'locked_in';
       renderPlanSelectionCards();
     }
 
     function renderPlanSelectionCards() {
-      ['8-9', '10', '11-12'].forEach(p => {
+      ['8', '9', '10', '11', '12'].forEach(p => {
         const el = document.getElementById(`plan-card-${p}`);
         if (!el) return;
         el.className = p === draftPlan
-          ? 'bg-white border-2 border-electric bg-electric-soft/30 rounded-2xl p-5 text-left transition cursor-pointer shadow-sm'
-          : 'bg-white border-2 border-slate-200 hover:border-electric rounded-2xl p-5 text-left transition cursor-pointer';
+          ? 'bg-white border-2 border-electric bg-electric-soft/30 rounded-2xl p-4 text-left transition cursor-pointer shadow-sm'
+          : 'bg-white border-2 border-slate-200 hover:border-electric rounded-2xl p-4 text-left transition cursor-pointer';
       });
 
       Object.keys(ARCHETYPES).forEach(a => {
@@ -1718,33 +1956,30 @@
       });
     }
 
-    function confirmAccountPlanAndReturn() {
-      const n = document.getElementById('acct-name-input').value.trim();
-      const u = document.getElementById('acct-username-input').value.trim();
-      const g = document.getElementById('acct-gmail-input').value.trim();
+    function confirmPlanAndArchetype() {
+      const n = document.getElementById('plan-name-input').value.trim();
       if (n) state.name = n;
-      if (u) state.username = u.replace(/^@+/, '');
-      if (g) state.gmail = g;
-      state.plan = draftPlan;
+      state.plan = normalizePlanCode(draftPlan);
       state.archetype = draftArchetype;
       if (draftArchetype === 'greek_social') {
         state.socialPref = 'active';
-      } else if (draftArchetype === 'higher_reaching') {
+      } else if (draftArchetype === 'god_tier') {
         state.courseRigor = 'max';
       }
-      activeCourseStage = draftPlan === '8-9' ? 'A' : draftPlan === '10' ? 'B' : 'C';
+      state.hasProfile = true;
+      activeCourseStage = getStageKeyForPlan(state.plan);
       persist();
       openDashboard();
-      showToast(`Saved ${PLAN_LABELS[state.plan]} & ${ARCHETYPES[state.archetype].shortLabel}!`);
+      showToast(`Started ${PLAN_LABELS[state.plan]} as ${ARCHETYPES[state.archetype].shortLabel}!`);
     }
 
     function switchPlan(p) {
-      if (!PLAN_LABELS[p]) return;
-      state.plan = p;
-      activeCourseStage = p === '8-9' ? 'A' : p === '10' ? 'B' : 'C';
+      const code = normalizePlanCode(p);
+      state.plan = code;
+      activeCourseStage = getStageKeyForPlan(code);
       persist();
       refreshDashboard();
-      showToast(`Switched to ${PLAN_LABELS[p]}.`);
+      showToast(`Switched to ${PLAN_LABELS[state.plan]}.`);
     }
 
     function switchArchetype(a) {
@@ -1787,7 +2022,7 @@
       if (pref === schoolSoc) score += 4;
       else if ((pref === 'quiet' && schoolSoc === 'active') || (pref === 'active' && schoolSoc === 'quiet')) score -= 4;
 
-      const archCfg = ARCHETYPES[state.archetype] || ARCHETYPES.focused_student;
+      const archCfg = ARCHETYPES[state.archetype] || ARCHETYPES.locked_in;
       score += (archCfg.matchBonusSocial[schoolSoc] || 0);
 
       const matchPct = Math.max(25, Math.min(98, Math.round(score)));
@@ -1811,11 +2046,15 @@
 
     function openDashboard() {
       showStage('stage-dashboard');
-      activeCourseStage = state.plan === '8-9' ? 'A' : state.plan === '10' ? 'B' : 'C';
-      const apMajorSel = document.getElementById('ap-major-select');
-      if (apMajorSel) { apMajorSel.innerHTML = MAJORS.map(m => `<option value="${m}">${m}</option>`).join(''); apMajorSel.value = state.major; }
-      const apInput = document.getElementById('ap-input');
-      if (apInput) apInput.value = state.apInput || '';
+      state.plan = normalizePlanCode(state.plan);
+      activeCourseStage = getStageKeyForPlan(state.plan);
+      document.querySelectorAll('#ap-major-select').forEach(sel => {
+        sel.innerHTML = MAJORS.map(m => `<option value="${m}">${m}</option>`).join('');
+        sel.value = state.major;
+      });
+      document.querySelectorAll('#ap-input').forEach(inp => {
+        inp.value = state.apInput || '';
+      });
       populateProfileForm();
       refreshDashboard();
       switchTab('course');
@@ -1837,11 +2076,10 @@
       const ctx = computeContextualGPA(state.gpa, state.schoolComp, state.courseRigor);
       const dueLabel = formatShortDate(state.targetFinishDate);
       const globalPct = getGlobalProgress();
-      const archCfg = ARCHETYPES[state.archetype] || ARCHETYPES.focused_student;
+      const archCfg = ARCHETYPES[state.archetype] || ARCHETYPES.locked_in;
 
       document.getElementById('sb-name').textContent = state.name;
       document.getElementById('sb-avatar').textContent = (state.name || 'A')[0].toUpperCase();
-      document.getElementById('sb-username-email').textContent = `@${state.username || 'student'} • ${state.gmail || 'gmail.com'}`;
       document.getElementById('sb-plan-label').textContent = PLAN_LABELS[state.plan];
       document.getElementById('sb-archetype-pill').textContent = archCfg.shortLabel;
       document.getElementById('sb-ctx-gpa').textContent = ctx.final.toFixed(2);
@@ -1928,7 +2166,7 @@
     function renderVideoCards(stageKey) {
       const container = document.getElementById(`videos-stage-${stageKey}`);
       if (!container) return;
-      const archCfg = ARCHETYPES[state.archetype] || ARCHETYPES.focused_student;
+      const archCfg = ARCHETYPES[state.archetype] || ARCHETYPES.locked_in;
       container.innerHTML = VIDEO_LESSONS[stageKey].map(v => {
         const done = !!state.completedVideos[v.id];
         return `
@@ -2012,20 +2250,6 @@
 
     function renderRealtimeQuiz() {
       const unlocked = isQuizUnlocked();
-      const badge = document.getElementById('quiz-unlock-badge');
-      const skipBtn = document.getElementById('quiz-skip-btn');
-      const qBox = document.getElementById('realtime-quiz-questions');
-      const barsBox = document.getElementById('realtime-major-bars');
-      const summaryBox = document.getElementById('realtime-quiz-summary');
-      const ansCountEl = document.getElementById('quiz-answered-count');
-      if (!badge || !qBox || !barsBox) return;
-
-      badge.textContent = unlocked ? '🔓 Unlocked — Live Scoring Active' : '🔒 Locked — Complete all 4 Stage A videos';
-      badge.className = unlocked
-        ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold mb-1.5'
-        : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-300 text-slate-600 text-[11px] font-bold mb-1.5';
-      if (skipBtn) skipBtn.classList.toggle('hidden', unlocked);
-
       const scores = {};
       MAJORS.forEach(m => scores[m] = 0);
       let realAnswered = 0;
@@ -2045,60 +2269,75 @@
         pct: realAnswered ? Math.min(98, Math.round((scores[m] / maxPossible) * 95)) : 12
       })).sort((a, b) => b.pct - a.pct);
 
-      if (ansCountEl) ansCountEl.textContent = `${Object.keys(state.quizAnswers).length} / ${REALTIME_QUIZ_QS.length} answered`;
+      document.querySelectorAll('#quiz-unlock-badge').forEach(badge => {
+        badge.textContent = unlocked ? '🔓 Unlocked — Live Scoring Active' : '🔒 Locked — Complete Stage A or click Unlock';
+        badge.className = unlocked
+          ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold'
+          : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-300 text-slate-600 text-[11px] font-bold';
+      });
+      document.querySelectorAll('#quiz-skip-btn').forEach(btn => btn.classList.toggle('hidden', unlocked));
+      document.querySelectorAll('#quiz-answered-count').forEach(el => {
+        el.textContent = `${Object.keys(state.quizAnswers).length} / ${REALTIME_QUIZ_QS.length} answered`;
+      });
 
-      barsBox.innerHTML = ranked.slice(0, 4).map((r, i) => `
-        <div class="bg-white border border-slate-200 rounded-xl p-2.5">
-          <div class="flex items-center justify-between text-xs mb-1">
-            <span class="font-bold ${i === 0 ? 'text-electric' : 'text-navy'}">${r.major}</span>
-            <span class="font-display font-bold text-slate-600">${r.pct}%</span>
-          </div>
-          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-2 rounded-full meter-fill ${i === 0 ? 'bg-electric' : 'bg-sky-400'}" style="width: ${r.pct}%"></div>
-          </div>
-        </div>
-      `).join('');
-
-      qBox.className = unlocked ? 'space-y-4' : 'space-y-4 opacity-50 pointer-events-none select-none';
-      qBox.innerHTML = REALTIME_QUIZ_QS.map(item => `
-        <div class="bg-slate-50 border ${item.fun ? 'border-amber-200 bg-amber-50/40' : 'border-slate-200'} rounded-2xl p-4 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-sm font-bold text-navy">${item.q}</div>
-            ${item.fun ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-[10px] font-bold">Fun Question • Zero Score Impact</span>' : ''}
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            ${item.opts.map((o, idx) => {
-              const active = state.quizAnswers[item.id] === idx;
-              return `
-                <button type="button" onclick="answerRealtimeQuiz('${item.id}', ${idx})"
-                  class="p-3 rounded-xl border-2 text-left text-xs font-semibold transition cursor-pointer ${active ? 'border-electric bg-electric-soft text-navy' : 'border-slate-200 bg-white text-slate-700 hover:border-electric'}">
-                  ${o.label}
-                </button>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `).join('');
-
-      if (unlocked && realAnswered >= 2) {
-        const top = ranked[0].major;
-        const niches = (NICHE_MAJOR_IDEAS[top] || []).join(' • ');
-        summaryBox.classList.remove('hidden');
-        summaryBox.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-electric">Current Top Match</div>
-              <div class="font-display text-xl font-bold text-navy">${top} (${ranked[0].pct}%)</div>
-              <p class="text-xs text-slate-700 mt-0.5">${MAJOR_DESC[top]} • Niche ideas: ${niches}</p>
+      document.querySelectorAll('#realtime-major-bars').forEach(barsBox => {
+        barsBox.innerHTML = ranked.slice(0, 4).map((r, i) => `
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-bold ${i === 0 ? 'text-electric' : 'text-navy'}">${r.major}</span>
+              <span class="font-display font-bold text-slate-600">${r.pct}%</span>
             </div>
-            <button type="button" onclick="applyQuizMajor('${top}')" class="px-4 py-2.5 rounded-xl bg-electric hover:bg-electric-hover text-white text-xs font-bold cursor-pointer shrink-0">
-              Save ${top} to Profile
-            </button>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-2 rounded-full meter-fill ${i === 0 ? 'bg-electric' : 'bg-sky-400'}" style="width: ${r.pct}%"></div>
+            </div>
           </div>
-        `;
-      } else if (summaryBox) {
-        summaryBox.classList.add('hidden');
-      }
+        `).join('');
+      });
+
+      document.querySelectorAll('#realtime-quiz-questions').forEach(qBox => {
+        qBox.className = unlocked ? 'space-y-4' : 'space-y-4 opacity-50 pointer-events-none select-none';
+        qBox.innerHTML = REALTIME_QUIZ_QS.map(item => `
+          <div class="bg-slate-50 border ${item.fun ? 'border-amber-200 bg-amber-50/40' : 'border-slate-200'} rounded-2xl p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-bold text-navy">${item.q}</div>
+              ${item.fun ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-[10px] font-bold">Fun Question • Zero Score Impact</span>' : ''}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${item.opts.map((o, idx) => {
+                const active = state.quizAnswers[item.id] === idx;
+                return `
+                  <button type="button" onclick="answerRealtimeQuiz('${item.id}', ${idx})"
+                    class="p-3 rounded-xl border-2 text-left text-xs font-semibold transition cursor-pointer ${active ? 'border-electric bg-electric-soft text-navy' : 'border-slate-200 bg-white text-slate-700 hover:border-electric'}">
+                    ${o.label}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+      });
+
+      document.querySelectorAll('#realtime-quiz-summary').forEach(summaryBox => {
+        if (unlocked && realAnswered >= 2) {
+          const top = ranked[0].major;
+          const niches = (NICHE_MAJOR_IDEAS[top] || []).join(' • ');
+          summaryBox.classList.remove('hidden');
+          summaryBox.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-electric">Current Top Match</div>
+                <div class="font-display text-xl font-bold text-navy">${top} (${ranked[0].pct}%)</div>
+                <p class="text-xs text-slate-700 mt-0.5">${MAJOR_DESC[top]} • Niche ideas: ${niches}</p>
+              </div>
+              <button type="button" onclick="applyQuizMajor('${top}')" class="px-4 py-2.5 rounded-xl bg-electric hover:bg-electric-hover text-white text-xs font-bold cursor-pointer shrink-0">
+                Save ${top} to Profile
+              </button>
+            </div>
+          `;
+        } else {
+          summaryBox.classList.add('hidden');
+        }
+      });
     }
 
     function applyQuizMajor(major) {
@@ -2108,9 +2347,10 @@
       showToast(`Saved ${major} as your intended major!`);
     }
 
-    /* Tamalpais HS AP Class & Major Advisor AI */
+    /* AP Class & Major Advisor AI */
     function addApChip(clsName) {
       const inp = document.getElementById('ap-input');
+      if (!inp) return;
       const cur = inp.value.trim();
       if (!cur) inp.value = clsName;
       else if (!cur.toLowerCase().includes(clsName.toLowerCase())) inp.value = `${cur}, ${clsName}`;
@@ -2119,38 +2359,42 @@
     }
 
     function runApAdvisor() {
-      const raw = document.getElementById('ap-input').value.trim();
-      const major = document.getElementById('ap-major-select').value;
+      const inputs = Array.from(document.querySelectorAll('#ap-input'));
+      const selects = Array.from(document.querySelectorAll('#ap-major-select'));
+      const raw = (inputs.find(i => i.offsetParent !== null) || inputs[0])?.value.trim() || '';
+      const major = (selects.find(s => s.offsetParent !== null) || selects[0])?.value || state.major;
       state.apInput = raw;
+      state.major = major;
       persist();
 
       const recMap = {
         'Computer Science': ['AP Calculus AB/BC', 'AP Computer Science A', 'AP English Language'],
-        'Engineering': ['AP Calculus AB/BC', 'AP Physics C (Mechanics)', 'AP Chemistry'],
+        'Engineering': ['AP Calculus AB/BC', 'AP Physics', 'AP Chemistry'],
         'Biology': ['AP Biology', 'AP Chemistry', 'AP Psychology'],
         'Business': ['AP Economics', 'AP Calculus or AP Statistics', 'AP English Language'],
         'Psychology': ['AP Psychology', 'AP Biology', 'AP Statistics'],
-        'Design': ['AP Studio Art / 2D Design', 'AP Computer Science Principles', 'AP English Language'],
+        'Design': ['AP Studio Art / Design', 'AP Computer Science A', 'AP English Language'],
         'Humanities': ['AP English Language', 'AP US History', 'AP Economics']
       };
       const targets = recMap[major] || recMap['Computer Science'];
-      const paceTip = state.archetype === 'higher_reaching'
-        ? 'Higher Reaching pacing: Challenging AP/honors pairings support Ivy & selective reach targets, provided you keep strong grades and sleep.'
+      const paceTip = state.archetype === 'god_tier'
+        ? 'Higher Reaching pacing: Target high-rigor AP/honors pairings with deep major projects while keeping sleep realistic.'
         : state.archetype === 'greek_social'
-        ? 'Greek & Social pacing: Pair core Tamalpais HS AP classes with steady habits so social/campus life does not crowd out study time.'
-        : 'Focused Student pacing: Aim for focused AP/honors picks you can master steadily without burning out.';
+        ? 'Greek & Social pacing: Pair 1–2 core AP classes with steady routines so social/campus life does not crowd out study blocks.'
+        : 'Focused Student pacing: Aim for 2 focused AP/honors classes you can master steadily without burning out.';
 
-      const out = document.getElementById('ap-advisor-output');
-      out.classList.remove('hidden');
-      out.innerHTML = `
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-display font-bold text-base text-navy">Tamalpais HS AP Plan for ${major}</span>
-          <span class="px-2 py-0.5 rounded-full bg-white border border-electric-border text-electric text-[10px] font-bold">${ARCHETYPES[state.archetype].shortLabel}</span>
-        </div>
-        <div class="flex flex-wrap gap-1.5">${targets.map(t => `<span class="px-2.5 py-1 rounded-lg bg-white border border-electric-border text-navy text-xs font-semibold">★ ${t}</span>`).join('')}</div>
-        <p class="text-xs text-slate-700">${paceTip}</p>
-        <p class="text-[11px] text-slate-500">Confirm course prerequisites and Tamalpais HS counselor placement guidelines.</p>
-      `;
+      document.querySelectorAll('#ap-advisor-output').forEach(out => {
+        out.classList.remove('hidden');
+        out.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display font-bold text-base text-navy">Tamalpais HS AP Plan for ${major}</span>
+            <span class="px-2 py-0.5 rounded-full bg-white border border-electric-border text-electric text-[10px] font-bold">${ARCHETYPES[state.archetype].shortLabel}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">${targets.map(t => `<span class="px-2.5 py-1 rounded-lg bg-white border border-electric-border text-navy text-xs font-semibold">★ ${t}</span>`).join('')}</div>
+          <p class="text-xs text-slate-700">${paceTip}</p>
+          <p class="text-[11px] text-slate-500">Verify course prerequisites and placement rules with your Tamalpais High School counselor.</p>
+        `;
+      });
     }
 
     function setSocialPreference(prefKey) {
@@ -2170,6 +2414,7 @@
     function handleAutofillInput() {
       const input = document.getElementById('autofill-college-input');
       const dropdown = document.getElementById('autofill-dropdown');
+      if (!input || !dropdown) return;
       const q = input.value.trim().toLowerCase();
       const activeIds = new Set(getActiveColleges().map(c => c.id));
       const matches = getAllCatalogColleges().filter(c => !q ? !activeIds.has(c.id) : (c.name.toLowerCase().includes(q) || c.loc.toLowerCase().includes(q))).slice(0, 6);
@@ -2209,7 +2454,7 @@
       const regFilter = document.getElementById('match-region-filter')?.value || 'ALL';
       const socFilter = document.getElementById('match-social-filter')?.value || 'ALL';
       const grid = document.getElementById('college-grid');
-      const archCfg = ARCHETYPES[state.archetype] || ARCHETYPES.focused_student;
+      const archCfg = ARCHETYPES[state.archetype] || ARCHETYPES.locked_in;
 
       const evaluated = getActiveColleges().map(c => ({ ...c, ...evaluateCollege(c) }));
       const counts = { Likely: 0, Target: 0, Reach: 0 };
@@ -2318,7 +2563,7 @@
       const c = getAllCatalogColleges().find(x => x.id === id);
       if (!c) return;
       activeDetailCollegeId = id;
-      const archCfg = ARCHETYPES[state.archetype] || ARCHETYPES.focused_student;
+      const archCfg = ARCHETYPES[state.archetype] || ARCHETYPES.locked_in;
       document.getElementById('cd-mono').textContent = c.mono;
       document.getElementById('cd-mono').style.backgroundColor = c.bg;
       document.getElementById('cd-mono').style.color = c.fg;
@@ -2387,10 +2632,10 @@
       const fmt = (dOff) => { const d = new Date(base); d.setDate(d.getDate() + dOff); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
 
       const archTask = state.archetype === 'greek_social'
-        ? { id: 't_arch', label: 'Review Greek life rush timelines, costs & weekend social/study balance', due: fmt(-30), pace: 'on-pace' }
-        : state.archetype === 'higher_reaching'
-        ? { id: 't_arch', label: 'Map high-rigor Tam HS APs, standout project/leadership & reach/Ivy list', due: fmt(-30), pace: 'on-pace' }
-        : { id: 't_arch', label: 'Lock in steady weekly study blocks & balanced course load', due: fmt(-30), pace: 'on-pace' };
+        ? { id: 't_arch', label: 'Research Greek life rush dates, chapter costs & campus social balance', due: fmt(-30), pace: 'on-pace' }
+        : state.archetype === 'god_tier'
+        ? { id: 't_arch', label: 'Map high-rigor AP/honors load, flagship project/research & reach fit', due: fmt(-30), pace: 'on-pace' }
+        : { id: 't_arch', label: 'Lock in weekly study block schedule & sustainable course load', due: fmt(-30), pace: 'on-pace' };
 
       return [
         { id: 't_list', label: 'Finalize balanced Likely, Target, and Reach list', due: fmt(-35), pace: 'on-pace' },
@@ -2420,7 +2665,7 @@
     function setAppRound(r) { state.appRound = r; persist(); renderChecklist(); }
 
     function renderChecklist() {
-      const archCfg = ARCHETYPES[state.archetype] || ARCHETYPES.focused_student;
+      const archCfg = ARCHETYPES[state.archetype] || ARCHETYPES.locked_in;
       const chkArchLbl = document.getElementById('chk-arch-label');
       if (chkArchLbl) chkArchLbl.textContent = archCfg.shortLabel;
 
@@ -2465,8 +2710,6 @@
       const mSel = document.getElementById('prof-major');
       mSel.innerHTML = MAJORS.map(m => `<option value="${m}">${m}</option>`).join('');
       document.getElementById('prof-name').value = state.name;
-      document.getElementById('prof-username').value = state.username || '';
-      document.getElementById('prof-gmail').value = state.gmail || '';
       document.getElementById('prof-grad-year').value = state.gradYear;
       document.getElementById('prof-plan').value = state.plan;
       document.getElementById('prof-archetype').value = state.archetype;
@@ -2489,16 +2732,17 @@
         document.getElementById('prof-gpa-val').textContent = ctx.raw.toFixed(2);
         document.getElementById('prof-ctx-preview').textContent = `${ctx.final.toFixed(2)} (+${ctx.delta.toFixed(2)})`;
       };
-      ['prof-gpa', 'prof-comp', 'prof-rigor'].forEach(id => document.getElementById(id).oninput = updateProfCtxPreview);
+      ['prof-gpa', 'prof-comp', 'prof-rigor'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.oninput = updateProfCtxPreview;
+      });
       updateProfCtxPreview();
     }
 
     function saveProfileEdits() {
       state.name = document.getElementById('prof-name').value.trim() || 'Student';
-      state.username = (document.getElementById('prof-username').value.trim() || 'student').replace(/^@+/, '');
-      state.gmail = document.getElementById('prof-gmail').value.trim();
       state.gradYear = document.getElementById('prof-grad-year').value;
-      state.plan = document.getElementById('prof-plan').value;
+      state.plan = normalizePlanCode(document.getElementById('prof-plan').value);
       state.archetype = document.getElementById('prof-archetype').value;
       state.major = document.getElementById('prof-major').value;
       state.targetFinishDate = document.getElementById('prof-finish-date').value || '2026-11-01';
@@ -2509,10 +2753,10 @@
       state.schoolComp = document.getElementById('prof-comp').value;
       state.courseRigor = document.getElementById('prof-rigor').value;
       state.socialPref = document.getElementById('prof-social').value;
-      activeCourseStage = state.plan === '8-9' ? 'A' : state.plan === '10' ? 'B' : 'C';
+      activeCourseStage = getStageKeyForPlan(state.plan);
       persist();
       refreshDashboard();
-      showToast('Profile, plan, and archetype saved!', 'success');
+      showToast('Profile, plan, and archetype saved!');
     }
 
     function resetDemoData() {
@@ -2529,8 +2773,8 @@
       d.classList.add('flex');
       if (!coachInitialized) {
         coachInitialized = true;
-        const archCfg = ARCHETYPES[state.archetype] || ARCHETYPES.focused_student;
-        appendCoachMessage('bot', `Hi ${state.name}! I'm your Admissions Coach for ${PLAN_LABELS[state.plan]} (${archCfg.shortLabel}, major: ${state.major}). Ask me about deadlines, ED/EA/RD, Tamalpais HS APs, Greek/social balance, or PIQs.`);
+        const archCfg = ARCHETYPES[state.archetype] || ARCHETYPES.locked_in;
+        appendCoachMessage('bot', `Hi ${state.name}! I'm your Admissions Coach for ${PLAN_LABELS[state.plan]} (${archCfg.shortLabel}, major: ${state.major}). Ask me about deadlines, ED/EA/RD, AP picks, Greek/social balance, or UC PIQs.`);
       }
       document.getElementById('coach-input').focus();
     }
@@ -2556,18 +2800,18 @@
       if (!text.trim()) return;
       appendCoachMessage('user', text.trim());
       const q = text.toLowerCase();
-      const archCfg = ARCHETYPES[state.archetype] || ARCHETYPES.focused_student;
-      let reply = `Hi ${state.name} (${PLAN_LABELS[state.plan]}, ${archCfg.shortLabel}, major: ${state.major}): I can help with ED/EA/RD deadlines, Tamalpais HS AP picks, Greek/party social balance, and PIQs/supplementals. Always confirm official dates and rules with each school.`;
+      const archCfg = ARCHETYPES[state.archetype] || ARCHETYPES.locked_in;
+      let reply = `Hi ${state.name} (${PLAN_LABELS[state.plan]}, ${archCfg.shortLabel}, major: ${state.major}): I can help with ED/EA/RD deadlines, AP picks, Greek/social balance, and PIQs/supplementals. Always confirm official dates and rules with each school.`;
 
       if (q.includes('ed') || q.includes('ea') || q.includes('deadline')) {
         reply = '• Early Decision (ED): Binding if admitted—only apply to a clear #1 choice you can afford.\n• Early Action (EA): Apply early without a binding commitment (check single-choice rules).\n• Regular Decision (RD): Standard timeline with extra time for grades and essays.\nAlways verify official dates with each college.';
       } else if (q.includes('greek') || q.includes('social') || q.includes('party')) {
-        reply = `${archCfg.guardrail}\n\nWhen looking at campus social life, partying, or Greek life, check chapter academic expectations, time commitments, and how they affect your sleep and grades.`;
+        reply = `${archCfg.guardrail}\n\nWhen looking at campus social life or Greek life, check chapter academic expectations, time commitments, and whether the overall campus culture feels sustainable for you.`;
       } else if (q.includes('piq') || q.includes('essay')) {
         reply = '• UC PIQs: Pick 4 of 8 prompts (max 350 words each) and stay focused on your actions, growth, and impact.\n• Personal Statement: Tell one authentic story that shows how you think and grow.\n• Supplementals: Connect specific classes, labs, or campus communities to your goals.';
-      } else if (q.includes('ap') || q.includes('tam')) {
-        reply = `For ${state.major} as a ${archCfg.shortLabel}, check Stage B: AP Advisor AI in the Course Hub for Tamalpais HS course chips tailored to your goals—and verify prerequisites with your counselor.`;
-      } else if (!/(college|major|gpa|sat|act|school|class|essay|ap|piq|ed|ea|rd|social|party|greek|focused|higher|reaching|archetype|plan|tam)/.test(q)) {
+      } else if (q.includes('ap')) {
+        reply = `For ${state.major} as a ${archCfg.shortLabel}, aim for a course load that stretches you without causing burnout—you can test specific classes in Stage B: AP Advisor AI inside your Course Hub.`;
+      } else if (!/(college|major|gpa|sat|act|school|class|essay|ap|piq|ed|ea|rd|social|party|greek|focused|higher|reaching|archetype|plan)/.test(q)) {
         reply = 'I can only help with college app, high school planning, major fit, and campus/academic balance topics!';
       }
       appendCoachMessage('bot', reply);
