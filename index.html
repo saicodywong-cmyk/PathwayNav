@@ -555,4 +555,979 @@
       <header class="bg-white border-b border-slate-200 px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span id="top
+            <span id="top-plan-badge" class="px-2.5 py-0.5 rounded-full bg-electric-soft border border-electric-border text-electric text-xs font-bold">10th Grade Plan</span>
+            <span id="top-arch-badge" class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">Focused Student</span>
+            <span id="top-match-pill" class="text-xs font-semibold text-slate-500">GPA 3.60 • 2 APs</span>
+          </div>
+          <h1 id="top-tab-title" class="font-display text-2xl sm:text-3xl font-bold text-navy mt-1">Course Hub</h1>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openAccountPlanStage()" class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-bold text-navy cursor-pointer">
+            8th–12th Grade &amp; Style
+          </button>
+        </div>
+      </header>
+
+      <div class="p-4 sm:p-8 max-w-6xl mx-auto">
+        <!-- TAB 1: COURSE HUB -->
+        <section id="tab-course" class="tab-panel space-y-6">
+          <div class="bg-white border-2 border-navy rounded-3xl p-6 shadow-editorial flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-1.5 max-w-2xl">
+              <div class="text-xs font-bold uppercase tracking-widest text-electric">Interactive Curriculum</div>
+              <h2 class="font-display text-2xl font-bold text-navy">High School &amp; College Foundations Course</h2>
+              <p id="course-archetype-note" class="text-sm text-slate-600"></p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 min-w-[220px]">
+              <div class="flex items-center justify-between text-xs font-bold text-navy mb-1.5">
+                <span>Lessons Completed</span>
+                <span id="course-progress-text">0 / 6</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div id="course-progress-bar" class="h-full bg-electric meter-fill" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="course-modules-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- TAB 2: MAJOR QUIZ -->
+        <section id="tab-quiz" class="tab-panel hidden space-y-6">
+          <div class="bg-white border-2 border-navy rounded-3xl p-6 shadow-editorial">
+            <p class="text-xs font-bold uppercase tracking-widest text-electric mb-1">Major &amp; Path Discovery</p>
+            <h2 class="font-display text-2xl font-bold text-navy mb-2">Find academic paths that fit your strengths</h2>
+            <p class="text-sm text-slate-600 mb-6">Answer four quick prompts to see top major directions and Tamalpais High School course ideas.</p>
+
+            <div id="quiz-questions-container" class="space-y-5"></div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <button type="button" onclick="calculateQuizResult()" class="px-6 py-3 rounded-xl bg-electric hover:bg-electric-hover text-white font-bold text-sm shadow-electric cursor-pointer">
+                See Major Recommendations
+              </button>
+              <button type="button" onclick="resetQuiz()" class="px-4 py-3 rounded-xl border border-slate-300 text-xs font-bold text-navy hover:bg-slate-50 cursor-pointer">
+                Reset Answers
+              </button>
+            </div>
+          </div>
+
+          <div id="quiz-result-card" class="hidden bg-white border-2 border-navy rounded-3xl p-6 shadow-editorial space-y-3"></div>
+        </section>
+
+        <!-- TAB 3: TAM HS AP ADVISOR -->
+        <section id="tab-advisor" class="tab-panel hidden space-y-6">
+          <div class="bg-white border-2 border-navy rounded-3xl p-6 shadow-editorial space-y-4">
+            <p class="text-xs font-bold uppercase tracking-widest text-electric">Tamalpais High School Course Planner</p>
+            <h2 class="font-display text-2xl font-bold text-navy">AP &amp; Elective Pacing Advisor</h2>
+            <p class="text-sm text-slate-600">Select a subject area to view balanced pacing ideas tailored to your selected grade plan and student archetype.</p>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="renderAdvisor('STEM & Quantitative')" class="px-4 py-2 rounded-xl bg-electric text-white text-xs font-bold cursor-pointer">STEM &amp; Quantitative</button>
+              <button type="button" onclick="renderAdvisor('Humanities & Writing')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy text-xs font-bold cursor-pointer">Humanities &amp; Writing</button>
+              <button type="button" onclick="renderAdvisor('Social Sciences & Policy')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy text-xs font-bold cursor-pointer">Social Sciences &amp; Policy</button>
+            </div>
+
+            <div id="advisor-output" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: COLLEGE MATCHES -->
+        <section id="tab-colleges" class="tab-panel hidden space-y-6">
+          <div class="bg-white border-2 border-navy rounded-3xl p-6 shadow-editorial flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-electric">Campus Explorer</p>
+              <h2 class="font-display text-2xl font-bold text-navy">Sample Colleges &amp; Fit Notes</h2>
+              <p class="text-sm text-slate-600">Save schools to your list and start essay or UC PIQ drafts.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setCollegeFilter('all')" class="px-3.5 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer">All</button>
+              <button type="button" onclick="setCollegeFilter('CA')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy text-xs font-bold cursor-pointer">California</button>
+              <button type="button" onclick="setCollegeFilter('Social')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy text-xs font-bold cursor-pointer">Active Social / Greek</button>
+            </div>
+          </div>
+
+          <div id="colleges-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- TAB 5: SAVED & ESSAYS -->
+        <section id="tab-saved" class="tab-panel hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white border-2 border-navy rounded-3xl p-6 shadow-editorial space-y-4">
+              <h2 class="font-display text-xl font-bold text-navy">Saved Colleges</h2>
+              <div id="saved-colleges-list" class="space-y-2.5 text-sm text-slate-600"></div>
+            </div>
+
+            <div class="bg-white border-2 border-navy rounded-3xl p-6 shadow-editorial space-y-4">
+              <h2 class="font-display text-xl font-bold text-navy">Essay &amp; UC PIQ Scratchpad</h2>
+              <select id="essay-prompt-select" onchange="loadEssayDraft()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                <option value="piq_initiative">UC PIQ: Initiative, Leadership, or Problem Solving</option>
+                <option value="common_app">Personal Statement: Growth &amp; Perspective</option>
+                <option value="why_campus">Supplemental: Why This Campus Community</option>
+              </select>
+              <textarea id="essay-textarea" rows="7" oninput="saveEssayDraft()" placeholder="Start drafting your ideas here..."
+                class="w-full rounded-2xl border border-slate-300 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric"></textarea>
+              <div class="flex items-center justify-between text-xs text-slate-500">
+                <span id="essay-word-count">0 words</span>
+                <span>Auto-saved locally</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: CHECKLIST -->
+        <section id="tab-checklist" class="tab-panel hidden space-y-6">
+          <div class="bg-white border-2 border-navy rounded-3xl p-6 shadow-editorial space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-widest text-electric">Action Plan</p>
+                <h2 class="font-display text-2xl font-bold text-navy">Grade &amp; Application Checklist</h2>
+              </div>
+              <span id="checklist-summary" class="text-xs font-bold text-electric bg-electric-soft border border-electric-border px-3 py-1 rounded-full">0 / 5 done</span>
+            </div>
+            <div id="checklist-items" class="space-y-2.5"></div>
+          </div>
+        </section>
+
+        <!-- TAB 7: ADMISSIONS COACH -->
+        <section id="tab-coach" class="tab-panel hidden space-y-6">
+          <div class="bg-white border-2 border-navy rounded-3xl p-6 shadow-editorial space-y-4">
+            <p class="text-xs font-bold uppercase tracking-widest text-electric">Guided Planning Helper</p>
+            <h2 class="font-display text-2xl font-bold text-navy">Admissions &amp; Planning Coach</h2>
+            <p class="text-sm text-slate-600">Ask about balancing AP classes, building a balanced college list, or navigating campus social life and Greek life.</p>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="askCoachPreset('How do I balance AP rigor with my extracurriculars and sleep?')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-navy cursor-pointer">Balancing APs &amp; sleep</button>
+              <button type="button" onclick="askCoachPreset('What should I look into when researching Greek life and campus social culture?')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-navy cursor-pointer">Greek life &amp; social fit</button>
+              <button type="button" onclick="askCoachPreset('How do I build a realistic mix of reach, match, and likely colleges?')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-navy cursor-pointer">Reach, match &amp; likely mix</button>
+            </div>
+
+            <div id="coach-messages" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3 max-h-80 overflow-y-auto text-sm"></div>
+
+            <form onsubmit="handleCoachSubmit(event)" class="flex gap-2">
+              <input id="coach-input" type="text" required placeholder="Type a question about classes, majors, or college planning..."
+                class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-electric hover:bg-electric-hover text-white font-bold text-sm cursor-pointer">
+                Ask
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- TAB 8: PROFILE & PLAN -->
+        <section id="tab-profile" class="tab-panel hidden space-y-6">
+          <div class="bg-white border-2 border-navy rounded-3xl p-6 shadow-editorial space-y-5">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-electric">Workspace Settings</p>
+              <h2 class="font-display text-2xl font-bold text-navy">Account, Grade Plan &amp; Archetype</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="prof-name" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Display Name</label>
+                <input id="prof-name" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="prof-location" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Location</label>
+                <input id="prof-location" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="prof-grade" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Grade Plan (8th–12th)</label>
+                <select id="prof-grade" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white">
+                  <option value="8">8th Grade</option>
+                  <option value="9">9th Grade</option>
+                  <option value="10">10th Grade</option>
+                  <option value="11">11th Grade</option>
+                  <option value="12">12th Grade</option>
+                </select>
+              </div>
+              <div>
+                <label for="prof-arch" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Student Archetype</label>
+                <select id="prof-arch" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white">
+                  <option value="locked_in">Focused Student</option>
+                  <option value="god_tier">Higher Reaching Student</option>
+                  <option value="greek_social">Greek Life &amp; Social Scene</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" onclick="saveProfileChanges()" class="px-5 py-2.5 rounded-xl bg-electric hover:bg-electric-hover text-white text-sm font-bold cursor-pointer">
+                Save Profile Changes
+              </button>
+              <button type="button" onclick="resetAllLocalState()" class="px-4 py-2.5 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-xs font-bold cursor-pointer">
+                Reset Local Workspace Data
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'pathways_tam_workspace_v1';
+    const CREATOR_PHOTO_KEY = 'pathways_creator_photo_v1';
+
+    const ARCHETYPE_META = {
+      greek_social: {
+        label: 'Greek Life & Social Scene',
+        note: 'Focused on active campus community, Greek life and social traditions, and keeping a steady balance between social energy, sleep, and grades.'
+      },
+      locked_in: {
+        label: 'Focused Student',
+        note: 'Focused on consistent study routines, strong core grades, practical AP pacing, and dependable college matches.'
+      },
+      god_tier: {
+        label: 'Higher Reaching Student',
+        note: 'Focused on high course rigor, sustained projects, Tamalpais HS AP sequencing, and competitive reach/Ivy positioning.'
+      }
+    };
+
+    const COURSE_LESSONS = [
+      { id: 'l1', title: '1. Mapping Your 8th–12th Grade Timeline', summary: 'How early habits, course choices, and activities build momentum year by year.' },
+      { id: 'l2', title: '2. Matching Rigor to Your Bandwidth', summary: 'Choosing AP, honors, and core classes so you stay consistent without burning out.' },
+      { id: 'l3', title: '3. Campus Culture, Social Life & Greek Life', summary: 'What to look into regarding Greek chapters, deferred vs. formal recruitment, and campus balance.' },
+      { id: 'l4', title: '4. Building Reach, Match & Likely Schools', summary: 'Structuring a balanced college list around academics, environment, and fit.' },
+      { id: 'l5', title: '5. Writing Authentic Essays & UC PIQs', summary: 'Turning real experiences and reflections into clear, specific drafts.' },
+      { id: 'l6', title: '6. Deadlines, Checklists & Next Steps', summary: 'Staying organized with transcripts, recommendations, and application milestones.' }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 'q1',
+        prompt: 'Which class or project format pulls your attention most?',
+        options: [
+          { value: 'stem', label: 'Solving math, coding, science, or data problems' },
+          { value: 'hum', label: 'Writing, debating ideas, media, or literature' },
+          { value: 'soc', label: 'Organizing people, policy, business, or community events' }
+        ]
+      },
+      {
+        id: 'q2',
+        prompt: 'What kind of campus environment sounds most appealing?',
+        options: [
+          { value: 'soc', label: 'Active school spirit, social hubs, clubs, or Greek life options' },
+          { value: 'stem', label: 'Research labs, makerspaces, and analytical teams' },
+          { value: 'hum', label: 'Discussion-heavy seminars, arts, and interdisciplinary spaces' }
+        ]
+      },
+      {
+        id: 'q3',
+        prompt: 'How do you prefer to tackle big assignments?',
+        options: [
+          { value: 'stem', label: 'Breaking down steps and testing solutions systematically' },
+          { value: 'hum', label: 'Outlining themes and refining voice through drafts' },
+          { value: 'soc', label: 'Collaborating, interviewing others, and presenting takeaways' }
+        ]
+      }
+    ];
+
+    const COLLEGES_DATA = [
+      { name: 'UC Berkeley', region: 'CA', tags: ['CA', 'Social'], vibe: 'High academic intensity, East Bay energy, active campus & Greek scene.' },
+      { name: 'UCLA', region: 'CA', tags: ['CA', 'Social'], vibe: 'Strong academics, Westside LA setting, vibrant clubs & Greek life.' },
+      { name: 'Cal Poly San Luis Obispo', region: 'CA', tags: ['CA', 'Social'], vibe: 'Learn-by-doing focus, Central Coast location, active student community.' },
+      { name: 'University of Michigan', region: 'MI', tags: ['Social'], vibe: 'Large research university, strong school spirit, active Greek & social life.' }
+    ];
+
+    const DEFAULT_STATE = {
+      account: null, // { name, gmail, username, location }
+      loggedIn: false,
+      gradePlan: '10',
+      archetype: 'locked_in',
+      displayName: 'Alex',
+      location: 'Mill Valley / Strawberry, CA • Tamalpais High School',
+      activeTab: 'course',
+      collegeFilter: 'all',
+      completedLessons: [],
+      savedColleges: ['UC Berkeley'],
+      essays: {
+        piq_initiative: '',
+        common_app: '',
+        why_campus: ''
+      },
+      checklist: [
+        { id: 'c1', text: 'Confirm current grade plan (8th–12th) and student archetype', done: true },
+        { id: 'c2', text: 'Complete the Major Discovery Quiz', done: false },
+        { id: 'c3', text: 'Review Tamalpais HS AP & elective pacing for next year', done: false },
+        { id: 'c4', text: 'Save at least 3 colleges and note what fits each one', done: false },
+        { id: 'c5', text: 'Start a rough draft in the Essay & UC PIQ Scratchpad', done: false }
+      ],
+      coachHistory: [
+        { role: 'coach', text: 'Welcome to Pathways! Pick any question below or ask about your 8th–12th grade plan, AP pacing, or college fit.' }
+      ]
+    };
+
+    let state = loadState();
+    let draftPlan = state.gradePlan || '10';
+    let draftArchetype = state.archetype || 'locked_in';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch (_) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'bg-navy text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-lg border border-white/15 stage-in';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3200);
+    }
+
+    // Creator photo handling
+    function initCreatorPhoto() {
+      const savedPhoto = localStorage.getItem(CREATOR_PHOTO_KEY);
+      const img = document.getElementById('creator-portrait-img');
+      const fallback = document.getElementById('creator-photo-fallback');
+      if (savedPhoto && img) {
+        img.src = savedPhoto;
+        img.classList.remove('hidden');
+        if (fallback) fallback.classList.add('hidden');
+      }
+    }
+
+    function handleCreatorImgError() {
+      const savedPhoto = localStorage.getItem(CREATOR_PHOTO_KEY);
+      const img = document.getElementById('creator-portrait-img');
+      const fallback = document.getElementById('creator-photo-fallback');
+      if (savedPhoto && img) {
+        img.src = savedPhoto;
+        return;
+      }
+      if (img) img.classList.add('hidden');
+      if (fallback) {
+        fallback.classList.remove('hidden');
+        fallback.classList.add('flex');
+      }
+    }
+
+    function handleCreatorPhotoUpload(event) {
+      const file = event.target && event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || '');
+        localStorage.setItem(CREATOR_PHOTO_KEY, result);
+        const img = document.getElementById('creator-portrait-img');
+        const fallback = document.getElementById('creator-photo-fallback');
+        if (img) {
+          img.src = result;
+          img.classList.remove('hidden');
+        }
+        if (fallback) {
+          fallback.classList.add('hidden');
+          fallback.classList.remove('flex');
+        }
+        showToast('Creator photo updated locally.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCustomCreatorPhoto() {
+      localStorage.removeItem(CREATOR_PHOTO_KEY);
+      const input = document.getElementById('creator-photo-upload');
+      if (input) input.value = '';
+      const img = document.getElementById('creator-portrait-img');
+      const fallback = document.getElementById('creator-photo-fallback');
+      if (fallback) {
+        fallback.classList.add('hidden');
+        fallback.classList.remove('flex');
+      }
+      if (img) {
+        img.classList.remove('hidden');
+        img.src = './creator.jpg?v=' + Date.now();
+      }
+      showToast('Reset creator photo to local ./creator.jpg.');
+    }
+
+    // Stage navigation
+    function hideAllStages() {
+      ['stage-landing', 'stage-create-account', 'stage-account-plan', 'stage-dashboard'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+    }
+
+    function goToLanding() {
+      closeLoginModal();
+      hideAllStages();
+      const landing = document.getElementById('stage-landing');
+      if (landing) {
+        landing.classList.remove('hidden');
+        landing.classList.add('flex');
+      }
+      updateLandingNotice();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateLandingNotice() {
+      const notice = document.getElementById('landing-account-notice');
+      if (!notice) return;
+      if (state.account && !state.loggedIn) {
+        notice.classList.remove('hidden');
+      } else {
+        notice.classList.add('hidden');
+      }
+    }
+
+    function openCreateAccountSlide() {
+      closeLoginModal();
+      hideAllStages();
+      const slide = document.getElementById('stage-create-account');
+      if (slide) {
+        slide.classList.remove('hidden');
+        slide.classList.add('flex');
+      }
+      if (state.account) {
+        document.getElementById('ca-name').value = state.account.name || '';
+        document.getElementById('ca-gmail').value = state.account.gmail || '';
+        document.getElementById('ca-username').value = state.account.username || '';
+        document.getElementById('ca-location').value = state.account.location || '';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleCreateAccountSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('ca-name').value.trim();
+      const gmail = document.getElementById('ca-gmail').value.trim();
+      const username = document.getElementById('ca-username').value.trim();
+      const location = document.getElementById('ca-location').value.trim();
+
+      state.account = { name, gmail, username, location };
+      state.displayName = name || username || 'Student';
+      state.location = location || state.location;
+      state.loggedIn = false;
+      saveState();
+
+      showToast('Account saved! Please log in on the front page.');
+      goToLanding();
+    }
+
+    function openLoginModal() {
+      const modal = document.getElementById('login-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const resumeBox = document.getElementById('login-resume-box');
+      if (state.account) {
+        document.getElementById('login-email-input').value = state.account.gmail || '';
+        document.getElementById('login-username-input').value = state.account.username || '';
+        resumeBox.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+            <div class="font-bold text-navy">Saved Account: ${escapeHtml(state.account.name)} (@${escapeHtml(state.account.username)})</div>
+            <div class="text-slate-600">${escapeHtml(state.account.gmail)} • ${escapeHtml(state.account.location)}</div>
+          </div>
+          <button type="button" onclick="completeLoginAndGoToPlan()" class="w-full py-3 rounded-xl bg-electric hover:bg-electric-hover text-white font-bold text-sm shadow-electric cursor-pointer">
+            Quick Log In as ${escapeHtml(state.account.name)} →
+          </button>
+        `;
+      } else {
+        resumeBox.innerHTML = `
+          <button type="button" onclick="openCreateAccountSlide()" class="w-full py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-bold text-navy cursor-pointer">
+            No account yet? Create an account first
+          </button>
+        `;
+      }
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById('login-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function handleQuickLoginSubmit(event) {
+      event.preventDefault();
+      const email = document.getElementById('login-email-input').value.trim();
+      const username = document.getElementById('login-username-input').value.trim();
+
+      if (!state.account) {
+        state.account = {
+          name: username || 'Student',
+          gmail: email || 'student@gmail.com',
+          username: username || 'student',
+          location: state.location
+        };
+        state.displayName = state.account.name;
+      } else {
+        if (email) state.account.gmail = email;
+        if (username) {
+          state.account.username = username;
+          if (!state.account.name) state.account.name = username;
+        }
+      }
+      completeLoginAndGoToPlan();
+    }
+
+    function completeLoginAndGoToPlan() {
+      state.loggedIn = true;
+      saveState();
+      closeLoginModal();
+      openAccountPlanStage();
+    }
+
+    function openAccountPlanStage() {
+      closeLoginModal();
+      hideAllStages();
+      const stage = document.getElementById('stage-account-plan');
+      if (stage) {
+        stage.classList.remove('hidden');
+        stage.classList.add('flex');
+      }
+      draftPlan = state.gradePlan || '10';
+      draftArchetype = state.archetype || 'locked_in';
+
+      const summary = document.getElementById('ap-stage-account-summary');
+      if (summary) {
+        if (state.account) {
+          summary.textContent = `${state.account.name} (@${state.account.username}) • ${state.account.location}`;
+        } else {
+          summary.textContent = `${state.displayName} • ${state.location}`;
+        }
+      }
+      const nameInput = document.getElementById('plan-name-input');
+      if (nameInput) nameInput.value = state.displayName || (state.account && state.account.name) || '';
+
+      highlightDraftSelections();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function pickDraftPlan(grade) {
+      draftPlan = grade;
+      highlightDraftSelections();
+    }
+
+    function pickDraftArchetype(arch) {
+      draftArchetype = arch;
+      highlightDraftSelections();
+    }
+
+    function highlightDraftSelections() {
+      ['8', '9', '10', '11', '12'].forEach(g => {
+        const card = document.getElementById('plan-card-' + g);
+        if (!card) return;
+        card.classList.remove('border-electric', 'bg-electric-soft/30', 'border-slate-200');
+        if (g === draftPlan) {
+          card.classList.add('border-electric', 'bg-electric-soft/30');
+        } else {
+          card.classList.add('border-slate-200');
+        }
+      });
+
+      ['greek_social', 'locked_in', 'god_tier'].forEach(a => {
+        const card = document.getElementById('arch-card-' + a);
+        if (!card) return;
+        card.classList.remove('border-electric', 'bg-electric-soft/30', 'border-slate-200');
+        if (a === draftArchetype) {
+          card.classList.add('border-electric', 'bg-electric-soft/30');
+        } else {
+          card.classList.add('border-slate-200');
+        }
+      });
+    }
+
+    function confirmPlanAndArchetype() {
+      const nameInput = document.getElementById('plan-name-input');
+      const typedName = nameInput ? nameInput.value.trim() : '';
+      state.gradePlan = draftPlan;
+      state.archetype = draftArchetype;
+      state.displayName = typedName || (state.account && state.account.name) || 'Alex';
+      state.loggedIn = true;
+      saveState();
+      openDashboard();
+      showToast(`Saved ${state.gradePlan}th Grade Plan + ${ARCHETYPE_META[state.archetype].label}.`);
+    }
+
+    function openDashboard() {
+      closeLoginModal();
+      hideAllStages();
+      const dash = document.getElementById('stage-dashboard');
+      if (dash) {
+        dash.classList.remove('hidden');
+        dash.classList.add('flex');
+      }
+      renderAllDashboard();
+      switchTab(state.activeTab || 'course');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+      const activePanel = document.getElementById('tab-' + tabName);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-tab') === tabName;
+        btn.classList.toggle('bg-electric', isCurrent);
+        btn.classList.toggle('text-white', isCurrent);
+        btn.classList.toggle('text-slate-300', !isCurrent);
+        btn.classList.toggle('hover:bg-white/10', !isCurrent);
+      });
+
+      const titleMap = {
+        course: 'Course Hub',
+        quiz: 'Major Quiz',
+        advisor: 'Tamalpais HS AP Advisor',
+        colleges: 'College Matches',
+        saved: 'Saved & Essays',
+        checklist: 'Checklist',
+        coach: 'Admissions Coach',
+        profile: 'Profile & Plan'
+      };
+      const titleEl = document.getElementById('top-tab-title');
+      if (titleEl) titleEl.textContent = titleMap[tabName] || 'Course Hub';
+    }
+
+    function renderAllDashboard() {
+      const archMeta = ARCHETYPE_META[state.archetype] || ARCHETYPE_META.locked_in;
+      const gradeSuffix = state.gradePlan === '8' ? '8th Grade Plan' : `${state.gradePlan}th Grade Plan`;
+
+      document.getElementById('sb-name').textContent = state.displayName;
+      document.getElementById('sb-avatar').textContent = (state.displayName || 'A').charAt(0).toUpperCase();
+      document.getElementById('sb-plan-label').textContent = gradeSuffix;
+      document.getElementById('sb-arch-label').textContent = archMeta.label;
+      document.getElementById('top-plan-badge').textContent = gradeSuffix;
+      document.getElementById('top-arch-badge').textContent = archMeta.label;
+      document.getElementById('course-archetype-note').textContent = archMeta.note;
+
+      renderCourseHub();
+      renderQuiz();
+      renderAdvisor('STEM & Quantitative');
+      renderColleges();
+      renderSavedAndEssays();
+      renderChecklist();
+      renderCoach();
+      renderProfileForm();
+    }
+
+    function renderCourseHub() {
+      const total = COURSE_LESSONS.length;
+      const done = state.completedLessons.length;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById('course-progress-text').textContent = `${done} / ${total}`;
+      document.getElementById('course-progress-bar').style.width = `${pct}%`;
+      document.getElementById('sb-course-pct').textContent = `${pct}%`;
+      document.getElementById('sb-course-bar').style.width = `${pct}%`;
+
+      const grid = document.getElementById('course-modules-grid');
+      grid.innerHTML = COURSE_LESSONS.map(lesson => {
+        const isDone = state.completedLessons.includes(lesson.id);
+        return `
+          <div class="bg-white border ${isDone ? 'border-electric' : 'border-slate-200'} rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider ${isDone ? 'text-electric' : 'text-slate-400'} mb-1.5">
+                ${isDone ? 'Completed' : 'Lesson'}
+              </div>
+              <h3 class="font-display text-base font-bold text-navy mb-1.5">${escapeHtml(lesson.title)}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(lesson.summary)}</p>
+            </div>
+            <button type="button" onclick="toggleLesson('${lesson.id}')" class="w-full py-2 px-3 rounded-xl text-xs font-bold cursor-pointer transition ${
+              isDone
+                ? 'bg-electric-soft text-electric border border-electric-border'
+                : 'bg-navy hover:bg-slate-800 text-white'
+            }">
+              ${isDone ? 'Mark Incomplete' : 'Mark Complete'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleLesson(id) {
+      if (state.completedLessons.includes(id)) {
+        state.completedLessons = state.completedLessons.filter(item => item !== id);
+      } else {
+        state.completedLessons.push(id);
+      }
+      saveState();
+      renderCourseHub();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-questions-container');
+      container.innerHTML = QUIZ_QUESTIONS.map((q, idx) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="text-sm font-bold text-navy">${idx + 1}. ${escapeHtml(q.prompt)}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${q.options.map(opt => `
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer hover:border-electric">
+                <input type="radio" name="${q.id}" value="${opt.value}" />
+                <span>${escapeHtml(opt.label)}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function calculateQuizResult() {
+      const counts = { stem: 0, hum: 0, soc: 0 };
+      QUIZ_QUESTIONS.forEach(q => {
+        const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+        if (checked && counts[checked.value] !== undefined) counts[checked.value] += 1;
+      });
+
+      const topKey = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+      const info = {
+        stem: {
+          title: 'Quantitative, Computing & Applied Sciences',
+          desc: 'Explore computer science, engineering, math, data analytics, or environmental sciences, paired with structured problem-solving electives.'
+        },
+        hum: {
+          title: 'Writing, Media, Communications & Humanities',
+          desc: 'Explore journalism, English, history, film/media, or public policy, building strong reading, research, and persuasive writing habits.'
+        },
+        soc: {
+          title: 'Leadership, Business, Economics & Campus Community',
+          desc: 'Explore economics, organizational studies, psychology, or communications, connecting classroom concepts with team and campus involvement.'
+        }
+      }[topKey];
+
+      const resultCard = document.getElementById('quiz-result-card');
+      resultCard.classList.remove('hidden');
+      resultCard.innerHTML = `
+        <div class="text-xs font-bold uppercase tracking-widest text-electric">Recommended Direction</div>
+        <h3 class="font-display text-xl font-bold text-navy">${escapeHtml(info.title)}</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(info.desc)}</p>
+      `;
+
+      const quizTask = state.checklist.find(item => item.id === 'c2');
+      if (quizTask) quizTask.done = true;
+      saveState();
+      renderChecklist();
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('#quiz-questions-container input[type="radio"]').forEach(el => {
+        el.checked = false;
+      });
+      const card = document.getElementById('quiz-result-card');
+      if (card) card.classList.add('hidden');
+    }
+
+    function renderAdvisor(area) {
+      const out = document.getElementById('advisor-output');
+      const archLabel = ARCHETYPE_META[state.archetype]?.label || 'Focused Student';
+      const gradeLabel = state.gradePlan === '8' ? '8th Grade' : `${state.gradePlan}th Grade`;
+
+      const notes = {
+        'STEM & Quantitative': 'Pair foundational math/science courses with one elective or AP option that matches your current workload rather than stacking multiple heavy labs at once.',
+        'Humanities & Writing': 'Focus on analytical reading, clear thesis drafting, and electives that give you room to write regularly without rushing.',
+        'Social Sciences & Policy': 'Connect current events, history, and economics with clubs, debate, or community projects you genuinely care about.'
+      };
+
+      out.innerHTML = `
+        <div class="text-xs font-bold uppercase tracking-wider text-electric">${escapeHtml(area)} • ${escapeHtml(gradeLabel)} • ${escapeHtml(archLabel)}</div>
+        <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(notes[area] || '')}</p>
+        <p class="text-xs text-slate-500">Always confirm exact Tamalpais High School course prerequisites and graduation requirements with your counselor.</p>
+      `;
+    }
+
+    function setCollegeFilter(filter) {
+      state.collegeFilter = filter;
+      saveState();
+      renderColleges();
+    }
+
+    function renderColleges() {
+      const grid = document.getElementById('colleges-grid');
+      const list = COLLEGES_DATA.filter(c => {
+        if (state.collegeFilter === 'all') return true;
+        return c.tags.includes(state.collegeFilter);
+      });
+
+      grid.innerHTML = list.map(col => {
+        const isSaved = state.savedColleges.includes(col.name);
+        return `
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold text-electric mb-1">${escapeHtml(col.region)}</div>
+              <h3 class="font-display text-lg font-bold text-navy mb-1.5">${escapeHtml(col.name)}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(col.vibe)}</p>
+            </div>
+            <button type="button" onclick="toggleSaveCollege('${escapeHtml(col.name)}')" class="self-start px-4 py-2 rounded-xl text-xs font-bold cursor-pointer ${
+              isSaved ? 'bg-electric-soft text-electric border border-electric-border' : 'bg-navy text-white'
+            }">
+              ${isSaved ? 'Saved ✓' : 'Save College'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleSaveCollege(name) {
+      if (state.savedColleges.includes(name)) {
+        state.savedColleges = state.savedColleges.filter(n => n !== name);
+      } else {
+        state.savedColleges.push(name);
+      }
+      saveState();
+      renderColleges();
+      renderSavedAndEssays();
+    }
+
+    function renderSavedAndEssays() {
+      const box = document.getElementById('saved-colleges-list');
+      if (!state.savedColleges.length) {
+        box.innerHTML = '<p class="text-slate-500">No colleges saved yet. Visit College Matches to save schools.</p>';
+      } else {
+        box.innerHTML = state.savedColleges.map(name => `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="font-bold text-navy">${escapeHtml(name)}</span>
+            <button type="button" onclick="toggleSaveCollege('${escapeHtml(name)}')" class="text-xs font-semibold text-red-600 hover:underline cursor-pointer">Remove</button>
+          </div>
+        `).join('');
+      }
+      loadEssayDraft();
+    }
+
+    function loadEssayDraft() {
+      const select = document.getElementById('essay-prompt-select');
+      const area = document.getElementById('essay-textarea');
+      if (!select || !area) return;
+      const key = select.value;
+      area.value = state.essays[key] || '';
+      updateEssayWordCount();
+    }
+
+    function saveEssayDraft() {
+      const select = document.getElementById('essay-prompt-select');
+      const area = document.getElementById('essay-textarea');
+      if (!select || !area) return;
+      state.essays[select.value] = area.value;
+      saveState();
+      updateEssayWordCount();
+    }
+
+    function updateEssayWordCount() {
+      const area = document.getElementById('essay-textarea');
+      const counter = document.getElementById('essay-word-count');
+      if (!area || !counter) return;
+      const words = area.value.trim() ? area.value.trim().split(/\s+/).length : 0;
+      counter.textContent = `${words} ${words === 1 ? 'word' : 'words'}`;
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-items');
+      const doneCount = state.checklist.filter(i => i.done).length;
+      document.getElementById('checklist-summary').textContent = `${doneCount} / ${state.checklist.length} done`;
+
+      container.innerHTML = state.checklist.map(item => `
+        <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')" class="w-4 h-4" />
+          <span class="text-sm font-medium ${item.done ? 'line-through text-slate-400' : 'text-navy'}">${escapeHtml(item.text)}</span>
+        </label>
+      `).join('');
+    }
+
+    function toggleChecklistItem(id) {
+      const item = state.checklist.find(i => i.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderChecklist();
+      }
+    }
+
+    function renderCoach() {
+      const box = document.getElementById('coach-messages');
+      box.innerHTML = state.coachHistory.map(msg => `
+        <div class="p-3 rounded-xl ${msg.role === 'user' ? 'bg-electric text-white ml-8' : 'bg-white border border-slate-200 text-slate-700 mr-8'}">
+          ${escapeHtml(msg.text)}
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function askCoachPreset(question) {
+      addCoachTurn(question);
+    }
+
+    function handleCoachSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('coach-input');
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+      addCoachTurn(q);
+    }
+
+    function addCoachTurn(question) {
+      state.coachHistory.push({ role: 'user', text: question });
+      const gradeLabel = state.gradePlan === '8' ? '8th grade' : `${state.gradePlan}th grade`;
+      const reply = `For a ${gradeLabel} ${ARCHETYPE_META[state.archetype]?.label || 'student'}: focus on consistent weekly habits first, pick one or two commitments you genuinely enjoy rather than stretching thin, and check official campus and school guidelines when comparing options.`;
+      state.coachHistory.push({ role: 'coach', text: reply });
+      saveState();
+      renderCoach();
+    }
+
+    function renderProfileForm() {
+      document.getElementById('prof-name').value = state.displayName || '';
+      document.getElementById('prof-location').value = state.location || '';
+      document.getElementById('prof-grade').value = state.gradePlan || '10';
+      document.getElementById('prof-arch').value = state.archetype || 'locked_in';
+    }
+
+    function saveProfileChanges() {
+      state.displayName = document.getElementById('prof-name').value.trim() || state.displayName;
+      state.location = document.getElementById('prof-location').value.trim() || state.location;
+      state.gradePlan = document.getElementById('prof-grade').value;
+      state.archetype = document.getElementById('prof-arch').value;
+      if (state.account) {
+        state.account.name = state.displayName;
+        state.account.location = state.location;
+      }
+      saveState();
+      renderAllDashboard();
+      showToast('Profile and grade plan updated.');
+    }
+
+    function resetAllLocalState() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_STATE);
+      draftPlan = state.gradePlan;
+      draftArchetype = state.archetype;
+      showToast('Workspace data reset.');
+      goToLanding();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initCreatorPhoto();
+      updateLandingNotice();
+    });
+  </script>
+</body>
+</html>
